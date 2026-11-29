@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { sortedProjects, fetchStars, renderCard, escapeHTML, root } from '../scripts/build.mjs';
+import { sortedProjects, fetchStars, renderCard, renderEnglishPage, escapeHTML, root } from '../scripts/build.mjs';
 const projects = JSON.parse(await readFile(root + 'data/projects.json','utf8'));
 test('all 20 unique projects, requested removals, no IASR pin',()=>{
   assert.equal(projects.length,20);
@@ -29,4 +29,42 @@ test('cards have bilingual text, safe markup, sources and unique art',()=>{
     assert.ok(!html.includes('featured'));
     if(p.image) assert.ok(html.includes(p.imageCreditUrl || '/blob/main/'+p.imageSource));
   }
+});
+
+test('English route has translated HTML, local assets and a working return link without JavaScript',async()=>{
+  const chinese = await readFile(root + 'index.html','utf8');
+  const english = renderEnglishPage(chinese);
+  assert.match(chinese, /<html lang="zh-CN">/);
+  assert.match(chinese, /id="lang-toggle" href="\/en\/"/);
+  assert.match(english, /<html lang="en">/);
+  assert.match(english, /id="lang-toggle" href="\/"[^>]*>中文<\/a>/);
+  assert.match(english, /rel="canonical" href="https:\/\/dev\.hachile\.org\/en\/"/);
+  assert.match(english, /property="og:url" content="https:\/\/dev\.hachile\.org\/en\/"/);
+  assert.match(english, /name="description" content="Software, tools, and experiments/);
+  for (const html of [chinese, english]) {
+    assert.match(html, /hreflang="zh-CN" href="https:\/\/dev\.hachile\.org\/"/);
+    assert.match(html, /hreflang="en" href="https:\/\/dev\.hachile\.org\/en\/"/);
+    assert.doesNotMatch(html, /<script\b/);
+  }
+  assert.doesNotMatch(english, /(?:src|href)="(?:assets\/|icon\.png)/);
+  assert.match(english, /href="\.\.\/assets\/style\.css"/);
+  assert.match(english, /src="\.\.\/icon\.png"/);
+  assert.match(english, />Back to hachile\.org<\/a>/);
+  assert.match(english, />Software for everyday life\. Tools for exploration\. Experiments made real\.<\/p>/);
+  const cards = html => [...html.matchAll(/<article[^>]*data-repo="([^"]*)" data-stars="(\d+)"/g)].map(match=>match.slice(1));
+  assert.equal(cards(english).length,20);
+  assert.deepEqual(cards(english), cards(chinese));
+  for (const project of projects) {
+    assert.ok(english.includes('>' + escapeHTML(project.title[1]) + '</h3>'));
+    assert.ok(english.includes('>' + escapeHTML(project.desc[1]) + '</p>'));
+    if(project.image) assert.ok(english.includes('alt="' + escapeHTML(project.alt[1]) + '"'));
+  }
+});
+
+test('English text and image alternatives retain safe escaping',()=>{
+  const source = '<p data-en="A &amp; B &lt;script&gt;">中文<br>内容</p><img src="assets/projects/demo.png" alt="中文" data-en-alt="A &quot;quoted&quot; image">';
+  const english = renderEnglishPage(source);
+  assert.match(english, />A &amp; B &lt;script&gt;<\/p>/);
+  assert.match(english, /src="\.\.\/assets\/projects\/demo\.png" alt="A &quot;quoted&quot; image"/);
+  assert.doesNotMatch(english, /&amp;amp;|<script>|中文|<br>/);
 });

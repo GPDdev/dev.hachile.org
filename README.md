@@ -1,8 +1,8 @@
 # GPDdev Projects
 
-<div align="center"><img alt="Tests: Node.js" src="https://img.shields.io/badge/tests-node%20--test-315942"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-315942"><img alt="Version: 1.17.5" src="https://img.shields.io/badge/version-1.17.5-bb593d"><img alt="Language: HTML, CSS, JavaScript" src="https://img.shields.io/badge/language-HTML%20%2F%20CSS%20%2F%20JavaScript-586a73"></div>
+<div align="center"><img alt="Tests: Node.js" src="https://img.shields.io/badge/tests-node%20--test-315942"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-315942"><img alt="Version: 1.17.9" src="https://img.shields.io/badge/version-1.17.9-bb593d"><img alt="Language: HTML, CSS, JavaScript" src="https://img.shields.io/badge/language-HTML%20%2F%20CSS%20%2F%20JavaScript-586a73"></div>
 
-[访问网站](https://dev.hachile.org/)
+[中文网站](https://dev.hachile.org/) / [English](https://dev.hachile.org/en/)
 
 ## 目录
 
@@ -15,7 +15,7 @@
 
 ## 介绍
 
-GPDdev 的开发项目展示页，收录软件、工具与实验。支持中文 / English 切换并保存语言偏好。每个项目使用独立的图形封面或仓库截图，提供 GitHub 链接及已有的在线入口。
+GPDdev 的开发项目展示页，收录软件、工具与实验。中文位于 `/`，英文位于 `/en/`，右上角语言入口在两个网址之间切换。语言由网址决定，直接访问、刷新或分享英文链接都会保持英文；无需 JavaScript。每个项目使用独立的图形封面或仓库截图，提供 GitHub 链接及已有的在线入口。
 
 现收录 20 个项目，按 GitHub Star 数降序展示，数量相同则按仓库名排序，没有固定置顶。循济 TongjiTap（原 Tongji-TapLoop）提供 Android 多步骤点击辅助功能介绍、实际界面截图、[官网入口](https://tap.hachile.org/)和 QQ 交流群号 934139029；hanhua 提供游戏与影视汉化介绍、中文实机截图及在线演示入口。项目功能、下载方式及许可证以各自仓库为准。
 
@@ -34,7 +34,7 @@ node scripts/build.mjs
 python -m http.server 8000
 ```
 
-打开 [本地预览](http://localhost:8000/)。也可以使用其他静态服务器。生成的根目录 index.html 可直接打开；部署文件位于 dist/。
+打开 [中文预览](http://localhost:8000/)或[英文预览](http://localhost:8000/en/)。也可以使用其他静态服务器；部署文件位于 dist/。GitHub Pages 会将 `/en` 自动转到 `/en/`。
 
 ## 更新项目与 Star
 
@@ -43,11 +43,11 @@ python -m http.server 8000
 | data/projects.json | 项目名单、双语文案、技术标签、图片、网站入口与可选 qqGroup 群号 |
 | data/stars.json | 最近一次成功查询的 Star 快照与时间 |
 | index.html | 页面骨架；带 start/end 注释的区块由构建器更新 |
+| en/index.html | 从中文骨架及 data-en 文案生成的英文页面，请勿直接编辑 |
 | assets/style.css | 响应式布局、项目配色与图形封面 |
-| assets/app.js | 中英文切换与语言偏好 |
 | assets/projects/ | 仓库截图和项目横幅 |
-| scripts/build.mjs | 获取 Star、排序、生成卡片并输出 dist/ |
-| test/build.test.mjs | 名单、排序、异常响应和安全转义检查 |
+| scripts/build.mjs | 获取 Star、排序、生成中英文静态页面并输出 dist/ |
+| test/build.test.mjs | 名单、排序、异常响应、安全转义与英文路由检查 |
 | .github/workflows/pages.yml | 每次 main 推送后查询 Star、检查并部署 |
 | CNAME / icon.png | 自定义域名与用户提供的图标 |
 
@@ -68,7 +68,7 @@ GitHub Pages 使用 GitHub Actions。推送到 main 或在 Actions 手动运行 
 
 1. 运行 Node.js 检查。
 2. 使用自动提供的 GITHUB_TOKEN 获取所有项目最新 Star。
-3. 生成静态页面，将 dist/ 部署到 Pages。
+3. 使用同一份 Star 快照生成 `/` 与 `/en/` 两个静态页面，将 dist/ 部署到 Pages。
 
 CI 生成结果只进入部署产物，不会反复产生机器人提交。线上 data/stars.json 可查看该次部署的实际快照；本地快照在下次 --refresh 时更新。排序在每次发布时刷新，不随每位访客实时请求。
 

@@ -21,7 +21,7 @@ button { font:inherit; }
 .topnav { display:flex; align-items:center; gap:30px; font-size:.88rem; font-weight:550; }
 .topnav a { display:inline-flex; align-items:center; min-height:44px; gap:8px; }
 .topnav a:hover { color:var(--accent); }
-#lang-toggle { min-width:48px; min-height:44px; padding:8px 10px; border:1px solid var(--line); border-radius:6px; background:transparent; color:var(--ink); cursor:pointer; transition:background .18s,color .18s; }
+#lang-toggle { justify-content:center; min-width:48px; min-height:44px; padding:8px 10px; border:1px solid var(--line); border-radius:6px; background:transparent; color:var(--ink); cursor:pointer; transition:background .18s,color .18s; }
 #lang-toggle:hover { background:var(--ink); color:var(--bg); }
 #lang-toggle:active { transform:translateY(1px); }
 .hero { display:grid; grid-template-columns:minmax(0,1fr) 255px; gap:48px; align-items:end; padding-top:85px; padding-bottom:80px; }

@@ -51,6 +51,22 @@ export function renderCard(project, index, stars) {
     (website ? '<a href="' + escapeHTML(website) + '">' + pair(['访问网站','Open site']) + ' <span aria-hidden="true">↗</span></a>' : '') + '</div></div>\n</article>';
 }
 
+export function renderEnglishPage(html) {
+  // data-en contains escaped plain text; the Chinese template may also contain line breaks.
+  return html
+    .replace(/<([a-z][a-z0-9]*)\b([^>]*\bdata-en="([^"]*)"[^>]*)>[\s\S]*?<\/\1>/g,
+      (_, tag, attributes, text) => '<' + tag + attributes + '>' + text + '</' + tag + '>')
+    .replace(/<img\b[^>]*\bdata-en-alt="([^"]*)"[^>]*>/g,
+      (image, alt) => image.replace(/\salt="[^"]*"/, () => ' alt="' + alt + '"'))
+    .replace('<html lang="zh-CN">', '<html lang="en">')
+    .replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="Software, tools, and experiments by GPDdev. Browse projects, screenshots, and source code.">')
+    .replace(/<meta property="og:description" content="[^"]*">/, '<meta property="og:description" content="Ideas into working systems. Software, tools, and experiments.">')
+    .replace('<meta property="og:url" content="https://dev.hachile.org/">', '<meta property="og:url" content="https://dev.hachile.org/en/">')
+    .replace('<link rel="canonical" href="https://dev.hachile.org/">', '<link rel="canonical" href="https://dev.hachile.org/en/">')
+    .replace(/<a id="lang-toggle"[^>]*>[\s\S]*?<\/a>/, '<a id="lang-toggle" href="/" lang="zh-CN" hreflang="zh-CN" aria-label="切换为中文">中文</a>')
+    .replace(/\b(href|src)="(assets\/[^\"]*|icon\.png)"/g, '$1="../$2"');
+}
+
 export async function build(refresh = false) {
   const projects = JSON.parse(await readFile(resolve(root,'data/projects.json'),'utf8'));
   if (new Set(projects.map(p=>p.repo)).size !== projects.length) throw new Error('Duplicate repositories');
@@ -74,8 +90,10 @@ export async function build(refresh = false) {
   replaceBlock('updated', '<time datetime="' + snapshot.checkedAt + '">' + new Date(snapshot.checkedAt).toLocaleDateString('en-CA',{timeZone:'Asia/Shanghai'}) + '</time>');
   if (refresh) await writeFile(resolve(root,'data/stars.json'),JSON.stringify(snapshot,null,2)+'\n');
   await writeFile(resolve(root,'index.html'),html);
+  await mkdir(resolve(root,'en'),{recursive:true});
+  await writeFile(resolve(root,'en/index.html'),renderEnglishPage(html));
   await mkdir(resolve(root,'dist'),{recursive:true});
-  for (const file of ['index.html','assets','icon.png','CNAME']) await cp(resolve(root,file),resolve(root,'dist',file),{recursive:true});
+  for (const file of ['index.html','en','assets','icon.png','CNAME']) await cp(resolve(root,file),resolve(root,'dist',file),{recursive:true});
   await mkdir(resolve(root,'dist/data'),{recursive:true});
   await cp(resolve(root,'data/stars.json'),resolve(root,'dist/data/stars.json'));
   await writeFile(resolve(root,'dist/.nojekyll'),'');
