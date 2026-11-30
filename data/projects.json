@@ -21,7 +21,7 @@
     ]
   },
   {
-    "repo": "IASR-Integrated-air-situation-recognition-system",
+    "repo": "IASR",
     "id": "iasr",
     "title": [
       "IASR 空中态势识别",
@@ -429,5 +429,17 @@
     "image": "birthdaypost.png",
     "imageSource": "docs/images/windows-home.png",
     "alt": ["生辰邮局 Windows 端的生日总览与月历，未导入好友资料", "Birthday Post on Windows showing the birthday overview and calendar before importing contacts"]
+  },
+  {
+    "repo": "mail.hachile.org",
+    "id": "hachmail",
+    "title": ["Hachmail", "Hachmail"],
+    "kind": ["网页邮箱", "Webmail"],
+    "desc": [
+      "Hachile 的网页邮箱项目，提供 mail.hachile.org 统一访问入口。目前正在准备上线。",
+      "Hachile's webmail project, with a dedicated entry at mail.hachile.org. Currently being prepared for launch."
+    ],
+    "tags": ["Webmail", "Hachile"],
+    "website": "https://mail.hachile.org/"
   }
 ]

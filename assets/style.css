@@ -65,6 +65,9 @@ h3 { margin:10px 0; font-size:clamp(1.25rem,2vw,1.65rem); font-weight:650; line-
 .drawing { position:relative; width:100%; height:100%; }
 .art-title { position:absolute; left:30px; top:30px; font-size:2.5rem; font-weight:600; line-height:1.1; letter-spacing:-.04em; }
 .art-note { position:absolute; bottom:24px; left:30px; font-family:var(--mono); font-size:.64rem; letter-spacing:.01em; }
+.theme-hachmail { --art-bg:#e7ebde; }.theme-hachmail .drawing { color:#395746; }
+.theme-hachmail svg { width:100%; height:100%; }
+.theme-hachmail .art-title { font-family:Georgia,serif; font-size:2.8rem; font-weight:400; letter-spacing:-.035em; }
 .theme-metro { --art-bg:#eee9dc; }
 .theme-metro svg { width:100%; height:100%; opacity:.95; }
 .theme-metro .art-title { top:auto; bottom:31px; left:auto; right:30px; font-size:1.7rem; letter-spacing:.04em; text-align:right; }

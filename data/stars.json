@@ -1,8 +1,8 @@
 {
-  "checkedAt": "2026-11-29T18:42:07.532Z",
+  "checkedAt": "2026-11-30T06:03:11.563Z",
   "stars": {
     "Shanghai-Metro-Planner": 2,
-    "IASR-Integrated-air-situation-recognition-system": 1,
+    "IASR": 1,
     "bronymap.org": 0,
     "ghc.hachile.org": 0,
     "hanhua": 0,
@@ -20,6 +20,7 @@
     "agi.hachile.org": 0,
     "DayChime": 0,
     "events.hachile.org": 0,
-    "BirthdayPost": 0
+    "BirthdayPost": 0,
+    "mail.hachile.org": 0
   }
 }
