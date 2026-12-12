@@ -60,6 +60,7 @@ export function renderEnglishPage(html) {
     .replace(/<img\b[^>]*\bdata-en-alt="([^"]*)"[^>]*>/g,
       (image, alt) => image.replace(/\salt="[^"]*"/, () => ' alt="' + alt + '"'))
     .replace('<html lang="zh-CN">', '<html lang="en">')
+    .replace('https://site.hachile.org/terms/#tools', 'https://site.hachile.org/terms/en/#tools')
     .replace(/<meta name="description" content="[^"]*">/, '<meta name="description" content="Software, tools, and experiments by GPDdev. Browse projects, screenshots, and source code.">')
     .replace(/<meta property="og:description" content="[^"]*">/, '<meta property="og:description" content="Ideas into working systems. Software, tools, and experiments.">')
     .replace('<meta property="og:url" content="https://dev.hachile.org/">', '<meta property="og:url" content="https://dev.hachile.org/en/">')
