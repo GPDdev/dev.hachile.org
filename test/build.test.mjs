@@ -44,7 +44,9 @@ test('English route has translated HTML, local assets and a working return link 
   for (const html of [chinese, english]) {
     assert.match(html, /hreflang="zh-CN" href="https:\/\/dev\.hachile\.org\/"/);
     assert.match(html, /hreflang="en" href="https:\/\/dev\.hachile\.org\/en\/"/);
-    assert.doesNotMatch(html, /<script\b/);
+    const scripts = html.match(/<script\b[^>]*>[\s\S]*?<\/script>/g) ?? [];
+    assert.equal(scripts.length, 1);
+    assert.match(scripts[0], /^<script defer src="https:\/\/site\.hachile\.org\/guide\/embed-v1\.js" integrity="sha384-[A-Za-z0-9+/]{64}" crossorigin="anonymous" referrerpolicy="origin"><\/script>$/);
   }
   assert.doesNotMatch(english, /(?:src|href)="(?:assets\/|icon\.png)/);
   assert.match(english, /href="\.\.\/assets\/style\.css"/);
