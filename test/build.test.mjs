@@ -3,10 +3,10 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { sortedProjects, fetchStars, renderCard, renderEnglishPage, escapeHTML, root } from '../scripts/build.mjs';
 const projects = JSON.parse(await readFile(root + 'data/projects.json','utf8'));
-test('all 21 unique projects, requested removals, no IASR pin',()=>{
-  assert.equal(projects.length,21);
-  assert.equal(new Set(projects.map(p=>p.repo)).size,21);
-  for (const name of ['screenanswer','mentor-match','jinke','University-faculty-information-system-demo-','IASR','TongjiTap','StrideTune','LiveCue','hanhua','learn.hachile.org','tjwild.hachile.org','agi.hachile.org','DayChime','events.hachile.org','BirthdayPost','mail.hachile.org']) assert.ok(projects.some(p=>p.repo===name));
+test('all 22 unique projects, requested removals, no IASR pin',()=>{
+  assert.equal(projects.length,22);
+  assert.equal(new Set(projects.map(p=>p.repo)).size,22);
+  for (const name of ['screenanswer','mentor-match','jinke','University-faculty-information-system-demo-','IASR','TongjiTap','StrideTune','LiveCue','hanhua','learn.hachile.org','tjwild.hachile.org','agi.hachile.org','DayChime','events.hachile.org','BirthdayPost','mail.hachile.org','last-bus-jiasong']) assert.ok(projects.some(p=>p.repo===name));
   assert.ok(!projects.some(p=>/Lithium|Mars-Base|GHCollege/.test(p.repo)));
   const sample = [{repo:'IASR'},{repo:'Alpha'},{repo:'Zebra'}];
   assert.deepEqual(sortedProjects(sample,{IASR:1,Alpha:1,Zebra:5}).map(p=>p.repo),['Zebra','Alpha','IASR']);
@@ -54,7 +54,7 @@ test('English route has translated HTML, local assets and a working return link 
   assert.match(english, />Back to hachile\.org<\/a>/);
   assert.match(english, />Software for everyday life\. Tools for exploration\. Experiments made real\.<\/p>/);
   const cards = html => [...html.matchAll(/<article[^>]*data-repo="([^"]*)" data-stars="(\d+)"/g)].map(match=>match.slice(1));
-  assert.equal(cards(english).length,21);
+  assert.equal(cards(english).length,22);
   assert.deepEqual(cards(english), cards(chinese));
   for (const project of projects) {
     assert.ok(english.includes('>' + escapeHTML(project.title[1]) + '</h3>'));
@@ -69,4 +69,17 @@ test('English text and image alternatives retain safe escaping',()=>{
   assert.match(english, />A &amp; B &lt;script&gt;<\/p>/);
   assert.match(english, /src="\.\.\/assets\/projects\/demo\.png" alt="A &quot;quoted&quot; image"/);
   assert.doesNotMatch(english, /&amp;amp;|<script>|中文|<br>/);
+});
+
+test('the last bus card links to a playable local game on both routes',async()=>{
+  const game = projects.find(p=>p.repo==='last-bus-jiasong');
+  const html = renderCard(game,0,{[game.repo]:0});
+  assert.ok(html.includes('id="lastbus"'));
+  assert.ok(html.includes('href="https://dev.hachile.org/games/last-bus/"'));
+  assert.ok(html.includes('>在线游玩</span>'));
+  assert.ok(renderEnglishPage(html).includes('>Play now</span>'));
+  const page = await readFile(root + 'games/last-bus/index.html','utf8');
+  assert.ok(page.includes('<title>最后一班嘉松线</title>'));
+  assert.ok(page.includes('three.js authors'));
+  assert.doesNotMatch(page, /<script[^>]+\bsrc=/i);
 });

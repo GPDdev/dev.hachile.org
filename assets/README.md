@@ -16,6 +16,7 @@
 | projects/daychime.png | [源文件](https://github.com/GPDdev/DayChime/blob/main/dist/界面预览.png) |
 | projects/events.jpg | [官网截图](https://events.hachile.org/)，截于 2026-11-26 |
 | projects/birthdaypost.png | [源文件](https://github.com/GPDdev/BirthdayPost/blob/main/docs/images/windows-home.png) |
+| projects/last-bus.jpg | [《最后一班嘉松线》实机标题画面](https://github.com/GPDdev/last-bus-jiasong/blob/main/预览/01%20标题画面.jpg)，[项目 MIT 许可](https://github.com/GPDdev/last-bus-jiasong/blob/main/LICENSE) |
 
 课堂封面的土星照片为卡西尼号作品 [Saturn … Four Years On](https://science.nasa.gov/resource/saturn-four-years-on/)，署名 NASA / JPL / Space Science Institute，沿用项目提供的图像，未另作修改。NASA 未参与本站或课堂项目。
 

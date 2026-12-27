@@ -35,21 +35,21 @@ const drawings = {
 };
 
 export function renderCard(project, index, stars) {
-  const {id, repo, title, desc, kind, tags, image, imageSource, imageKind, imageCredit, imageCreditUrl, alt, website, qqGroup} = project;
+  const {id, repo, title, desc, kind, tags, image, imageSource, imageKind, imageCredit, imageCreditUrl, alt, website, websiteLabel, qqGroup} = project;
   const url = 'https://github.com/GPDdev/' + repo;
   const visual = image
     ? '<img src="assets/projects/' + escapeHTML(image) + '" alt="' + escapeHTML(alt[0]) + '" data-en-alt="' + escapeHTML(alt[1]) + '" loading="lazy" decoding="async">'
     : drawings[id];
   if (!visual) throw new Error('Missing artwork: ' + id);
   const caption = image ? '<a class="image-credit" href="' + escapeHTML(imageCreditUrl || url + '/blob/main/' + imageSource) + '">' + pair(imageCredit || (imageKind === 'cover' ? ['项目原图 ↗','Project artwork ↗'] : ['README 截图 ↗','README screenshot ↗'])) + '</a>' : '';
-  return '<article class="project-card theme-' + id + '" data-repo="' + escapeHTML(repo) + '" data-stars="' + stars[repo] + '">\n' +
+  return '<article' + (websiteLabel ? ' id="' + escapeHTML(id) + '"' : '') + ' class="project-card theme-' + id + '" data-repo="' + escapeHTML(repo) + '" data-stars="' + stars[repo] + '">\n' +
     '  <div class="project-art' + (image ? ' has-image' : '') + '">' + (image ? visual : '<div class="drawing" aria-hidden="true">' + visual + '</div>') + caption + '</div>\n' +
     '  <div class="project-body"><div class="card-meta"><span class="project-number">' + String(index + 1).padStart(2,'0') + '</span>' + pair(kind) + '<span class="stars" aria-label="' + stars[repo] + ' GitHub stars"><span aria-hidden="true">☆</span> ' + stars[repo] + '</span></div>\n' +
     pair(title, 'h3') + pair(desc, 'p', 'class="project-description"') +
     '<ul class="tags" aria-label="Technologies">' + tags.map(t=>'<li>'+escapeHTML(t)+'</li>').join('') + '</ul>' +
     (qqGroup ? '<p class="project-community">' + pair(['QQ 交流群','QQ group']) + '<strong>' + escapeHTML(qqGroup) + '</strong></p>' : '') +
     '<div class="project-links"><a href="' + url + '">GitHub <span aria-hidden="true">↗</span></a>' +
-    (website ? '<a href="' + escapeHTML(website) + '">' + pair(['访问网站','Open site']) + ' <span aria-hidden="true">↗</span></a>' : '') + '</div></div>\n</article>';
+    (website ? '<a href="' + escapeHTML(website) + '">' + pair(websiteLabel || ['访问网站','Open site']) + ' <span aria-hidden="true">↗</span></a>' : '') + '</div></div>\n</article>';
 }
 
 export function renderEnglishPage(html) {
@@ -95,7 +95,7 @@ export async function build(refresh = false) {
   await mkdir(resolve(root,'en'),{recursive:true});
   await writeFile(resolve(root,'en/index.html'),renderEnglishPage(html));
   await mkdir(resolve(root,'dist'),{recursive:true});
-  for (const file of ['index.html','en','assets','icon.png','CNAME']) await cp(resolve(root,file),resolve(root,'dist',file),{recursive:true});
+  for (const file of ['index.html','en','assets','games','icon.png','CNAME']) await cp(resolve(root,file),resolve(root,'dist',file),{recursive:true});
   await mkdir(resolve(root,'dist/data'),{recursive:true});
   await cp(resolve(root,'data/stars.json'),resolve(root,'dist/data/stars.json'));
   await writeFile(resolve(root,'dist/.nojekyll'),'');
