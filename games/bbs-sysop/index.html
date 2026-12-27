@@ -1,0 +1,1044 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>站长：1998—2026</title><style>*{box-sizing:border-box}
+:root{--bg:#080f1c;--paper:#101e2e;--soft:#172d40;--ink:#e7f1f6;--dim:#93aebe;--line:#2a485e;--key:#7df2ca;--on:#03271c;--gold:#ffd28b;--bad:#ff9486;--radius:5px;--mono:'Cascadia Mono',Consolas,monospace}
+body{margin:0;color:var(--ink);background:var(--bg);font:15px/1.65 'Microsoft YaHei UI','Microsoft YaHei',sans-serif;min-height:100vh;overflow-wrap:anywhere}
+button,input,textarea,select{font:inherit;color:inherit;border-radius:var(--radius);border:1px solid var(--line);background:var(--soft);padding:9px 14px}
+button{cursor:pointer;transition:background .12s,border-color .12s,color .12s}
+button:hover:not(:disabled),button:focus-visible{border-color:var(--key);color:var(--key)}
+button:active:not(:disabled){transform:translateY(1px)}
+button:disabled{opacity:.46;cursor:default}
+button.primary,.tabs button.active,button.primary:hover:not(:disabled){background:var(--key);color:var(--on);border-color:var(--key);font-weight:bold}
+button.primary:hover:not(:disabled){filter:brightness(1.12)}
+button.clear{border:0;background:transparent;padding:3px 6px}
+input,textarea,select{background:var(--bg);width:100%;margin:5px 0 12px}
+:focus-visible{outline:2px solid var(--key);outline-offset:2px}
+textarea{resize:vertical}
+h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.4}
+h2{font-size:23px}h3{font-size:17px}
+p+p{margin-top:8px}
+b,strong{font-weight:700}
+small,.minor{font-size:13px;color:var(--dim)}
+.mono,time,.stat b,.chip,.year,.kbd{font-family:var(--mono)}
+.key,a{color:var(--key)}.gold{color:var(--gold)}.bad{color:var(--bad)}
+.line,.row,.tabs,.top,.bar,.chip,.profile,.actions{display:flex;align-items:center;gap:10px}.line,.top,.bar,.tabs{justify-content:space-between}
+.row{flex-wrap:wrap}.grow{flex:1}.block{display:block;width:100%}
+.stack{display:grid;gap:12px}
+.sep{border-top:1px solid var(--line);margin:18px 0}
+canvas{image-rendering:pixelated}
+.cover{position:relative;isolation:isolate;overflow:hidden;width:100%;min-height:100svh;display:flex;align-items:center;background:#090e21;color:#f9edc9}
+.back{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:67% center;z-index:-3}
+.cover:after,.e0:after{content:'';pointer-events:none;position:absolute;inset:0;background:repeating-linear-gradient(transparent 0 3px,#06122515 3px 4px);z-index:5}
+.cover:before{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#050b1d88,transparent 56%);z-index:-1}
+.start{margin:55px 0 65px 10vw;width:clamp(245px,min(24vw,45vh),440px);text-shadow:0 3px #080d1f}
+.start svg{display:block;width:100%;filter:drop-shadow(0 6px 0 #ad674d) drop-shadow(0 5px 0 #171323);margin:15px 0 20px}
+.stamp,.eyebrow{font: bold 13px var(--mono);letter-spacing:2px;color:#89efcd}
+.stamp{display:flex;gap:10px;align-items:center;white-space:nowrap}
+.stamp:after{content:'';height:2px;background:#83d8bc77;flex:1}
+.dates{font:bold clamp(26px,min(2.95vw,5.5vh),56px) var(--mono);display:flex;align-items:center;gap:12px;letter-spacing:.1em;color:#ffcd82}
+.dates i{height:4px;background:currentColor;flex:1}
+.subtitle{font-size:clamp(14px,1.2vw,22px);letter-spacing:.3em;margin:7px 0 clamp(24px,5vh,55px)}
+.menu{display:grid;gap:5px}
+.menu button{border:1px solid transparent;background:transparent;color:#e4e9ff;text-align:left;padding:7px 12px;font-size:clamp(16px,min(1.4vw,2.65vh),24px);font-weight:bold;letter-spacing:.12em;border-radius:0}
+.menu button:before{content:'▶';display:inline-block;width:2em;color:#87eeca;font-size:.8em}
+.menu button.primary,.menu button:hover{color:#0d2430;background:#83efc6;box-shadow:4px 4px #237169;border-color:#b9ffe9}
+.menu button.primary:before,.menu button:hover:before{color:#144742}
+.foot,.toggle{position:absolute;color:#bccee5;font-size:13px;letter-spacing:1px}.foot{left:4vw;right:4vw;bottom:3.5vh;display:flex;justify-content:space-between;text-shadow:0 1px 3px #000}
+.toggle{top:4vh;right:4vw;padding:6px 12px;background:#07132bc7;border:1px solid #a1bdde55;color:white}
+.blink{animation:blink 1.2s steps(2) infinite}@keyframes blink{50%{opacity:.2}}
+dialog{background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:var(--radius);padding:0;max-width:min(540px,94vw);width:100%;max-height:91svh;box-shadow:0 20px 90px #0006}
+dialog::backdrop{background:#040a19b8;backdrop-filter:blur(4px)}
+dialog[open]{animation:pop .16s ease-out}
+@keyframes pop{from{transform:translateY(7px);opacity:.55}}
+.dbody{padding:22px}.dtitle{position:sticky;top:0;background:var(--soft);padding:12px 20px;z-index:2;border-bottom:1px solid var(--line)}
+.dtitle button{font-size:22px;line-height:1}
+dialog h3,.bar b{color:var(--key)}
+#toast{position:fixed;bottom:5%;left:50%;transform:translateX(-50%);padding:10px 20px;border-radius:4px;color:#ffefda;background:#172537;box-shadow:0 8px 40px #0004;z-index:200;border:1px solid #486178;max-width:92vw}
+.e0{--bg:#04130f;--paper:#071d18;--soft:#0b2b23;--ink:#bcf9d6;--key:#73ffc0;--dim:#83b79e;--line:#265846;--radius:0px;font-family:var(--mono),'Microsoft YaHei',sans-serif;background-image:linear-gradient(120deg,#0c382c33,transparent);position:relative}
+.e0 .mast canvas{filter:grayscale(1) sepia(1) hue-rotate(90deg) saturate(1.6)}
+.e0 h2{font-family:'SimHei','Microsoft YaHei',sans-serif;letter-spacing:2px}
+.e1,.e2,.e3,.e4,.e5{--bg:#ecf3fb;--paper:white;--soft:#f0f6ff;--ink:#1d354d;--dim:#4c6780;--line:#bfd0e3;--key:#1555a4;--on:white;--gold:#975009;--bad:#b4402e}
+.e1{--radius:1px;font-family:Tahoma,SimSun,serif;--line:#a5c3de;--bg:#d5e6f5}
+.e1 .bar,.e1 .tabs{background:linear-gradient(#f5faff,#bcd7ef)}
+.e1 .bar{font-weight:bold}
+.e1 button:not(.clear,.active,.primary){box-shadow:inset 1px 1px white,inset -1px -1px #55759633}
+.e2{--bg:#e7edf5;--key:#275498;--line:#cfdae9;--radius:4px}
+.e2 .tabs{background:#305b9b;color:white}.e2 .tabs button.active{background:white;color:#275498}
+.e3{--bg:#e6f0f0;--key:#007968;--soft:#e9f7f3;--line:#c1ded8;--radius:12px}
+.e4{--bg:#fff4eb;--soft:#fff8f2;--ink:#3b2c29;--line:#edd7c8;--key:#b34221;--dim:#806660;--radius:16px}
+.e5{--bg:#111329;--ink:#f3f4ff;--paper:#1b1e37;--soft:#252946;--dim:#afb9d8;--line:#373e66;--key:#a5c5ff;--gold:#ffd799;--bad:#ff9a91;--on:#142140;--radius:14px}
+.e3 button,.e4 button,.e5 button{border-radius:10px}
+.shell{width:min(1136px,94%);margin:0 auto;padding-bottom:28px}
+.top{padding:10px 1px;font-size:14px}
+.brand{font-weight:bold;letter-spacing:1px}
+.mast{background:#142449;color:white;position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;gap:25px;padding:21px 26px;border-radius:var(--radius) var(--radius) 0 0}
+.mast canvas{position:absolute;height:100%;width:75%;right:0;top:0;z-index:-2}
+.mast:before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#091931 25%,#162f52cc 45%,transparent 90%)}
+.e0 .mast:before{background:linear-gradient(90deg,#04251c 25%,#08261eee 45%,transparent)}
+.year{font-size:40px;letter-spacing:-2px;line-height:1;color:#ffda94;font-weight:bold}
+.mast h1{font-size:24px;letter-spacing:2px}
+.mast small{color:#e6e9ff}
+.tabs{background:var(--paper);border:1px solid var(--line);padding:5px;gap:3px;border-radius:0 0 var(--radius) var(--radius)}
+.tabs button{flex:1;background:transparent;border:1px solid transparent;font-size:15px;padding:7px 3px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0}
+.stat,.panel{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);min-width:0}
+.stat{padding:11px 16px;text-align:left}
+.stat b{font-size:22px;line-height:1.3;display:block}
+.track{display:block;height:4px;margin-top:8px;background:var(--line);overflow:hidden;border-radius:2px}
+.track i{display:block;height:100%;background:var(--key)}
+.track i.warn{background:var(--bad)}
+.grid{display:grid;grid-template-columns:1.78fr 1fr;gap:14px;align-items:start}
+.bar{background:var(--soft);border-bottom:1px solid var(--line);border-radius:var(--radius) var(--radius) 0 0;padding:9px 17px;min-height:43px}
+.pad{padding:18px 22px}
+.letter{font-size:16px;line-height:1.85;margin:13px 0 16px;white-space:pre-wrap}
+.echo{border-left:3px solid var(--gold);padding:5px 12px;color:var(--gold);margin-bottom:14px;font-size:14px}
+.choice{display:flex;align-items:center;gap:14px;text-align:left;width:100%;background:var(--paper);padding:11px 13px;margin-top:9px}
+.choice:hover:not(:disabled){background:var(--soft)}
+.kbd{font-size:15px;font-weight:bold;text-align:center;color:var(--key);border:1px solid var(--line);background:var(--soft);padding:2px 8px;border-radius:4px}
+.effects{display:flex;flex-wrap:wrap;gap:3px 13px;font-size:13px;color:var(--dim);margin-top:2px}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.actions button{padding:8px 10px;text-align:left}
+.actions small{display:block;font-size:12px}
+.advice{padding:12px 14px;background:var(--soft);border-radius:var(--radius);font-size:14px}
+.link{color:var(--key);cursor:pointer}
+.link:hover{text-decoration:underline}
+.listitem{padding:13px 0;border-bottom:1px solid var(--line);text-align:left;display:flex;align-items:center;gap:13px;width:100%;background:none;border-width:0 0 1px;border-radius:0}
+.listitem:last-child{border-bottom:0}
+.avatar{width:38px;height:38px;flex:none;vertical-align:middle;border-radius:var(--radius)}
+.e0 .avatar{filter:sepia(.75) hue-rotate(88deg)}
+.e2 .avatar,.e3 .avatar,.e4 .avatar,.e5 .avatar{border-radius:100%}
+.people,.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.projects{grid-template-columns:repeat(2,minmax(0,1fr))}
+.profile{padding:13px;text-align:left}
+.figure{width:100%;max-height:140px;overflow:visible}
+blockquote{margin:15px 0;border-left:3px solid var(--key);padding:5px 12px;white-space:pre-wrap}
+.footer{font-size:12px;color:var(--dim);padding:16px 1px}
+.tag{font-size:12px;border:1px solid var(--line);border-radius:var(--radius);padding:1px 7px;color:var(--key);white-space:nowrap}
+@media(max-width:900px){.grid{grid-template-columns:1.6fr 1fr}.pad{padding:15px}.actions{grid-template-columns:1fr}.hide{display:none}.start{margin-left:6vw}}
+@media(max-width:720px){
+ body{font-size:14px}.cover{align-items:flex-end}.cover .back{height:58%;object-position:71% center;object-fit:cover}.cover:before{background:linear-gradient(transparent 30%,#090e21 57%)}.start{margin:34vh auto 60px;width:min(82%,330px);text-align:center}.start svg{width:150px;margin:12px auto 16px}.dates{width:190px;margin:auto;font-size:23px}.stamp{display:none}.subtitle{font-size:14px;margin:8px auto 20px}.menu button{padding:6px 15px}.foot{font-size:11px;justify-content:center}.toggle{top:14px}
+ .shell{width:94%}.grid,.projects{grid-template-columns:1fr}.actions{grid-template-columns:1fr 1fr}.top{padding:7px 0;gap:3px;font-size:13px}.top .row{gap:3px}.brand{letter-spacing:0}.mast{padding:18px 12px;gap:14px}.mast h1{font-size:18px}.year{font-size:30px}.mast canvas{width:100%}.mast small{font-size:11px}
+ .tabs{gap:0;padding:3px}.tabs button{font-size:13px;padding:8px 0}.stat{padding:6px 7px}.stats{gap:4px;margin:10px 0}.stat small{font-size:11px}.stat b{font-size:16px}.letter{font-size:15px}.choice{padding:10px;gap:9px}.bar{padding:9px 13px}.effects{gap:1px 8px;font-size:12px}.row{gap:6px}.dbody{padding:16px}.dtitle{padding:10px 14px}.pad{padding:13px}.mob{display:block!important}.footer{flex-wrap:wrap}.avatar{width:34px;height:34px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.boards{margin-top:12px}.stat em{font-style:normal}
+@media(min-width:901px) and (max-height:810px){
+ .top{padding:5px 0}.mast{padding:13px 20px}.year{font-size:34px}.tabs button{padding:4px}.stats{margin:9px 0}.stat{padding:6px 14px}.pad{padding:14px 18px}.choice{padding:8px 12px}.letter{margin:9px 0 11px}.bar{min-height:36px;padding:6px 16px}
+}
+@media(max-width:720px){
+ .grid>.stack{display:contents}.grid>aside{grid-row:2}.grid>aside .panel:nth-child(2){display:none}
+ .mast:before,.e0 .mast:before{background:linear-gradient(90deg,#091931ec 25%,#14244db5 85%,#14244d33)}
+ .e0 .mast:before{background:linear-gradient(90deg,#04251cee 40%,#08261eab)}
+ .cover:before{background:linear-gradient(transparent 29%,#090e21ee 50%,#090e21 58%)}
+ .grid>aside .stack{gap:8px}.boards button{padding:6px 8px}
+}
+@media(min-width:721px) and (max-aspect-ratio:13/10){.cover .back{object-position:56% center}.cover:before{background:linear-gradient(90deg,#050b1d 2%,#050b1dcc 28%,transparent 70%)}}
+@media(min-aspect-ratio:2/1){.cover .back{object-fit:fill}}
+
+.wire,.pairs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;width:min(260px,100%);margin:auto}.wire button,.pairs button{padding:0;aspect-ratio:1;display:grid;place-items:center}.wire button{display:block;color:var(--dim)}.wire svg{display:block;width:100%}.wire button.hot{color:var(--key);background:var(--bg)}.pairs .avatar{width:70%;height:70%}.pairs button{font-size:24px}.wire button:hover:not(:disabled){color:var(--gold)}.shift{margin-top:10px}.shift button{font-size:14px}
+@media(max-width:720px){.shift{margin-bottom:8px}.grid>.stack>.panel:last-child{order:3}.grid>aside{grid-row:auto;order:2}.grid>.stack>.panel:first-child{order:1}}
+</style></head><body><main id="app"></main><dialog></dialog><div id="toast" role="status" hidden></div><input type="file" id="file" hidden accept=".json,application/json"><script>'use strict';
+// All scene coordinates are integer pixels.
+function scene(el,small=false){
+ const c=el.getContext('2d'),W=el.width,H=el.height;let seed=43256;
+ const dice=n=>Math.floor((seed=seed*16807%2147483647)/2147483647*n)
+ const r=(x,y,w,h,k)=>{c.fillStyle=k;c.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))}
+ function line(x,y,X,Y,k,t=1){let n=Math.max(Math.abs(x-X),Math.abs(y-Y),1);for(let i=0;i<=n;i++)r(x+(X-x)*i/n,y+(Y-y)*i/n,t,t,k)}
+ function oval(x,y,w,h,k){for(let j=-h;j<=h;j++){let q=Math.round(w*Math.sqrt(1-j*j/(h*h)));r(x-q,y+j,2*q+1,1,k)}}
+ function grad(x,y,w,h,colors){let g=c.createLinearGradient(0,y,0,y+h);colors.forEach((z,i)=>g.addColorStop(i/(colors.length-1),z));r(x,y,w,h,g)}
+ function glow(x,y,rad,color){let g=c.createRadialGradient(x,y,0,x,y,rad);g.addColorStop(0,color);g.addColorStop(1,'transparent');r(x-rad,y-rad,rad*2,rad*2,g)}
+ const ink='#090f24',night='#101937',light='#ffcc87',aqua='#6efcc4';
+ if(small){c.save();c.scale(1,.68);c.translate(0,-14)}
+ grad(0,0,480,166,['#0d1945','#283d87','#536ac4','#9b83c4','#f39a90'])
+ for(let i=0;i<190;i++){let x=dice(480),y=dice(89);r(x,y,1,1,['#add4ff','#7d91de','#fff4d5'][i%3]);if(i%18==0){r(x-1,y,3,1,'#b3ccfa');r(x,y-1,1,3,'#fff3db')}}
+ glow(348,36,42,'#6dceff88');oval(348,36,small?5:12,12,'#ffedd0');oval(small?350:353,32,small?5:11,11,'#304789')
+ for(let i=0;i<30;i++){let x=dice(480),y=45+dice(82);for(let j=0;j<8;j++)r(x+dice(45),y+dice(5),dice(50),1+dice(3),i%2?'#ffbbcb35':'#45469042')}
+ for(let i=0;i<2;i++)for(let x=0;x<480;){let w=8+dice(26),y=91+i*21+dice(31),k=i?'#363f80':'#5f5da2';r(x,y,w,92,k);r(x+3,y-3,6,3,k);if(dice(3)==0)r(x+5,y-11,1,11,k);for(let b=2;b<w-2;b+=4)for(let j=y+3;j<165;j+=6)if(!dice(4))r(x+b,j,2,2,dice(3)?'#9398d4':light);x+=w+2}
+ // Clock tower and dormitories
+ let x=small?340:235;
+ r(x-11,85,23,79,'#222b60');r(x-9,77,19,10,'#303871');r(x-13,86,27,2,'#161f4d');
+ for(let i=0;i<17;i++)r(x-i*.68,61+i,1+Math.floor(1.36*i),1,'#181f49')
+ r(x,51,1,15,'#182246');r(x,51,1,2,'#ffb498');glow(x,52,4,'#ff584fcc')
+ for(let j=0;j<4;j++)r(x-7+j*4,79,2,6,'#ffd698')
+ oval(x,98,8,8,'#101b3b');oval(x,98,6,6,light);line(x,98,x-3,96,ink);line(x,98,x+1,93,ink);glow(x,98,14,'#ffd68955')
+ for(let j=-1;j<=1;j++)r(x+j*5-1,111,2,16,'#e2a677')
+ for(let x=0;x<480;x+=61){let y=128+dice(19);r(x,y,60,80,'#1b2857');r(x-1,y,62,2,night);r(x+5,y-4,25,4,'#293463');for(let j=y+5;j<=183;j+=10){r(x,j+7,60,1,night);for(let i=3;i<59;i+=7){r(x+i,j,4,6,dice(3)?'#0d1838':dice(2)?'#ffba71':'#ffeeaa');r(x+i+2,j,1,6,'#303362')}}}
+ for(let i=0;i<120;i++){let x=dice(480),y=170+dice(20);r(x,y,3,36,ink);for(let j=0;j<10;j++)oval(x+dice(15)-7,y-dice(12),dice(7)+1,dice(6)+1,j<2?'#283561':'#101d42')}
+ if(small){c.restore();return}
+ for(let j of [0,5,19])for(let i=0;i<280;i++)r(160+i,68+j+Math.sin(i*.013)*26-i*.18,1,1,'#111934')
+ r(0,0,168,215,ink);r(165,0,10,193,night);r(174,0,2,193,'#5763a0');r(273,0,6,185,night);r(279,0,1,185,'#6878bc');r(0,183,480,24,night);r(169,183,310,2,'#6769a0')
+ for(let i=0;i<5;i++){r(159,i*6-5,282,5,'#111837');r(159,i*6-1,282,1,'#414981')}
+ for(let x of [185,381]){r(x,0,1,32,night);r(x,32,1,9,night);r(x-1,41,3,4,night)}
+ // shelves
+ for(let y of [8,67,134,192]){for(let i=0;i<162;){let w=4+dice(10),h=24+dice(26),k=['#152346','#2b2b4c','#203156','#382940','#1a2948'][dice(5)];r(i,y-h,w,h,k);r(i+2,y-h+3,w-3,2,'#ffffff15');r(i+1,y-6,w-2,1,'#ffffff15');i+=w+1}r(0,y,165,6,night);r(0,y,165,1,'#364670')}
+ r(429,0,51,190,ink);for(let x=429;x<480;x+=9)grad(x,0,7,183,['#1d2244','#364370','#171c36'])
+ // desktop
+ grad(0,204,480,66,['#97545c','#64364b','#351e39']);r(0,205,480,2,'#ee9366');for(let i=0;i<170;i++)r(dice(480),206+dice(64),dice(50),1,i%2?'#ffb97b20':'#18102b4a')
+ for(let y of [216,238,265])r(0,y,480,1,'#2e1d36')
+ // reading lamp
+ oval(209,207,19,4,ink);r(201,202,14,5,'#4e3955');line(205,200,184,154,ink,5);line(205,200,184,154,'#74506b',2);line(184,154,202,124,ink,5);line(184,154,202,124,'#986376',2)
+ oval(186,156,5,5,ink);oval(186,156,2,2,'#c97b69');oval(210,126,12,7,'#f5884c')
+ for(let j=0;j<16;j++){r(199-j*.5,126+j,23+j,1,'#ae4753');r(202-j*.5,126+j,9+j*.5,1,'#ff9952')}
+ r(190,141,41,3,'#f37d44');r(192,144,37,2,'#ffe996');oval(210,146,5,3,'#fff7cc');glow(211,158,51,'#ff9c4177')
+ for(let j=0;j<50;j++)r(192-j*.5,147+j,37+j,1,'rgba(255,186,65,'+(.22-j*.004)+')')
+ oval(225,209,54,10,'#ffc04a44')
+ // textbooks
+ for(let j=0;j<4;j++){let x=205+dice(11),y=197-8*j;r(x-1,y,59,9,ink);r(x,y,57,7,['#cb6452','#447a85','#ab534e','#e09257'][j]);r(x+2,y+1,44,5,'#ffca88');r(x+5,y+4,40,1,'#c87e66');r(x+49,y+1,2,5,light)}
+ // monitor
+ oval(333,211,95,10,'#271933')
+ r(296,184,72,24,ink);r(298,185,66,22,'#695369');r(301,198,49,9,'#c08275')
+ r(285,204,90,9,ink);r(286,204,86,6,'#926270');r(286,204,70,4,'#ffba86')
+ for(let i=0;i<33;i++)r(372+i,79+Math.floor(i*.6),2,118-i,'#433653')
+ r(373,81,14,114,'#78506a');for(let i=0;i<9;i++)r(388+i%3*4,109+Math.floor(i/3)*14,2,12,ink)
+ function box(x,y,w,h,k,d=3){r(x+d,y,w-2*d,h,k);r(x,y+d,w,h-2*d,k);r(x+1,y+1,w-2,h-2,k)}
+ box(260,76,123,123,ink);box(262,78,119,118,'#8a6271');box(262,78,116,114,'#ebb48a');r(265,78,110,2,'#ffdfac');r(262,82,2,105,'#ffdb92')
+ box(268,84,104,86,'#fff0b4');box(268,83,104,86,'#a46c63');box(270,85,102,84,'#69495a');box(272,87,98,80,ink,5);box(275,89,92,76,'#092a32',6)
+ glow(321,125,45,'#167355aa');r(280,94,16,1,'#518776');r(279,95,6,1,'#518776')
+ c.fillStyle=aqua;c.font='bold 13px monospace';c.fillText('> BBS_',289,123)
+ c.font='6px monospace';c.fillText('SYSOP LOGIN',290,136)
+ for(let i=0;i<37;i++)r(276,91+i*2,90,1,'#0013112e')
+ r(272,177,18,6,'#8a5560');r(273,178,16,3,'#593952');for(let i=0;i<4;i++)r(326+6*i,179,4,3,'#936260')
+ r(354,175,14,10,'#966463');r(355,176,11,7,'#ffd499');r(358,178,4,2,aqua);glow(360,179,9,'#66ffb6aa')
+ r(253,163,25,23,'#ba684a');r(253,162,25,21,'#ffe077');r(254,163,23,3,'#f1b458');for(let j=0;j<3;j++)r(257,170+j*3,9+dice(8),1,'#ac6748')
+ // floppy disks and coffee
+ for(let j=0;j<2;j++){r(164+5*j,221-j*6,32,21,ink);r(165+5*j,221-j*6,30,18,'#3e4663');r(170+5*j,221-j*6,20,7,'#a7a1a1');r(182+5*j,221-j*6,4,6,night);r(169+5*j,231-j*6,21,8,'#eed599')}
+ oval(233,229,24,5,'#291933');oval(215,214,10,9,'#ffc379');oval(215,214,7,6,'#633247');box(216,197,27,32,'#eb9758');r(220,199,13,27,'#ffdc96');oval(229,197,13,3,'#fff4ba');oval(229,197,11,2,'#592632');r(225,209,7,6,'#ca5447');r(226,208,2,1,'#ca5447');r(229,208,2,1,'#ca5447')
+ // curled cat
+ oval(433,209,40,8,ink);oval(439,195,29,17,'#11142c');oval(439,192,26,13,'#302642');oval(429,193,19,12,'#1a1c35')
+ for(let i=0;i<12;i++){r(397+i*.15,174+i,i+1,1,ink);r(426-i,174+i,i+1,1,ink)}
+ oval(412,194,16,13,ink);line(401,193,403,191,light);line(403,191,406,193,light);line(416,193,419,191,light);line(419,191,422,193,light);r(411,196,2,1,'#ff8b83');oval(405,206,7,3,'#df9678');oval(422,206,6,3,'#df9678');oval(451,205,17,5,'#24172f')
+ // keyboard and mouse
+ for(let j=0;j<28;j++){r(273-j*.51,220+j,111+j*.8,1,ink);if(j<24)r(274-j*.51,220+j,109+j*.8,1,j<21?'#f6b180':'#aa6464')}
+ for(let j=0;j<4;j++)for(let i=0;i<15;i++){let x=277-j*2.5+i*(6.9+j*.34),y=222+5*j;if(j==3&&i>2&&i<9){if(i==3){r(x,y,46,4,'#734358');r(x,y,46,3,'#ffdaa0')}continue}r(x,y,6,4,'#523752');r(x,y,5,3,i==12&&j==2?'#de6842':i>11?'#c7806a':'#ffdfa8')}
+ for(let i=0;i<26;i++)r(415+Math.sin(i/5)*4,207+i,2,1,ink)
+ oval(413,237,11,9,ink);oval(412,235,10,8,'#df946f');oval(411,233,8,6,'#ffc68c');r(411,227,1,6,'#864b53')
+ // dark left edge and vignette
+ let shade=c.createLinearGradient(0,0,222,0);shade.addColorStop(0,'#070c20ef');shade.addColorStop(.55,'#080d22dc');shade.addColorStop(1,'#070b1e00');r(0,0,225,270,shade)
+ grad(0,245,480,25,['#080c2200','#080c22bb'])
+}
+function logo(){
+ const paths=[['0011000000110000','0001100000110000','0001100000110000','1111111100111111','1111111100111111','0000000000110000','0110011000110000','0110011000110000','0111011011111111','0011011011111111','0011110011000011','0000110011000011','0011111111000011','1111111011111111','1110000011111111','0000000011000011'],['0001100000001100','0001100000011100','0001100001111000','0001100111100000','0001111110000000','0001110000000000','1111111111111111','1111111111111111','0001100110000000','0001100011000000','0001100001100000','0001100010110000','0001101110011100','0001111100001111','0001110000000011','0001000000000000']]
+ return '<svg aria-label="站长" role="img" viewBox="0 0 35 16" shape-rendering="crispEdges" fill="currentColor">'+paths.map((p,i)=>'<g transform="translate('+i*19+' 0)">'+p.map((row,y)=>[...row].map((v,x)=>v==1?'<rect x="'+x+'" y="'+y+'" width="1" height="1"/>':'').join('')).join('')+'</g>').join('')+'</svg>'
+}
+
+// 标题 | 发信人 | 来信 | 三个选项（经费，信任，人气，留存）| 版面 | 当年主题 | 正文 | 回帖
+const script=`
+第一根网线|南风|机房老师把淘汰的 486 留给了我们。隔壁楼的人听说这里能聊天，抱着一卷网线站在门口。今晚先开哪一道门？
+把网线扯到七号楼|-3,1,32,0|一头系上网线，一头系上网球。第三次，七号楼的人接住了。
+请系里接管机房|6,-3,10,0|老师留下了钥匙，也留下了一张值班表。每晚十一点关门。
+先把规矩写在门口|0,8,0,4|第一条是「别用真名取笑别人」。有人在下面回了一句，收到。
+水楼|喂，七号楼看得见吗？|我是九号楼的。刚把那台风扇特别响的机器开起来，谁能看见这行字，回个 1。|1。你们楼四层最东边那扇窗，是不是亮了一下？
+#
+午夜的长途费|小满|城西校区还没接进校园网。有人每天夜里拨号上站，只为了看文学版那篇连载。电话账单寄到了宿舍。
+开通离线打包下载|-4,4,16,5|一张软盘就装下了整版的秋天。
+找电话亭老板赞助|5,-4,12,0|连载下面多了一行卖电话卡的小字。
+请两边轮流带盘|0,6,3,2|每周五最后一班校车，多了一只写着站名的信封。
+文摘|小说写到一半，宿舍断电了|上次写到他在南门等人。今晚我去楼下借了纸笔，明早再敲进来。|我在城西。电话费还有两块，先告诉我他等到了吗？
+#
+零点前的备份|二进制|有人把系统日期改成明年，精华区的文章全跑到了第一页。修日期、换盘和跨年晚会只够顾一件。
+买盘重建索引|-6,2,0,17|一万多个时间戳终于排好了队。最早那条只有一个字。
+把倒计时放在首页|0,2,24,-6|零点整有三屏「新年好」。几个旧版面的日期从此差了整整一百年。
+卖一批站衫|7,0,3,-3|背后印了四位数的年份，洗过一回，最后一位掉了。
+技术|谁把日期调成 1900 年了|我突然成了本站最老的人。顺便问一下，怎么备份自己的信箱？|把信寄给我吧，我拿打印机给你打一份。
+#
+一把空椅子|南风|明年我就要办离校手续了。最近夜班总是一个人看六个版，错删一篇文章，第二天就得写三封道歉信。下一届怎么选？
+全站投票选版主|-2,9,7,2|计票计到清晨。新来的版主把每一张反对票都读完了。
+把夜班交给熟人|4,-3,0,6|值班电话终于有人接了。落选的人另开了一个小站。
+办新手训练营|-4,4,21,1|报名表上，连平时只看不说话的人也留了名字。
+站务|征集一下，大家觉得版主该做什么|我以为是整理精华区。上任第三天，半夜两点还在劝人别吵。|再添一条，劝完了自己也早点睡。
+#
+第一批毕业生|南风|明年毕业，离校手续的最后一栏是注销机房账号。我在这儿有三年的私信，能不能给毕业的人发一把回来的钥匙？
+给校友保留完整账号|-5,8,4,9|门房多了一本校友通讯录。南风把第一页留给了下一届。
+转为只读纪念号|0,3,-3,13|个人签名冻结在毕业那天。没有一条被改掉。
+回收账号迎接新生|5,-8,24,-6|一排短名字重新亮了起来。有人对着陌生人喊了声师兄。
+水楼|出一辆自行车，附送后座|前刹偶尔响，铃铛不响。后座载过一个人，后来她去南方了。|车我收了。以后每年回来，找我借就行。
+#
+一场没有舞台的演出|阿灯|广播站想办网络歌会。有人提议让大家戴上耳机，在寝室里唱。只有一条上行线路，试听时整栋楼都卡住了。
+借专线做直播|-6,3,32,0|有人跑调，有人敲暖瓶打拍子，楼道里全是回声。
+把录音分批放出来|-2,4,9,10|每首歌都配了一个小文本，写明是哪扇窗里传来的。
+让音像店冠名|8,-6,18,-2|横幅挂了一个月，老板的儿子唱了三次开场。
+水楼|昨晚第三个唱歌的，你还在吗|唱到一半你那头的水壶开了。今天整层楼都在学那声口哨。|在。室友说热得快必须还给他了。
+#
+鼠标也能上站|二进制|新生围在终端前，不知道怎么退回上一级。有人写了个网页入口，点两下就能发帖，老用户却舍不得那排快捷键。
+两套入口一起维护|-7,5,29,3|网页端的第一篇文章来自机房老师。他终于学会了回帖。
+只做轻量网页|-2,-3,35,-6|首页第一次有了图片。旧签名里的字符画全歪了。
+印一张命令速查表|2,5,0,6|每台机器旁边贴了一张。退出键被人用红笔圈了两次。
+技术|网页试运行，帮忙点一下|如果右上角那个信封变红，说明有人给你写信。别一直刷新，我听得见硬盘在转。|原来我有三封信。第一封是两年前的。
+#
+谁在卖复习资料|纸船|考试周到了。有人把十几位同学整理的笔记刻成光盘卖钱。原作者想撤帖，明天补考的人还在等。
+逐一补齐署名和授权|-4,7,6,10|最后一位作者在火车站回了电话。他说把第三题答案改了就行。
+暂时关闭下载|1,5,-14,4|少了一页访问量统计，多了几封愿意重写笔记的信。
+向书店收版面费|9,-10,21,-4|整条走廊都在卖盘。最早贴出笔记的人删了签名。
+学业|高数第三题，答案真的对吗|我按那个解法算出来，水池要到下个世纪才能灌满。|你算得对，我把分钟写成小时了。麻烦传一下新版。
+#
+围墙内外|布谷|网络中心要收回校外访问的线路。校友在外地等招聘消息，校内同学则担心自己的帖子被陌生人搬走。
+另租线路，校友验证登录|-8,6,10,6|第一位验证者寄来一张泛黄的借书证。
+只对校内开放|6,4,-22,5|水楼一下安静了。新生说，终于敢用本地方言发帖了。
+只开放自愿公开的版面|-2,2,9,1|城外能看见招聘和失物招领。其余的窗户拉上了帘子。
+站务|出差到外地，突然进不来了|试了三个网吧。借还在读的师弟的号发一句，足球队周六照常踢。|收到。替你占了老位置。
+#
+相册里的真名|木棉|隔壁网站能按班级找人。学生会带来一整册新生合照，想直接把姓名、院系和照片放进站内名片。
+只收自愿上传的照片|-2,8,9,0|第一张头像是一只趴在主机上的猫。
+按班级建实名通讯录|4,-9,30,-2|同班同学很快找齐了。也有人一夜之间删光了旧帖。
+继续只认网名|1,5,-6,5|线下聚会时，大家把网名写在了胸牌上。
+水楼|今天在食堂听见有人喊我的网名|我和隔壁桌一起回头了。原来他的网名只比我多一个下划线。|下次喊的时候，最后停顿一秒。
+#
+末班车开走以后|长焦|两个校区之间要转三次车。车站边那篇乘车攻略已经被改了四十多次，现在有人愿意付钱，把包车电话排到最前面。
+做一张共同维护的路线图|-4,6,18,7|一位司机注册了账号，专门纠正发车时间。
+收钱但单独标明广告|6,-3,7,1|包车电话留在了右栏。每次改价都有人来核实。
+约大家实地跑一遍|-1,4,22,0|最慢的一组走了两个小时，回来时买了六袋烧饼。
+互助|实测，从北门到新校区只用一块钱|先走到桥下，等开往水厂的车。注意，是水厂，不是水产市场。|已经在鱼摊前面了。老板说他也看过这篇。
+#
+好友请求|回声|同学们开始在别处互相加好友，回来只看二手版。开发组想把首页换成朋友的近况，没被关注的新人怎么办？
+保留公共首页，另开好友页|-6,5,21,2|第一条状态是「终于交稿了」。下面排着十七个恭喜。
+首页只看好友动态|2,-6,28,-5|照片的点击量翻了倍，求助帖却沉到了第三天。
+开一个随机串门按钮|0,6,5,3|一个大一新生逛进了十年前的文学版，给每篇旧文留了言。
+水楼|收到了我爸的好友申请|他问我为什么凌晨两点还在线。问题是，他怎么也在线？|通过吧，下一条动态发食堂涨价。
+#
+屋顶漏水|磁带|台风过后，机房地面泡着水。两块盘在响，旧附件和今天的帖子都在等着被搬走。
+叫专业人员抢救|-9,5,0,16|连那场歌会里的烧水声也救回来了。
+先救今天的帖子|0,-3,15,-14|大家很快又能上线。旧相册里留下了一排空白。
+校友出钱换设备|5,2,-7,-4|机柜侧面贴了一张捐款名单，最后一行写着「潜水多年」。
+技术|机房缺吹风机，能借四把吗|人先别过来，门口积水。东西送到楼下值班室，我们下去拿。|毛巾也拿了。记得先把电闸断了。
+#
+失物招领的第七天|树洞|一只写着名字的钱包被转了几百次。失主早已领走，宿舍电话却还在响。发帖人坚持保留好人好事的证据。
+给旧帖加办结和隐去信息功能|-4,9,3,6|标题前多了一枚小勾。那一晚，失主终于睡了个整觉。
+人工撤掉整串帖子|0,5,-3,-4|感谢信贴在了值班室门口。
+把寻人栏卖给本地商家|8,-8,18,-3|来问钱包的人不多了，问能不能送餐的人多了。
+互助|钱包已取回，谢谢，真的不用再打了|第七天。刚才又接到一个电话，对方说他在外地旅游，刚看到转帖。|帮顶……抱歉，我好像又把它顶起来了。
+#
+新生群的那串数字|小北|录取通知书刚发，新生版就贴满了群号。管理员说让大家先进群，答案都在群文件里。去年那批群已经搜不到了。
+请学长把常见问题写回版面|-4,5,14,10|九月开学时，第一篇问答已经修订了二十三次。
+做新生群导航|3,0,24,-9|站里来了许多人。记下群号以后，他们就走了。
+禁止留下群号|1,-4,-14,7|群号变成了十道算术题。
+学业|从车站到宿舍需要带被子吗|群文件过期了。问了半天大家都让我去看群文件。|我在南站举牌子，带上录取通知书就行。
+#
+一张空白的主页|薄荷|手机上打开本站，要先等一张巨大的横幅加载完。有人写了纯文字版，只用了一个周末。你想把预算花在哪里？
+专门做小屏版|-7,4,25,0|排队打饭也能读完一整篇帖子了。
+让手机店承包首页|9,-8,13,-4|加载时先看到一台新手机，然后才轮到文字。
+把横幅撤了|0,3,4,1|少了一张图，多出了半屏字。
+技术|求一个不加载图片的网址|流量还剩三兆，这个月还有十一天。不要回表情包。|试试在最后加个 lite。我刚写的，点不动的地方告诉我。
+#
+通知栏的争夺|远山|手机客户端做出来了。开发组争论第一条推送该发什么。有人说每一条回复都值得响一下，有人坚持只保留私信。
+让每个人自己订阅|-5,8,14,0|有人只订了一个词，猫。
+热门帖全部推送|3,-9,30,-2|访问数跳了一截。卸载说明里，最多的三个字是「吵醒了」。
+只推送紧急通知|0,4,-6,4|第一次响起来，是图书馆临时闭馆。
+水楼|半夜三点，有人回复了我九年前的帖子|他问那张书桌还卖不卖。我早忘了密码，折腾半小时才登进来。|说来惭愧，是我。刚发现显示的是发帖年份。
+#
+站长的密码|蜗牛|上一届维护者已经工作两年。站里唯一能重启机器的人正在出差，电话那头能听见列车进站的声音。
+做一套交接手册，带两个新人|-5,5,4,11|第一次演练时把测试站关了。第二次，大家学会了怎么开。
+请机房老师代管|4,0,-5,6|服务器上贴了一张写着办公时间的纸。
+临时悬赏修复|-1,0,19,-3|机器亮了。愿意长期值夜班的，还是原来那个人。
+站务|如果有一天我不在了|先看机柜上第二个灯。还有，门钥匙不在花盆底下了，别再翻。|那盆薄荷被翻得长势特别好。
+#
+校庆那一页|栀子|校庆要做一期老帖展览。存档里有一封没有署名的情书，回帖的两个人现在都不常来了。主办方想把它放在门厅。
+找到当事人再展出|-4,9,6,6|他们寄来一张牵着小孩的合影，只同意公开背影。
+只展出公开征集的新稿|1,4,3,1|展板上贴了三十四张现在的校园照片。
+接受冠名，匿名展出旧帖|9,-6,19,-3|有人在展板前站了很久，悄悄把自己的名字遮住了。
+文摘|回来一趟，老图书馆怎么成了咖啡店|我常坐的那张桌子还在，桌脚垫的还是一张借书卡。|翻过来看了吗？背面画了只乌龟。
+#
+没有署名的墙|冬青|同学们开始把心事投给匿名账号。有人想在站内也开一面墙。第一封投稿提到了具体的班级和座位号。
+开墙，先由两人交叉审稿|-6,7,18,0|删去最后一排靠窗几个字后，故事仍然动人。
+匿名直发，依靠举报|4,-11,37,-4|墙下面挤满了猜名字的人。
+只开不公开的回信箱|0,8,-4,3|第一封来信得到了三位陌生人的认真答复。
+互助|想给每天坐在我对面的人写封信|我不知道他的名字。一起在自习室坐了半年，今天他没来。|也许他在准备考试。明天给对面留个座吧。
+#
+十六年前的车铃|南风|有人翻出了那条毕业卖车帖。一个新账号说，车还在，已经换过七任主人了。他想带着车去见见最早的车主。
+办一次回校骑行|-5,6,22,3|十几辆车绕操场骑了两圈。那一辆，铃铛还是不响。
+把七任车主的故事整理成册|-2,6,3,13|车主们在书上画出各自常走的小路，有两条已经消失了。
+接下单车店的赞助|8,-3,12,0|老板带来了一个新铃铛。没人舍得把旧的拆下来。
+水楼|那辆自行车，我找到了|前刹偶尔响，铃铛不响。车座下面还有一张裁成圆形的旧校历。|上面那两个洞是我打的，用来穿绳绑书包。
+#
+置顶到明天早上|小渡|本地商家愿意按小时买首页。与此同时，有人急着找走失的猫。首页第一行只能留给一件事。
+把第一行留给求助|0,9,8,0|凌晨四点，猫从打印店的纸箱里钻了出来。
+明码标价，广告单列|7,-2,5,1|商家问能否再往上挪一行。你把排版规则发给了他。
+按小时竞价|14,-14,18,-3|价钱涨到了一顿夜宵。寻猫的同学开始挨楼贴纸。
+互助|橘猫，左耳有一个豁口，怕吹风机|最后一次在打印店门口见到。请不要追，蹲下来敲两下饭盆。|老板说今晚不关卷帘门了。
+#
+搬家倒计时|小岛|旧服务器将在周日断电。新平台承诺免费迁移，条件是以后只能用他们的账号登录，旧链接也会失效。
+自己迁，保留每一个旧地址|-9,6,3,13|测试员点开二十年前的收藏夹。页面还在。
+接受平台托管|12,-9,24,-11|新站很快。搜索引擎里的那条乘车攻略变成了空页。
+先搬文字，附件离线保存|-2,2,-7,6|几只移动硬盘装进了铁皮柜，柜门贴上了目录。
+技术|求你们别改那个网址|我在一本书的扉页上抄了它。万一哪天有人从旧书摊买回去呢？|我刚点了一下，最后一条回复还是「明天见」。
+#
+空校园里的接力|小雨|许多人暂时回不了学校。有人要代取材料，有人的绿萝快干死了，版面一天多了几百条请求。怎么让大家接上头？
+做一个互助登记和核销表|-6,9,28,3|最后被接走的是一缸鱼。登记表上的状态改成了「活着」。
+请各楼层自己接龙|0,4,14,-2|同一盆花被浇了三次。幸好是薄荷。
+开放给跑腿商家接单|10,-6,19,0|有人收到了材料，也有人来问，能不能先赊两块钱。
+互助|三楼窗台的绿萝，谁能帮忙浇点水|进门右手边第三盆。盆底压着一张卡片，别弄湿就行。|已浇。隔壁那盆也顺手救了。
+#
+折叠的澄清|白昼|昨夜一篇投诉上了热榜。今天当事人贴出完整说明，却只有原帖百分之一的阅读量。转发按钮还在被不停按下。
+给每个看过的人补发更正|-5,10,-3,6|有人第一次收到一条开头写着「昨天我们弄错了」的通知。
+合并两帖，关闭讨论|-1,4,0,3|两段文字排在了一起。最先发帖的人修改了标题。
+交给热度排序|6,-12,24,-4|澄清停在第十三页。投诉的截图还在别处流传。
+站务|说明已经写好了，能不能也放在第一行|我没有要大家道歉。只想让看过前一篇的人，有机会看完这一篇。|我去把昨天转发的那条补上链接。
+#
+一张续费单|半夏|域名就要到期。账单发到了一个早已没人用的邮箱。校友愿意众筹，一家公司则愿意买下域名和站名。
+公开账本，发起小额筹款|5,5,-4,2|第一笔是一块钱，附言说，当年在这里捡回了饭卡。
+出售冠名权|16,-13,14,-3|旧站名缩到角落里。校友坚持在收藏夹里用原来的叫法。
+和其他学生站合租机器|-2,3,8,8|隔壁机器在跑天文社的星图。值班室终于有伴了。
+水楼|还有人在吗？我来续一年|毕业时删掉了一批书签，只有这个地址，换了四台电脑都记得。|在。连你签名里那只会走路的鸭子都还在。
+#
+永不下线的答主|青苔|技术组接入了自动答复程序。它几秒就能写完选课攻略，昨天却推荐了一门停开七年的课。新生正在照着它排课。
+只让程序检索，附上原帖|-6,6,11,7|答案短了很多。二十年前写攻略的人，忽然又收到一封感谢信。
+允许自动账号批量回复|7,-11,32,-5|全站再也没有零回复的帖子。也有人开始问，屏幕对面还有谁。
+关掉程序，招募真人值班|-2,9,-5,3|等了四十分钟，提问的人收到一句「我帮你去问教务处」。
+学业|开课地点写着老水塔，求路线|我绕着水塔走了两圈，连门都没有。系统说教室在三楼。|那是十年前的临时教室。别走了，我来接你。
+#
+可以删除的青春|山雀|一位校友想删去大学时所有的文字。她写的那份生活指南仍是搜索结果的第一条。她说，最近有人把旧网名和工作单位对上了。
+尊重删除，征集新版指南|-4,10,4,-4|新指南第一行写着「感谢不愿留名的前辈」。
+征得同意后去除身份信息|-6,6,1,8|她自己逐段删完了细节，给末尾补了一句，祝大家顺利。
+直接下线整个旧版面|2,2,-16,-12|搜索结果空了一块。站务信箱里又多了十几封信。
+站务|我想自己决定哪一页留下来|当年在电脑前按下发送的时候，我没想到二十年后还有人搜得到。|申请收到了。我们会先把那一页设成仅自己可见。
+#
+最后一届招新|一帆|招新摊位只来了三个人。一个想学技术，一个想写故事，还有一个问能不能在这里找人一起吃饭。明年谁来拿钥匙？
+给三个人各发一把|-5,8,17,3|三个人把摊位摆到了食堂门口。收摊时多了六把椅子。
+交给校友长期托管|6,2,-9,7|老站务轮流值班。每个人都在表上避开了接孩子的时间。
+做一次全校寻人游戏|-3,1,33,-3|新生凭线索找到了第一间机房。那儿现在堆着折叠椅。
+水楼|有人一起吃晚饭吗，一食堂二楼|今天是我第一次在这里发帖。戴蓝帽子，靠窗，等到六点半。|往左看。
+#
+还亮着的那扇窗|南风|九号楼下个月就拆。有人在墙缝里找到半截网线，接头上写着你的站名。今晚，最后一班值班员在等你回话。
+交出钥匙，明年照常开站|0,3,6,0|新站长第一件事，是把自己的值班时间写在首页。
+封存成一座可读的档案馆|0,0,0,8|发帖键变成了翻页键。每个旧地址都还指向一段日子。
+开一次告别夜，准时关站|0,5,0,0|二十三点五十九分，屏幕上又出现了那个数字。1。
+水楼|喂，七号楼还看得见吗？|我是九号楼的。刚才翻到第一篇帖子，想试试这里还有没有人。|1。一直看得见。
+`.trim().split(/\r?\n#\r?\n/).map((part,i)=>{
+ const [head,...rest]=part.split(/\r?\n/),[title,from,body]=head.split('|'),[board,subject,text,reply]=rest.pop().split('|')
+ return {year:1998+i,title,from,body,board,subject,text,reply,opts:rest.map(s=>{let [label,nums,result]=s.split('|');return {label,v:nums.split(',').map(Number),result}})}
+})
+
+const dial=script.splice(1,1)[0]
+script.forEach((s,i)=>s.year=1998+i)
+const eras=[
+[1998,'字符终端','TELNET','一台旧电脑，一根跨楼的网线。起初，所有人都知道对面坐着谁。'],
+[2003,'网页论坛','WWW','鼠标点开了这扇门。左边是分区，右边一长串今天的十大热门。'],
+[2008,'好友空间','SNS','同学录开始长出相册和留言板。大家一边刷新好友动态，一边猜网名背后是谁。'],
+[2013,'移动社区','APP','夜里没了键盘声，被窝里亮起一块块小屏幕。新生进校先找群号。'],
+[2018,'校园广场','FEED','每个人都能拥有一面墙。首页第一行开始有人出价。'],
+[2023,'智能检索','AI','机器学会回答问题。站里的人偶尔回来确认，自己写下的那几行字还在。']]
+const echoes={
+ 2001:[1998,['网线那头的七号楼，明年就要送走整整一层人。','机房老师抱来那本旧值班表，让你看看该划掉哪些名字。','当年的第一条站规还在，大家想在下面补上校友条款。']],
+ 2005:[2001,['你答应过给校友一把钥匙。现在，钥匙还在，路要断了。','只读纪念号的主人也希望能从外地回来看看。','一个被回收过账号的校友写信说，他只想回来认认路。']],
+ 2008:[2003,['网页和终端都在运行，技术组拿出了当年的双入口方案。','用鼠标上站的那批人，已经开始上传毕业合照。','命令速查表还贴在墙上。新生问，能不能直接点一下头像？']],
+ 2010:[2007,['那份乘车地图的维护者送来一份表格，提议让求助也能标记进度。','包车老板说，没人会去看帖子底下的小字。','当年一起跑路线的人，今天帮失主接了半天电话。']],
+ 2013:[2012,['小屏版积攒的订阅名单可以直接沿用，开发组省了几天工。','手机店希望第一条推送用来发优惠券。','撤掉横幅以后，空出来的位置恰好能放下一个小铃铛。']],
+ 2017:[2001,['南风用毕业那年保留下来的账号，给你发来了站内信。','南风的纪念号还停在毕业那年。这次，信是托人转交的。','这个名字已经换过主人了。写信的人特意附上了当年的车架号。']],
+ 2019:[2009,['屋顶漏水那年抢救的磁盘，居然又撑了整整十年。','当年没救回来的照片，还留着一份文件名清单。','机柜上那张捐款名单已经晒得几乎看不清了。']],
+ 2021:[2016,['匿名墙的两个审稿人意见一致，应该把澄清发给每一个读过的人。','那条投诉来自不经审核的匿名墙。举报终于堆到了你的信箱里。','回信箱里塞满了围观者的来信，他们想知道后续。']],
+ 2024:[2023,['检索程序把她写的指南放在了第一个结果里。','自动账号复述她的旧帖时，连落款也一并抄走了。','值班同学接到了她的电话，替她写下了这封信。']],
+ 2025:[2014,['交接手册已经翻得起了毛边。最后一页有三行空位。','老师准备退休，钥匙又交回到了你手里。','当时领悬赏的同学说，这回他能回来教一次课。']],
+ 2026:[2025,['三把钥匙已经配好，新人问你，门牌还用原来那块吗？','校友排好了下一年的值班表，等你签字。','寻人游戏的终点，正是九号楼的旧机房。']]
+}
+const extras=[
+['互助','在机房丢了一张饭卡','背面贴了星星。还剩六块三，那是明天的早饭。','在窗台，压在新华字典底下。'],
+['文摘','今天的月亮像一块坏掉的灯泡','晚自习回来看见它挂在锅炉房的烟囱上，一闪一闪。','是烟囱在冒烟啦。'],
+['学业','借一本写满批注的电路书','书店只剩新书了。我想看看别人是在哪里没看懂的。','第三章。我在那里写了六个问号。'],
+['水楼','食堂的勺子是不是又换小了','今天特意带了上学期拍的照片去比对。','你上学期居然还拍了勺子。'],
+['技术','发现一个看书的好地方','机房第七排，最右边。键盘是坏的，所以一直没人坐。','今天修好了。对不起。'],
+['互助','屋檐底下的猫生了','先别去看，放点清水就好。等它们大点再找领养。','纸箱送到，底下垫了件站衫。'],
+['文摘','给下铺写了封信','住了四年，还是第一次从头到尾听他说家里的事。','明天送你们去车站，早上记得叫我。'],
+['学业','求一个早起的办法','早上六点的闹钟只叫醒了另外三个人。','我们三个已经商量好了，明天带着你一起起。'],
+['水楼','南门小面摊明天最后一天','阿姨准备回家带孙子了。今天照例给我多加了一筷子。','她还记得我不吃葱。'],
+['站务','精华区的错别字谁能改一下','那篇获奖文章的标题写成了「获浆」。已经挂了一个月。','我说怎么每天都有人来问豆浆的价格。'],
+['技术','我的电脑一到晚上就唱歌','风扇转起来有个固定的调子，室友已经会跟着哼了。','打开看一下，说不定有根线碰到扇叶。'],
+['互助','求拼车，清早五点去火车站','只带一个包，外加一把不太好放的吉他。','我开车送你。你上次在楼下教过我一个和弦。'],
+['水楼','操场有人在试着跑一万米','每绕一圈就往栏杆上系一根红绳。现在是第十三根。','刚去看了，旁边多了个帮他系绳的人。'],
+['文摘','图书馆夹页里捡到的秋天','四片银杏叶，一张没有写完的明信片，印着很久以前的南门。','翻到第七十页，还有一片。'],
+['学业','论文致谢想写食堂师傅','每次去晚了，他都会从后面端出一份热的。','写吧。打印出来也送他一份。'],
+['站务','这个站真的有人管吗','抱歉，刚刚才发现自己把回信提醒关了半年。','值班室还在，进来坐。'],
+['互助','有人下雨天去操场捡眼镜吗','我自己也想捡，但现在我找不到操场了。','你在原地等着。我拿了手电。'],
+['技术','旧光盘为什么只能读到一半','毕业晚会的最后一段就在后半张盘里。想看看当时站在我旁边的人。','我这里也有一份。今晚翻箱子找找。'],
+['水楼','大家第一次来这个站是为什么','我来找丢掉的伞，结果伞没找到，认识了三个老乡。','我来还伞。好像找对人了。'],
+['文摘','旧楼拆掉之前，再回去看看','楼梯第十二级上有个缺口。走上去的时候，脚还会下意识绕开。','那块水泥是我们搬钢琴的时候碰掉的。'],
+['学业','毕业答辩结束了，去哪儿坐一会儿','突然多出来一整个下午，想不起来以前是怎么过的。','河堤上。坐到晒不着太阳再回来。'],
+['互助','出一个用了四年的台灯','只送不卖。灯罩内侧有历年的考试时间，别当真。','收。巧了，我住你这间。'],
+['技术','能不能给老帖做个随便看看','想在睡前读到一些本来一辈子也搜不到的东西。','我昨晚随机到了自己写的检讨。'],
+['水楼','这楼还有多少人用原来的头像','我是一只趴在主机上的猫。那台主机已经换了好几代。','猫还在就行。'],
+['站务','想申请把一个版面重新打开','最后一条帖子是约大家明年继续种花。明年已经过了好几年了。','种子还有。明天去翻土。'],
+['文摘','我把四年的天气都记下来了','每天在签名档里换一句。今天毕业，写的是晴。','我抄了一句在日记本上。那天也是晴。'],
+['互助','求一个陪我去医院的人','一早要出门，回来请你吃馄饨。','站内信看一下。我跟你同一栋。'],
+['水楼','每次忘了密码都会想起一个人','密保问题是他帮我设的。答案是我们第一次逃课去的地方。','河边那家游戏厅，已经改成洗衣店了。'],
+['文摘','留给下一个点开这里的人','今天我把书桌清空，留下了一把钥匙。窗台上的花，隔几天浇一次就好。','收到了。明年春天我来贴照片。']]
+
+const clamp=(a,l=0,h=100)=>Math.max(l,Math.min(h,a)), num=n=>n.toLocaleString('zh-CN'), sign=n=>(n>0?'+':'')+n
+const levels=[120,360,1200,3600,10000,26000,60000],gear=['486 兼容机','奔腾主机','双路服务器','机架服务器','小型集群','双机房集群','分布式集群']
+const projects=[
+[1998,'磁盘镜像',6,'每年少损失 3 点档案完整度，机房漏水时可找回附件。'],
+[2002,'校友通讯录',7,'每年获得 2 百元捐款。校友版主留任时也能跟上值班。'],
+[2006,'版务公约',6,'每年恢复 2 点信任，抵消部分争议。'],
+[2011,'轻量客户端',9,'从 2012 年开始，每年抵消 9% 的用户流失。'],
+[2016,'互助索引',8,'每年从搜索带来 6% 人气，给帖子加精时额外修复 3 点档案。'],
+[2021,'自建机柜',10,'以后每年节省 4 百元机房费用。']]
+const endNames=['薪火相传','小站长明','热闹生意','最后的守夜人','时间博物馆','残页','直到最后一秒','无力续费','无人应答']
+const endTexts=[
+'新人把你的名字从值班表上划掉，换到了校友录第一行。你刚准备关掉窗口，新一届的迎新帖已经有了回复。',
+'还有人约自习，有人借螺丝刀，有人抱怨食堂。明天早上，值班室还是会有人来开门。',
+'首页依旧热闹。新站长想知道，最早那批人为什么会为了一个只有几行字的页面熬到天亮。',
+'在线列表只剩几行熟悉的名字。没有人催你关灯。你把明天的日期，写在了值班本上。',
+'最后一篇文章归了档。很多年后，仍有人顺着一本旧书上的网址，找到那年等在南门的人。',
+'有些图片只能看见文件名，有几层楼已经不见了。你把还能读到的那部分留在原处，编好目录。',
+'你按下回车，屏幕暗了下去。对面楼里有人用台灯闪了一下，你也伸手，拉了两下灯绳。',
+'机房的续费单退了回来。你拔下硬盘，在防静电袋上写了站名。它刚好能放进背包最里面那一层。',
+'最后一位版主退出了值班群。又等了一整晚，计数器上的数字再也没有变过。你把站点设成了只读。']
+const others='风铃 日落前 乌梅 茶杯 旧报纸 云雀 木马 花生 江心 浪花 白露 小铜 豆包 林檎 咸鱼 柏舟 斑马 百叶 露台 白杨 绿皮车 夜猫 老钟 银杏 闪电 五月 北桥 纸鸢 秋水 白榆 沙丁鱼 小蒋 铃兰'.split(' ')
+const traits=['喜欢翻旧帖','认路很准','安静的夜猫子','热心肠','爱刨根问底','常泡图书馆','擅长修电脑','喜欢写长信']
+const getEra=i=>eras.findLastIndex(v=>i+1998>=v[0])
+function init(name,id,mode){
+ let s={v:1,name,id,mode,i:0,cash:mode===0?26:mode===1?16:10,trust:64,archive:92,live:47,level:0,tech:[],people:[],posts:[],log:[],used:[],mod:null,letter:'',report:false,end:-1,side:null}
+ for(let n of ['南风','小满','二进制','阿灯','纸船'])join(s,n,0)
+ startYear(s);return s
+}
+function join(s,n,i){
+ if(s.people.some(p=>p.n===n))return
+ let k=s.people.length,f=s.people[k?((k*31+Math.floor(k*.63))%k):0]
+ let p={n,k,born:i,trait:traits[(k*5+1)%traits.length],friends:[],job:[],rep:0}
+ if(f){p.friends.push(f.k);f.friends.push(k)}
+ s.people.push(p)
+}
+function member(s,n){return s.people.find(p=>p.n===n)}
+function post(s,n,data,friend,main=false){
+ const p=member(s,n),q=member(s,friend)
+ if(!p.friends.includes(q.k)){p.friends.push(q.k);q.friends.push(p.k)}
+ p.rep+=2;q.rep++
+ s.posts.unshift({y:s.i,n,data,friend,main,star:false,mine:''})
+}
+function startYear(s){
+ let i=s.i,z=script[i];s.used=[];s.report=false;s.opening=stats(s)
+ join(s,z.from,i);join(s,others[i],i)
+ let who=s.people.filter(p=>p.n!==z.from&&p.n!==others[i]&&p.born>=i-4)
+ let q=who[(i+1)%who.length].n
+ post(s,others[i],extras[i],q)
+ post(s,z.from,[z.board,z.subject,z.text,z.reply],i===28?'风铃':others[i],true)
+ wake(s)
+ if(s.mod!==null&&i-s.people[s.mod].born>=4&&!s.tech.includes(1))s.mod=null
+}
+function stats(s){return [s.cash,s.trust,s.live,s.archive]}
+function energy(s){return 2-s.used.length}
+function cost(s){return 4+s.level+(s.i>=14?2:0)+(s.i>=20?2:0)+(s.mode===2?2:0)-(s.tech.includes(5)?4:0)}
+function income(s){return 2+Math.min(7,Math.floor(Math.log2(1+s.live/40)))+(s.tech.includes(1)?2:0)+(s.mode===0?3:0)}
+function actions(s){
+ let ups=s.level<6
+ return [
+ ['host','扩容',ups?4+s.level:0,ups?'容量升至 '+num(levels[s.level+1])+' 人，年费增加 1':'已达最大容量'],
+ ['meet','组织聚会',3,'人气 +16%，信任 +4'],
+ ['save','修复旧档',2,'档案 +14，信任 +2'],
+ ['ad','拉赞助',-7,'经费 +7，信任 −7'],
+ ['help','处理投诉',1,'信任 +10，人气 −4%'],
+ ['fly','宿舍招新',1,'人气 +21%，档案 −4']]
+}
+function change(s,v){
+ s.cash+=v[0];s.trust=clamp(s.trust+v[1]);s.live=Math.max(0,Math.round(s.live*(100+v[2])/100));s.archive=clamp(s.archive+v[3])
+}
+function act(s,a,arg){
+ if(s.report||s.end>=0||!energy(s)||s.used.some(t=>t.a===a))return false
+ let item=actions(s).find(t=>t[0]===a),label
+ if(item){
+  if(s.cash<item[2]&&item[2]>0||a==='host'&&s.level===6)return false
+  label=item[1]
+  if(a==='host'){s.level++;s.cash-=item[2]}
+  else change(s,({meet:[-3,4,16,0],save:[-2,2,0,14],ad:[7,-7,0,0],help:[-1,10,-4,0],fly:[-1,0,21,-4]})[a])
+ }else if(a==='tech'){
+  let t=projects[arg];if(!t||s.tech.includes(arg)||t[0]>s.i+1998||s.cash<t[2])return false
+  s.tech.push(arg);s.cash-=t[2];label=t[1]
+ }else if(a==='star'){
+  let p=s.posts[arg];if(!p||p.star)return false
+  p.star=true;member(s,p.n).rep+=3;change(s,[0,4,7,s.tech.includes(4)?7:4]);label='加精「'+p.data[1]+'」'
+ }else if(a==='mod'){
+  let p=s.people[arg];if(!p||arg===s.mod||s.i-p.born>=4&&!s.tech.includes(1))return false
+  s.mod=arg;p.job.push(s.i);label='聘任 '+p.n
+ }else if(a==='dial'){
+  if(s.i!==1||s.side!==null||!dial.opts[arg]||(dial.opts[arg].v[0]<0&&s.cash+dial.opts[arg].v[0]<0))return false
+  s.side=arg;change(s,dial.opts[arg].v);label=dial.opts[arg].label
+ }else return false
+ s.used.push({a,label});return true
+}
+function yearInfo(s){
+ let m=s.people[s.mod],i=s.i
+ let pressure=[28,22,20,16,15,14,12,10,8,4,2,0,-3,-6,-13,-17,-21,-23,-25,-26,-30,-31,-25,-34,-36,-39,-41,-42,-35][i]
+ if(s.mode===0)pressure+=7;if(s.mode===2)pressure-=7
+ let note=[]
+ function add(condition,v,str){if(condition){pressure+=v;note.push(str+' '+sign(v)+'%')}}
+ add(s.tech.includes(3)&&i>=14,9,'移动端');add(s.tech.includes(4),6,'互助索引')
+ add(m,Math.min(8,3+Math.floor((m?.rep||0)/3)),'版主')
+ add(i>=4&&s.log[3]?.pick===0,2,'校友回流')
+ add(i>=6&&i<14&&s.log[5]?.pick!==2,4,'网页入口')
+ add(i>=8&&s.log[7]?.pick===1,-4,'校外断线')
+ add(i>=14&&s.log[13]?.pick===1,-5,'群聊分流')
+ add(i>=16&&s.log[15]?.pick===0,3,'订阅提醒')
+ add(i>=22&&s.log[21]?.pick===1,-5,'旧链失效')
+ let trust=Math.round((s.trust-60)/3);pressure+=trust
+ let fees=cost(s),profit=income(s),rest=energy(s)
+ return {pressure,note,trust,fees,profit,rest,delta:profit+rest-fees}
+}
+function resolve(s,pick){
+ if(s.report||s.end>=0)return
+ const i=s.i,o=script[i].opts[pick]
+ if(!o||s.cash+o.v[0]<0&&o.v[0]<0)return
+ let info=yearInfo(s),news=[]
+ const {pressure,fees,profit,rest,delta}=info
+ s.cash+=o.v[0]+delta
+ const recover=s.tech.includes(0)?3:0
+ s.archive=clamp(s.archive+o.v[3]-5+recover)
+ s.trust=clamp(s.trust+o.v[1]-4+(s.mod!==null?1:0)+(s.tech.includes(2)?2:0))
+ function event(test,vec,line){if(test){change(s,vec);news.push(line)}}
+ event(i===3&&s.side===0,[4,2,0,0],'城西读者寄来四百元。那张装着连载的软盘，传遍了两栋宿舍。')
+ event(i===11&&pick!==0&&s.tech.includes(0),[0,2,0,12],'镜像盘还能读，值班员找回了一批附件。档案 +12。')
+ event(i===19&&s.log[3]?.pick===0,[4,4,0,0],'南风从自己的老账号发起捐款，经费 +4，信任 +4。')
+ event(i===21&&s.log[16]?.pick===0,[0,3,0,5],'两位做过交接手册的站务专程回来帮忙，档案 +5，信任 +3。')
+ event(i===25&&s.log[24]?.pick===0,[6,0,0,0],'校友读了你的公开账本，又寄来了六百元。')
+ event(i===28&&s.letter,[0,3,0,0],'你在开站时封好的信，终于到了拆开的日子。信任 +3。')
+ let raw=Math.max(0,Math.round(s.live*(1+(pressure+o.v[2])/100)))
+ let capacity=levels[s.level]
+ if(raw>capacity){
+  let hit=Math.min(12,Math.ceil((raw/capacity-1)*20))
+  s.trust=clamp(s.trust-hit);news.push('超过主机容量，'+num(raw-capacity)+' 人没能连上，信任 −'+hit+'。')
+ }
+ s.live=Math.min(capacity,raw)
+ if(s.posts.some(p=>p.wake?.y===i)){s.trust=clamp(s.trust+3);news.push('十年前的旧帖等到了新回复，信任 +3。')}
+ if(s.archive<40){s.trust=clamp(s.trust-4);news.push('部分旧帖无法检索，信任 −4。修复旧档可恢复查阅。')}
+ if(s.cash<0&&s.cash>-10){s.trust=clamp(s.trust-5);news.push('机房记下欠款，信任 −5。经费到 −10 将被断电。')}
+ if(s.mode===0){s.cash=Math.max(s.cash,0);s.trust=Math.max(5,s.trust);s.live=Math.max(12,s.live)}
+ if(s.cash<=-10)s.end=7
+ else if(s.trust===0||s.live<5)s.end=8
+ else if(i===28)s.end=pick===2?6:pick===1?(s.archive>=75?4:5):s.trust<40?2:s.live<100?3:s.live>=3000&&s.trust>=75&&s.archive>=65?0:1
+ s.log.push({pick,news,before:s.opening,after:stats(s),fees,profit,rest,pressure,mod:s.people[s.mod]?.n||'',work:s.used.map(t=>t.label).concat(s.shifts?.includes(getEra(i))&&!s.log.some(l=>l.work.includes(shifts[getEra(i)][0]))?[shifts[getEra(i)][0]]:[]),level:s.level})
+ s.report=true
+}
+function next(s){if(!s.report||s.end>=0)return;s.i++;startYear(s)}
+
+const revisits=[
+'今年九号楼的窗户换成了双层玻璃。你们那一晚扔过去的网球，后来找回来了吗？',
+'我把那张软盘找到了。标签上写着「不要格式化」，字迹都快褪光了。',
+'第一次值夜班，照着你们列出来的几条做，居然真的有用。',
+'那辆车就在棚子里。我认得车架上那个小坑。',
+'当年唱歌的人现在是我们老师。他听了两句就关了，说这段不考。',
+'我收到了第一封信。点开之前，那个小信封真的会变红。',
+'新版的题重印了，池子已经能在当天灌满了。',
+'今天试了一下，从很远的地方也能看见这一页。球还在踢吗？',
+'我也遇到过。那天半个食堂都在讨论到底有几个我。',
+'水厂改成了公园。鱼摊老板还在，遇到背书包的就给人指路。',
+'我爸现在只给我发天气预报。第一次加上他的时候，心里也打鼓。',
+'当时送过去一条蓝毛巾，今天竟然在值班室里见到了。',
+'我来把这楼标成已解决。晚了十年，请多包涵。',
+'这题我会。被子可以买，最好带一条自己的薄毯子。',
+'纯文字版还在，我坐慢车过隧道的时候一直用。',
+'刚查了，原来老帖子到今天还有提醒。向十年前的你问好。',
+'我们照着交接手册找到了钥匙。薄荷已经分了好几盆。']
+function wake(s){
+ let y=s.i-10
+ if(y<0)return
+ let old=s.posts.find(p=>p.y===y&&(p.star||p.mine))
+ if(!old)return
+ let name=others[s.i]
+ old.wake={name,y:s.i,text:old.main?revisits[y]||'十年后回来看了一眼。你们留在这里的这几行字，还帮得到今天的人。':'新生报到的晚上翻到这里。十年过去，我竟然还认得你说的地方。'}
+ let p=member(s,old.n),q=member(s,name)
+ if(!p.friends.includes(q.k)){p.friends.push(q.k);q.friends.push(p.k)}
+ p.rep+=2;q.rep++
+}
+function latest(){
+ let p=s.posts.find(p=>p.wake?.y===s.i)
+ return p?hint('十年前的旧帖收到了新回复。'+link('post:'+s.posts.indexOf(p),'打开「'+h(p.data[1])+'」')):''
+}
+function popularity(p){
+ return (p.star?200:0)+(p.mine?65:0)+(p.wake?100:0)+member(s,p.n).rep*4+(p.main?50:0)+((p.y*17+(p.main?0:11))%37)
+}
+function forumTools(){
+ let e=getEra(s.i)
+ return '<div class="stack">'+(e===0?'<div class="key mono">BBS &gt; LIST　<span class="blink">_</span> <small>按 J / K 选帖，回车阅读</small></div>':
+ '<div class="row">'+btn('board:十大','站内十大',board==='十大'?'primary':'')+
+ (e>=2?btn('board:关注','我的关注',board==='关注'?'primary':''):'')+
+ (e>=3?btn('board:回访','旧帖新回',board==='回访'?'primary':''):'')+
+ (e>=4?btn('random','随机串门'):'')+'</div>')+
+ (e>=5?'<input id="search" placeholder="搜站内原帖、回复、网名或年份，如「自行车」">':'')+'</div>'
+}
+function visiblePosts(word=''){
+ let rows=s.posts.filter(p=>board==='全部'||board===p.data[0]||board==='精华'&&p.star||board==='我的回复'&&p.mine||board==='关注'&&(member(s,p.n).follow||member(s,p.friend).follow)||board==='十大'||board==='回访'&&p.wake)
+ if(board==='十大')rows=rows.sort((a,b)=>popularity(b)-popularity(a)).slice(0,10)
+ return rows.filter(p=>[p.n,p.friend,...p.data,p.mine,p.wake?.text,p.wake?.name,1998+p.y].join(' ').toLowerCase().includes(word.trim().toLowerCase()))
+}
+function wakeText(p){return p.wake?'<blockquote><small>'+(1998+p.wake.y)+'　'+h(p.wake.name)+'　/　十年后</small><br>'+h(p.wake.text)+'</blockquote>':''}
+function successor(){
+ if(s.end<0||s.end>3)return ''
+ let p=s.people[s.mod]||member(s,'一帆')
+ return '<p class="echo">接过钥匙的是 '+h(p.n)+'。'+(1998+p.born)+' 年入站，'+h(p.trait)+'。'+(p.job.length?'第一次值班是在 '+(1998+p.job[0])+' 年。':'从今天起，第一次值夜班。')+'</p>'
+}
+
+const shifts=[
+ ['接通机房','旋转管线，把左上角的主机和右下角的终端接通。点一格就顺时针转 90°，亮起的线表示已通电。',[3,0,0,0],'终端闪了一下，屏幕上出现了第一个登录名。机房退回了安装费。'],
+ ['整理乱序的跟帖','迁移旧版面时楼层号丢了。请从第一帖开始，按对话顺序点击四张纸条。',[0,0,0,8],'整串楼层重新排好了，最后那把伞也回到了主人手里。'],
+ ['同窗连连看','老相册只剩六张底片。翻开两张相同的像素头像，把三对照片配起来。',[0,4,5,0],'照片一贴出去，三位老朋友在下面互相认出了对方。'],
+ ['凌晨两点的推送','夜间模式只允许两类提醒通过。保留涉及人身安全的紧急消息和用户主动订阅的事项，关闭其他推送。',[0,6,0,0],'手机安静了。第二天一早，大家准时收到了自己订阅的通知。'],
+ ['匿名墙的黑笔','发稿人同意刊出这件事，但不想让人认出失主。点选涂黑姓名、学号和门牌，保留其余线索。',[0,5,0,4],'来认领的人说出了伞柄里面刻着的字。值班员把伞交还给了她。'],
+ ['核对自动摘要','程序给校史展写了三句话。对照下面的原帖，逐句标出哪些有依据，哪些是它编的。',[3,0,0,5],'你把出处钉在旁边，机器漏掉的人名又回到了展板上。']]
+let puzzle
+function initShift(){
+ let e=getEra(s.i)
+ if(s.report||s.shifts?.includes(e))return
+ puzzle={e,turns:0,cells:[1,0,1,2,2,3,0,0,0],seq:[],flips:[],matched:[],deck:[0,0,1,1,2,2],on:[true,true,true,true],hide:[],test:[0,0,0]}
+ for(let j=5;j>0;j--){const k=Math.floor(Math.random()*(j+1)),d=puzzle.deck;[d[j],d[k]]=[d[k],d[j]]}
+ showShift()
+}
+function wires(){
+ let raw=[6,10,12,6,10,9,3,10,8],bits=raw.map((z,i)=>((z<<puzzle.cells[i])|(z>>(4-puzzle.cells[i])))&15)
+ let lit=[0]
+ // The starting terminal supplies power in either direction.
+ for(let i of lit)for(let d=0;d<4;d++){
+  let n=i+[-3,1,3,-1][d]
+  if(n<0||n>8||d===1&&i%3===2||d===3&&i%3===0||lit.includes(n))continue
+  if((bits[i]&(1<<d))&&(bits[n]&(1<<((d+2)%4))))lit.push(n)
+ }
+ return {bits,lit}
+}
+function showShift(msg=''){
+ let p=puzzle,[title,intro,v]=shifts[p.e],html=''
+ if(p.e===0){
+  let {lit,bits}=wires()
+  html='<div class="wire">'+bits.map((b,i)=>btn('tile:'+i,'<svg viewBox="0 0 60 60">'+['V0','H60','V60','H0'].map((d,j)=>b&(1<<j)?'<path d="M30 30 '+d+'" stroke="currentColor" stroke-width="6"/>':'').join('')+'<circle cx="30" cy="30" r="'+([0,8].includes(i)?10:4)+'" fill="currentColor"/></svg>',lit.includes(i)?'hot':'',false,'转动第 '+(i+1)+' 格')).join('')+'</div>'
+ }else if(p.e===1){
+  html=['明天中午在门房见吧。我把伞放在值班老师那里。','有人在南门捡到一把蓝伞吗？','伞柄上刻了朵小花。要是对得上，什么时候能去取？','捡到一把蓝的。伞柄上有什么记号？'].map((t,j)=>btn('tile:'+j,(p.seq.includes(j)?(p.seq.indexOf(j)+1)+' 楼　':'')+t,p.seq.includes(j)?'primary':'',p.seq.includes(j))).join('')
+ }else if(p.e===2){
+  html='<div class="pairs">'+p.deck.map((n,j)=>btn('tile:'+j,p.matched.includes(j)||p.flips.includes(j)?avatar(s.people[n]):'？',p.matched.includes(j)?'primary':'',p.matched.includes(j)||p.flips.includes(j))).join('')+'</div>'
+ }else if(p.e===3){
+  html=['全站热帖榜更新了','紧急避险，河堤积水请绕行','你订阅的早班校车改点了','赞助商给你发了一张优惠券'].map((t,j)=>btn('tile:'+j,(p.on[j]?'开启　':'关闭　')+t,p.on[j]?'primary':'')).join('')
+ }else if(p.e===4){
+  html='<div class="row">'+['昨晚','三舍 405 室','的','李同学','（学号 183175）','在南门','丢了把','蓝色折伞','，请交给门房。'].map((t,j)=>btn('tile:'+j,p.hide.includes(j)?'█'.repeat(t.length):t,p.hide.includes(j)?'key':'')).join('')+'</div>'
+ }else{
+  html=hint('2001 年原帖摘录<br>「'+h(s.posts.find(p=>p.y===3&&p.main).data[2])+'」')+
+  ['车的前刹偶尔有响声。','车主换过两次轮胎。','后座载过的人去了南方。'].map((t,j)=>pair(t,btn('tile:'+j,['请判断','有依据','无依据'][p.test[j]],p.test[j]?'primary':''))).join('')
+ }
+ pop('值班小事　/　'+title,'<div class="stack"><p>'+intro+'</p>'+html+'<span class="gold">'+msg+'</span>'+effects(v)+pair(btn('shift','重新开始'),p.e>=3?btn('judge','检查结果','primary'):'<small>完成后自动领取</small>')+'</div>','shift')
+}
+function tile(j){
+ let p=puzzle,msg='',done=false
+ if(p.e===0){p.cells[j]=(p.cells[j]+1)%4;done=wires().lit.includes(8)}
+ if(p.e===1){
+  if([1,3,2,0][p.seq.length]!==j){msg='这句接不上前文，换一张试试。'}
+  else p.seq.push(j)
+  done=p.seq.length===4
+ }
+ if(p.e===2){
+  if(p.flips.length===2)p.flips=[]
+  p.flips.push(j)
+  if(p.flips.length===2){
+   if(p.deck[p.flips[0]]===p.deck[j]){p.matched.push(...p.flips);p.flips=[]}
+   else msg='这两张不同，点击下一张继续。'
+  }
+  done=p.matched.length===6
+ }
+ if(p.e===3)p.on[j]=!p.on[j]
+ if(p.e===4)p.hide=p.hide.includes(j)?p.hide.filter(x=>x!==j):p.hide.concat(j)
+ if(p.e===5)p.test[j]=(p.test[j]+1)%3
+ if(done)finishShift()
+ else showShift(msg)
+}
+function judge(){
+ let p=puzzle
+ if(p.e===3&&p.on.join()==='false,true,true,false'||p.e===4&&p.hide.sort().join()==='1,3,4'||p.e===5&&p.test.join()==='1,2,1')finishShift()
+ else showShift('还有细节没对上，可以修改后再检查。')
+}
+function finishShift(){
+ let e=puzzle.e
+ if(s.shifts?.includes(e)||s.report)return
+ s.shifts??=[];s.shifts.push(e)
+ let [title,,v,result]=shifts[e];change(s,v);save();draw();sfx(1)
+ pop('值班完成　/　'+title,'<div class="stack"><p>'+result+'</p>'+effects(v)+btn('close','回到值班室','primary')+'</div>')
+}
+function shiftLink(){
+ let e=getEra(s.i)
+ return s.shifts?.includes(e)?'<small>✓ '+shifts[e][0]+' 已完成</small>':btn('shift','值班小事　/　'+shifts[e][0]+'　→','block',false,'本时代可完成一次，不消耗行动')
+}
+
+const $=q=>document.querySelector(q),app=$('#app'),dlg=$('dialog')
+const escapeMap={'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}
+const h=t=>String(t??'').replace(/[&<>"']/g,z=>escapeMap[z])
+const btn=(a,t,cls='',dis=false,title='')=>'<button data-do="'+a+'" class="'+cls+'" '+(dis?'disabled ':'')+(title?'title="'+h(title)+'"':'')+'>'+t+'</button>'
+const link=(a,t)=>btn(a,t,'clear link')
+const panel=(name,aside,body)=>'<section class="panel"><div class="bar"><b>'+name+'</b>'+aside+'</div><div class="pad">'+body+'</div></section>'
+const pair=(a,b,cls='line')=>'<div class="'+cls+'">'+a+b+'</div>'
+const hint=t=>'<div class="advice">'+t+'</div>'
+const labels=['经费','信任','月活','档案'],modes=['故事','标准','挑战'],tabs=['站长室','看帖子','站友录','机房','大事记']
+const read=(k,d)=>{try{return JSON.parse(localStorage.getItem('bbs98.'+k))??d}catch{return d}}
+let offline=false
+function write(k,v){try{localStorage.setItem('bbs98.'+k,JSON.stringify(v))}catch{offline=true}}
+let slots=read('slots',[null,null,null]),badges=read('ends',[]),slot=read('last',0),sound=read('sound',true),ac
+let s=null,tab=0,board='全部',modal='',timer
+function save(){slots[slot].now=s;write('slots',slots);write('last',slot)
+ if(s.end>=0&&!badges.includes(s.end)){badges.push(s.end);write('ends',badges)}}
+function sfx(t=0){
+ if(!sound)return
+ try{
+ ac??=new AudioContext();if(ac.state==='suspended')ac.resume()
+ let o=ac.createOscillator(),g=ac.createGain(),time=ac.currentTime
+ o.type='square';o.frequency.value=[660,260,950][t];o.frequency.exponentialRampToValueAtTime([370,880,240][t],time+.07)
+ g.gain.setValueAtTime(.024,time);g.gain.exponentialRampToValueAtTime(.0001,time+(t?.17:.055));o.connect(g).connect(ac.destination);o.start();o.stop(time+.18)
+ }catch{}
+}
+function toast(t){let z=$('#toast');z.textContent=t;z.hidden=false;clearTimeout(timer);timer=setTimeout(()=>z.hidden=true,2600)}
+function pop(title,body,id=''){
+ modal=id;dlg.innerHTML=pair('<h3>'+title+'</h3>',btn('close','×','clear',false,'关闭'),'dtitle line')+'<div class="dbody">'+body+'</div>'
+ if(!dlg.open)dlg.showModal();dlg.scrollTop=0
+}
+function closePop(){dlg.close();modal=''}
+function ask(t,body,a,yes='确认'){pop(t,'<p>'+body+'</p><div class="sep"></div>'+pair(btn('close','取消'),btn(a,yes,'primary')))}
+function arrow(t){return t+' &nbsp; →'}
+function volume(){return sound?'音效 开':'音效 关'}
+function home(){
+ s=null;tab=0;document.body.className='';let old=slots[slot]?.now
+ app.innerHTML='<div class="cover"><canvas class="back" width="480" height="270"></canvas>'+btn('sound',volume(),'toggle')+
+ '<div class="start"><div class="stamp">SYSOP<span class="blink">_</span> CAMPUS BBS</div>'+logo()+'<div class="dates">1998<i></i>2026</div><div class="subtitle">高校论坛经营模拟</div><div class="menu">'+
+ (old?btn('load:'+slot,(old.end>=0?'回看结局':'继续值班')+'　'+(1998+old.i),'primary'):'')+btn('new','建立新站',old?'':'primary')+btn('slots','读取存档')+btn('ends','结局收藏　'+badges.length+'/9')+btn('help','值班手册')+'</div></div>'+
+ '<div class="foot"><span>东浦大学　九号楼机房</span><span class="hide">↑ ↓ 选择　ENTER 确认　ESC 返回</span></div></div>'
+ scene($('.back'));window.scrollTo(0,0)
+}
+function newGame(x){
+ pop('1998 年 9 月　 /　建立新站','<p>九号楼熄灯前，老师把机房钥匙塞进你手里。<br>「试试看吧，这台旧电脑还能干点什么？」</p><div class="sep"></div>'+
+ '<form id="create"><label>站名 <small>最多 10 个字</small><input name="station" maxlength="10" required value="南岸听雨"></label><label>站长 ID<input name="sysop" maxlength="12" required value="站长"></label>'+
+ '<label>经营难度<select name="mode"><option value="0">故事　资金托底，不会提前关站</option><option value="1" selected>标准　从 1600 元和 47 位用户起步</option><option value="2">挑战　机房涨价，用户更容易流失</option></select></label>'+
+ '<label>写给 2026 年的自己 <small>选填，封存到最后一年</small><textarea rows="2" maxlength="240" name="letter" placeholder="那时候，这里还有人吗？"></textarea></label>'+
+ '<label>存档位置<select name="slot">'+slots.map((item,n)=>'<option value="'+n+'" '+(x===n?'selected':'')+'>'+(n+1)+'　'+(item?h(item.now.name)+' / '+(1998+item.now.i)+'　将覆盖':'空白磁盘')+'</option>').join('')+'</select></label>'+
+ '<button type="submit" class="primary block">通电，开站　→</button></form>','create')
+}
+let pending
+function start(){
+ slot=pending.slot;s=pending.game;slots[slot]={base:structuredClone(s),now:s};save();tab=0;board='全部';closePop();draw(true);sfx(1)
+}
+dlg.addEventListener('submit',e=>{
+ e.preventDefault();if(e.target.id!=='create')return
+ let a=new FormData(e.target),n=a.get('station').trim(),id=a.get('sysop').trim()
+ if(!n||!id){e.target.querySelector('input').focus();return}
+ let game=init(n,id,+a.get('mode'));game.letter=a.get('letter').trim()
+ pending={slot:+a.get('slot'),game}
+ if(slots[pending.slot])ask('覆盖存档？','磁盘 '+(pending.slot+1)+' 中的「'+h(slots[pending.slot].now.name)+'」将被覆盖。','start','覆盖并开站')
+ else start()
+})
+function saveMenu(){
+ pop('本地磁盘','<div class="stack">'+slots.map((v,i)=>'<section class="panel pad">'+pair('<b>磁盘 0'+(i+1)+'</b>',v?'<small>'+modes[v.now.mode]+' / '+(v.now.end>=0?'已结束':v.now.report?'年末':'值班中')+'</small>':'<small>空白</small>')+(v?'<h3 style="margin:9px 0">'+h(v.now.name)+'　'+(v.now.i+1998)+'</h3>'+pair(btn('load:'+i,'读取','primary')+btn('export:'+i,'导出'),btn('import:'+i,'导入'),'row'):pair(btn('new:'+i,'建立新站'),btn('import:'+i,'导入'),'row'))+'</section>').join('')+'<small>每次操作后自动保存到当前浏览器。挪动文件、清理浏览数据或更换浏览器前，请先导出 JSON 存档。'+(offline?'当前浏览器禁止保存，请务必手动导出。':'')+'</small></div>')
+}
+function help(){
+ pop('值班手册','<div class="stack">'+hint('<b>先试一回合</b><br>进入站友录，选一位版主。回到站长室，组织聚会或为一篇帖子加精。读完今年的来信，选一封回信，查看年报。')+
+ '<b>每年有 2 次行动</b><p>机房建设、版主任命、加精和站务各用一次，同类行动每年限一次。可以直接回信，每次未用行动会折成 1 百元勤工补贴。每个时代有一件免费的值班小事，错过就不再出现。浏览和留言免费。页面底部的「重过本年」可以重置这一年。</p>'+
+ '<b>算一算收支</b><p>1 点经费等于 100 元。月活越高，收入越多。扩容增加年费。经费为负时每年扣 5 信任，欠到 10 点就会断电。缺钱时可在站长室拉赞助。</p>'+
+ '<b>维持一座站</b><p>每年自然消耗 4 信任、5 档案。信任影响次年人气，低于 40 的档案会再扣 4 信任。人气涨幅和环境涨幅相加，超过主机容量会掉信任。信任归零或月活低于 5 会关站。故事模式有保底。</p>'+
+ '<b>留住熟悉的名字</b><p>版主按站内声望带来 3% 至 8% 人气，每年维护 1 信任。入站四年后毕业，建好校友通讯录就能留任。站友录展示的是故事里有名字的人，月活包括其他读者。</p>'+
+ '<b>直到 2026 年</b><p>共 29 回合，9 个结局。为帖子加精或留言，十年后有机会等到新回复。最后一年可以交棒、封存或告别。点大事记可回看决定，下载本站的离线纪念册。</p><small>校园、站点与人物均为虚构。键盘 1 至 3 选回信，Enter 进入下一年，Esc 关闭窗口。游戏离线运行。</small></div>')
+}
+function avatar(p){
+ let hair=['#253148','#543a43','#613e29','#122334','#473458'][p.k%5],shirt=['#25897e','#525abb','#bf5b46','#3380ae','#e69340'][p.k%5]
+ let colors=['','#f2bc8b',hair,'#232339',shirt,'#fff1bd']
+ const rows=[p.k%2?'00222200':'00022200','02222220',p.k%3?'02212120':'02111220','02111120',p.k%4?'01311310':'23311332','01111110','00133100','04411440','44455444']
+ return '<svg class="avatar" viewBox="-1 -1 10 10" shape-rendering="crispEdges" style="background:'+['#86b9be','#b4a6d2','#f0c783','#94c896'][p.k%4]+'">'+rows.map((row,y)=>[...row].map((k,x)=>k==0?'':'<rect x="'+x+'" y="'+y+'" width="1" height="1" fill="'+colors[k]+'"/>').join('')).join('')+'</svg>'
+}
+function draw(top=false){
+ const y=s.i+1998,e=getEra(s.i),era=eras[e]
+ document.body.className='e'+e
+ let prev=s.report?s.log[s.i].before:s.i?s.log[s.i-1].after:s.opening
+ let cap=levels[s.level]
+ app.innerHTML='<div class="shell">'+pair('<span class="brand">站长 <span class="hide">/ 1998—2026</span></span>','<div class="row">'+btn('sound',volume(),'clear')+btn('help','手册','clear')+btn('slots','存档','clear')+btn('home','主菜单','clear')+'</div>','top')+
+ '<header class="mast"><canvas width="480" height="112"></canvas><div class="year">'+y+'</div><div><h1>'+h(s.name)+' <span class="hide">'+['BBS_','BBS 论坛','校友空间','随身版','校园圈','社区'][e]+'</span></h1><small>'+era[2]+'　/　'+era[1]+'　/　第 '+(s.i+1)+' 年，共 29 年</small></div></header>'+
+ '<nav class="tabs">'+tabs.map((t,i)=>btn('tab:'+i,t,tab===i?'active':'')).join('')+'</nav><div class="stats">'+stats(s).map((v,i)=>{
+ let warn=[v<4,v<40,v>cap*.8||v<20,v<50][i],delta=v-prev[i]
+ return '<button class="stat" data-do="ledger"><small>'+['经费<em class="hide">（百元）</em>','站内信任','月活用户','档案完整度'][i]+'</small><span class="line"><b class="'+(warn?'bad':'')+'">'+num(v)+(i===3?'%':'')+'</b><small class="hide">'+(delta?sign(delta):'')+'</small></span><span class="track"><i class="'+(warn?'warn':'')+'" style="width:'+clamp(v/[40,100,cap,100][i]*100)+'%"></i></span></button>'
+ }).join('')+'</div>'+
+ (tab===0?desk():tab===1?forum():tab===2?people():tab===3?room():historyPage())+
+ pair('<span>'+h(s.id)+'　/　'+modes[s.mode]+'　/　'+(offline?'请手动导出存档':'磁盘 0'+(slot+1)+' 已保存')+'</span>',btn('reset','重过本年','clear')+btn('book','导出纪念册','clear'),'footer line')+'</div>'
+ scene($('.mast canvas'),true);if(top)window.scrollTo(0,0)
+}
+function effects(v){return '<span class="effects">'+v.map((a,i)=>a?'<span class="'+(a<0?'bad':'key')+'">'+['经费','信任','人气','档案'][i]+' '+sign(a)+(i===2?'%':'')+'</span>':'').join('')+'</span>'}
+function choices(z,side=false){
+ return z.opts.map((o,i)=>{
+ let low=o.v[0]<0&&s.cash+o.v[0]<0
+ return btn((side?'dial:':'pick:')+i,'<span class="kbd">'+(i+1)+'</span><span class="grow"><b>'+o.label+'</b>'+effects(o.v)+'</span>'+(low?'<small>经费不足</small>':'<span class="key">→</span>'),'choice',low||side&&!energy(s))
+ }).join('')
+}
+function desk(){
+ let y=1998+s.i,z=script[s.i],m=member(s,z.from),echo=echoes[y],era=eras[getEra(s.i)],info=yearInfo(s)
+ let call=echo?echo[1][s.log[echo[0]-1998].pick]:''
+ let body=s.report?report():latest()+panel('站内来信　/　'+z.from,link('post:0','读相关帖 ↗'),
+ pair(avatar(m),'<div><h2>'+z.title+'</h2><small>'+y+' 年 9 月　发给 '+h(s.id)+'</small></div>','row')+
+ '<p class="letter">'+z.body+'</p>'+(call?'<p class="echo">'+call+'</p>':'')+
+ (s.i===28&&s.letter?'<blockquote>1998 年，你写道<br>'+h(s.letter)+'</blockquote>':'')+
+ '<div class="mob" style="display:none">'+btn('scroll','先办站务　/　剩余 '+energy(s)+' 次 ↓','block')+'<br></div>'+pair('<b>你的回信</b>','<small>选一项，结算本年</small>')+choices(z)+
+ '<div class="line" style="margin-top:13px"><small>预计收支 '+sign(info.delta)+'　环境人气 '+sign(info.pressure)+'%</small>'+link('ledger','看明细')+'</div>')
+ let note=s.cash<3?'经费吃紧。可以先拉赞助，或把行动留作勤工补贴。':s.live>levels[s.level]*.74?'主机快满了，考虑在回信前扩容。':s.archive<45?'旧帖检索困难，记得修复旧档。':s.trust<45?'信任偏低。处理投诉或给帖子加精能改善关系。':s.mod===null?'目前没人值班。去站友录聘一位版主，每年都能带来人气。':'值班版主　'+s.people[s.mod].n+'　/　声望 '+s.people[s.mod].rep
+ let side=s.report?panel('本年站报','<small>'+y+'</small>',barSummary()+btn('tab:4','查看大事记','block')):panel('站务行动','<span class="gold">剩余 '+energy(s)+' / 2</span>',
+ '<small>每项消耗 1 次，未用次数转为经费。</small><div class="actions">'+actions(s).map(([a,label,c,desc])=>{
+ let used=s.used.some(t=>t.a===a),low=c>0&&c>s.cash
+ return btn('act:'+a,'<b>'+label+'</b> '+(used?'✓':c<0?'':'<small style="display:inline">'+(c?'−'+c:'')+'</small>')+'<small>'+([used?'已完成':low?'经费不足':a==='host'?'容量 '+num(levels[s.level])+' → '+(levels[s.level+1]?num(levels[s.level+1]):'满级'):desc])+'</small>','',!energy(s)||used||low||a==='host'&&s.level===6,desc)
+ }).join('')+'</div>'+hint(note)+'<div class="shift">'+shiftLink()+'</div>'+pair(link('tab:2','选版主'),link('tab:3','机房建设 →'))+'<div class="mob" style="display:none">'+btn('up','回到来信 ↑','block')+'</div>'+
+ (s.i===1&&s.side===null?btn('side','额外来信　/　午夜的长途费','block',!energy(s)):''))
+ return '<div class="grid"><div class="stack">'+body+panel(['最新文章','今日热帖','好友动态','消息列表','大家在看','推荐阅读'][getEra(s.i)],link('tab:1','进站看看 →'),threadRows(s.posts.slice(0,2)))+'</div><aside class="stack">'+side+panel(era[1],'<small>'+era[0]+' 起</small>','<p class="minor">'+era[3]+'</p>')+'</aside></div>'
+}
+function barSummary(){
+ let l=s.log[s.i];return '<div class="stack">'+labels.map((t,i)=>pair('<span>'+t+'</span>','<b class="mono">'+num(l.before[i])+' → '+num(l.after[i])+'</b>')).join('')+'<small>收入 '+l.profit+'　年费 '+l.fees+'　补贴 '+l.rest+'</small><div></div></div>'
+}
+function report(){
+ let l=s.log[s.i],o=script[s.i].opts[l.pick],end=s.end>=0
+ let z=end?'<h2 class="gold">'+endNames[s.end]+'</h2><p class="letter">'+endTexts[s.end]+'</p>'+successor():'<h2>'+o.label+'</h2>'
+ let newEra=!end&&getEra(s.i+1)!==getEra(s.i)
+ return panel(end?'结局 0'+(s.end+1)+' / 09':'回信已寄出','<small>'+(s.i+1998)+' 年末</small>',
+ z+'<p class="letter">'+o.result+'</p>'+l.news.map(t=>'<p class="echo">'+h(t)+'</p>').join('')+
+ (newEra?hint('<b>即将进入'+eras[getEra(s.i+1)][1]+'时代</b><br>'+eras[getEra(s.i+1)][3]):'')+
+ '<div class="sep"></div>'+(end?'<div class="row">'+btn('book','保存纪念册','primary')+btn('ends','结局收藏')+btn('home','回到标题')+'</div>':btn('next',arrow('进入 '+(1999+s.i)+' 年'),'primary block'))+
+ '')
+}
+
+function threadRows(posts){
+ let e=getEra(s.i)
+ return posts.map(p=>{
+ let [b,t,content]=p.data,m=member(s,p.n)
+ return btn('post:'+s.posts.indexOf(p),(e>=2?avatar(m):'<span class="tag">'+h(b)+'</span>')+
+ '<span class="grow"><b>'+(p.star?'<span class="gold">精　</span>':'')+h(t)+(p.wake?' <span class="tag">十年后</span>':'')+'</b><br><small>'+h(p.n)+'　'+(e>=2?h(b)+'　':'')+(1998+p.y)+' 年　'+(p.mine?'已回复':p.wake?'2 条回复':'1 条回复')+'</small>'+(e>=2?'<span class="block" style="margin-top:4px">'+h(content)+'</span>':'')+'</span><span class="key">›</span>','listitem')
+ }).join('')||'<p class="minor">这里还没有帖子。</p>'
+}
+function forum(){
+ let a=['全部','精华','我的回复','水楼','站务','技术','互助','文摘','学业']
+ return panel('站内版面',link('tab:0','回站长室'),forumTools()+'<div class="row boards">'+a.map(b=>btn('board:'+b,b,b===board?'primary':'clear')).join('')+'</div><div class="sep"></div>'+'<div id="rows">'+threadRows(visiblePosts())+'</div>')
+}
+function openPost(i){
+ let p=s.posts[i],m=member(s,p.n),q=member(s,p.friend),star=can('star')&&!p.star
+ pop(h(p.data[0])+'　/　'+(p.y+1998)+' 年','<h2>'+h(p.data[1])+'</h2><br>'+pair(avatar(m),link('person:'+m.k,h(m.n)),'row')+
+ '<p class="letter">'+h(p.data[2])+'</p><div class="sep"></div>'+pair(avatar(q),link('person:'+q.k,h(q.n)),'row')+'<p class="letter">'+h(p.data[3])+'</p>'+wakeText(p)+
+ (p.mine?'<blockquote>'+h(s.id)+'　/　'+(1998+p.myYear)+'<br>'+h(p.mine)+'</blockquote>':'')+
+ (s.report?'':'<textarea maxlength="180" id="reply" rows="2" placeholder="以站长身份留言，写进纪念册…">'+h(p.mine)+'</textarea>')+
+ '<div class="row">'+(s.report?'':btn('reply:'+i,p.mine?'更新回复':'回复','primary'))+btn('star:'+i,p.star?'已加精':'加精　用 1 次行动','',!star)+'</div><small>加精获得 4 信任、7% 人气，修复 '+(s.tech.includes(4)?7:4)+' 点档案。每年限一篇。</small>','post')
+}
+function can(a){return !s.report&&energy(s)>0&&!s.used.some(t=>t.a===a)}
+function people(){
+ let sorted=s.people.slice().sort((a,b)=>(b.k===s.mod)-(a.k===s.mod)||b.born-a.born||b.rep-a.rep)
+ return panel('站友录　/　'+s.people.length+' 人',link('tab:0','回站长室'),hint('点开头像查看发帖、好友和任职记录。聘任一位版主消耗 1 次行动，任期至毕业。当前版主　'+(s.mod===null?'空缺':h(s.people[s.mod].n)))+
+ '<br><div class="people">'+sorted.map(p=>btn('person:'+p.k,avatar(p)+'<span><b>'+h(p.n)+'</b>　<small>'+(s.mod===p.k?'值班版主':s.i-p.born>=4?'校友':'在校')+'</small><br><small>'+(1998+p.born)+' 级　声望 '+p.rep+'</small></span>','profile')).join('')+'</div>')
+}
+function person(k){
+ let p=s.people[k],grad=s.i>=p.born+4,ok=!grad||s.tech.includes(1),posts=s.posts.filter(q=>q.n===p.n||q.friend===p.n)
+ pop('站友名片',pair(avatar(p),'<div><h2>'+h(p.n)+'</h2><small>'+h(p.trait)+'　/　声望 '+p.rep+'</small></div>','row')+
+ '<div class="sep"></div><p>'+(p.born+1998)+' 年入站，'+(p.born+2002)+' 年'+(grad?'毕业':'预计毕业')+'</p><p>历次任命　'+(p.job.map(y=>y+1998).join('、')||'暂无')+'</p>'+
+ (s.i>=10?btn('follow:'+k,p.follow?'取消关注':'关注这位站友'):'')+'<p>站内好友　'+p.friends.map(f=>link('person:'+f,h(s.people[f].n))).join('')+'</p><br>'+
+ btn('mod:'+k,k===s.mod?'正在值班':!ok?'需先建设校友通讯录':'聘为版主　/　用 1 次行动','primary block',!ok||!can('mod')||s.mod===k)+
+ '<small>每年增加 '+Math.min(8,3+Math.floor(p.rep/3))+'% 人气，维护 1 点信任。新任命会替换现任版主。</small><div class="sep"></div><b>参与过的讨论</b>'+threadRows(posts),'person')
+}
+function room(){
+ return panel(gear[s.level],link('tab:0','回站长室'),pair('<div>负载 '+num(s.live)+' / '+num(levels[s.level])+' 人<br><small>年费 '+cost(s)+' 百元　剩余行动 '+(s.report?0:energy(s))+'</small></div>',btn('act:host',s.level===6?'容量已满':'扩容　−'+(s.level+4),'primary',s.level===6||!can('host')||s.cash<s.level+4))+
+ '<div class="sep"></div><div class="projects">'+projects.map(([y,t,c,d],i)=>{
+ let done=s.tech.includes(i),lock=y>s.i+1998
+ return '<div class="panel pad stack">'+pair('<b>'+t+'</b>','<small>'+y+' 年</small>')+'<p class="minor">'+d+'</p>'+btn('tech:'+i,done?'已建成':lock?'尚未解锁':'建设　−'+c+' 百元　/　1 行动','',done||lock||!can('tech')||s.cash<c)+'</div>'
+ }).join('')+'</div><br><small>建设效果永久生效。每年可新建一个项目，也可额外扩容一次。</small>')
+}
+function ledger(){
+ let q=yearInfo(s),v=s.log[s.i]
+ if(s.report){pop('本年收支',barSummary()+'<small>年费按回信前的机房配置结算。</small>');return}
+ pop('回信前的预估','<div class="stack">'+pair('活跃收入与捐助','+'+q.profit)+pair('未用行动补贴','+'+q.rest)+pair('机房费用','−'+q.fees)+hint('预计经费 '+sign(q.delta)+' 百元，另计回信的费用和事件。')+
+ pair('信任影响',sign(q.trust)+'%')+pair('环境人气合计','<b>'+sign(q.pressure)+'%</b>')+
+ '<small>合计含时代趋势、难度、信任和以下影响。<br>'+(q.note.join('，')||'暂无其他影响')+'</small>'+
+ hint('人气与回信的百分比相加，再按主机容量封顶。每年自然消耗 4 信任和 5 档案。')+btn('goto:3','查看机房')+'</div>')
+}
+function chart(){
+ let values=[47,...s.log.map(l=>l.after[2])],peak=Math.max(...values)
+ let pts=values.map((n,i)=>[8+i*584/Math.max(1,values.length-1),114-106*n/peak])
+ return '<svg class="figure" viewBox="0 0 600 122" aria-label="历年月活变化"><path d="M8 114 L'+pts.join(' L')+' L'+pts.at(-1)[0]+' 114 Z" fill="currentColor" opacity=".09"/><polyline points="'+pts.join(' ')+'" fill="none" stroke="currentColor" stroke-width="2"/>'+pts.map(([x,y],i)=>'<circle cx="'+x+'" cy="'+y+'" r="3" fill="currentColor"><title>'+(i?1997+i+' 年末':'建站')+'　'+values[i]+' 人</title></circle>').join('')+'</svg>'
+}
+function records(){
+ return s.log.map((l,i)=>{
+ let z=script[i],o=z.opts[l.pick]
+ return '<details class="panel pad"><summary style="cursor:pointer"><strong class="key">'+z.year+'　'+z.title+'</strong>　'+o.label+'</summary><p class="letter">'+h(z.body)+'</p><p>'+o.result+'</p>'+l.news.map(t=>'<p>'+h(t)+'</p>').join('')+'<div class="sep"></div><p class="minor">年末　'+l.after.map((a,j)=>labels[j]+' '+a).join('　')+'</p><p class="minor">版主　'+h(l.mod||'空缺')+'　/　行动　'+(l.work.map(h).join('，')||'无')+'</p></details>'
+ }).reverse().join('')
+}
+function historyPage(){
+ return panel('站史　/　1998 — '+(1998+s.i),link('book','下载纪念册'),'<div class="key">'+chart()+'</div>'+pair('<small>建站 47 人</small>','<small>年末月活峰值 '+num(Math.max(47,...s.log.map(l=>l.after[2])))+' 人</small>')+'<div class="sep"></div><div class="stack">'+(records()||'回信之后，第一年的记录就会出现在这里。')+'</div>')
+}
+function download(body,file,type){
+ let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([body],{type}));a.download=file;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),10000)
+}
+function book(){
+ let body='<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+h(s.name)+' 纪念册</title><style>body{max-width:750px;margin:auto;padding:6%;font:16px/1.8 Microsoft YaHei,sans-serif;background:#f7f1df;color:#2e3e3a;overflow-wrap:anywhere}h1,h2,b,summary{color:#126557}details,article{border-bottom:1px solid #c9bfac;padding:16px 0}summary{cursor:pointer}p{white-space:pre-wrap}small,.minor{font-size:14px;color:#685e4d}svg{width:100%}blockquote{border-left:3px solid #b5804c;margin:10px;padding-left:16px;white-space:pre-wrap}</style><h1>'+h(s.name)+'　/　站史</h1><small>1998 — '+(1998+s.i)+'　站长 '+h(s.id)+'　'+modes[s.mode]+'</small>'+
+ (s.end>=0?'<h2>'+endNames[s.end]+'</h2><p>'+endTexts[s.end]+'</p>'+successor():'')+(s.i===28&&s.letter?'<h2>写给自己的信</h2><blockquote>'+h(s.letter)+'</blockquote>':'')+
+ '<h2>月活变迁</h2>'+chart()+'<h2>历年回信</h2>'+records()+'<h2>站友录</h2>'+s.people.map(p=>'<p>'+h(p.n)+'　'+(1998+p.born)+' 级，'+h(p.trait)+'。好友有 '+p.friends.map(k=>h(s.people[k].n)).join('、')+'。'+(p.job.length?'任命于 '+p.job.map(j=>j+1998).join('、')+' 年。':'')+'</p>').join('')+
+ '<h2>版面存档</h2>'+s.posts.slice().reverse().map(p=>'<article><small>'+(1998+p.y)+'　'+h(p.data[0])+'　'+h(p.n)+'</small><h3>'+(p.star?'[精华] ':'')+h(p.data[1])+'</h3><p>'+h(p.data[2])+'</p><blockquote>'+h(p.friend)+'　'+h(p.data[3])+'</blockquote>'+wakeText(p)+(p.mine?'<blockquote>'+h(s.id)+'　'+h(p.mine)+'</blockquote>':'')+'</article>').join('')+'</html>'
+ download(body,'站长纪念册_'+(1998+s.i)+'.html','text/html;charset=utf-8')
+}
+
+function use(a,k){
+ if(!act(s,a,k))return
+ save();closePop();draw();sfx(1)
+ if(a==='dial')pop('午夜的长途费',dial.opts[k].result)
+ else toast(s.used.at(-1).label+'　/　剩余 '+energy(s)+' 次行动')
+}
+let importing
+function go(code){
+ const [a,b]=code.split(':'),k=Number(b)
+ sfx()
+ switch(a){
+ case 'shift':initShift();break
+ case 'tile':tile(k);break
+ case 'judge':judge();break
+ case 'sound': sound=!sound;write('sound',sound);document.querySelectorAll('[data-do="sound"]').forEach(n=>n.textContent=volume());break
+ case 'home':closePop();home();break
+ case 'new':newGame(Number.isInteger(k)?k:Math.max(0,slots.findIndex(x=>!x)));break
+ case 'start':start();break
+ case 'slots':saveMenu();break
+ case 'load':slot=k;s=slots[k].now;tab=0;board='全部';write('last',k);closePop();draw(true);break
+ case 'export':download(JSON.stringify(slots[k]),'站长_磁盘'+(k+1)+'_'+(1998+slots[k].now.i)+'.json','application/json');break
+ case 'import':importing=k;$('#file').value='';$('#file').click();break
+ case 'confirmImport':slots[importing]=pending;go('load:'+importing);save();break
+ case 'ends':pop('结局收藏　'+badges.length+' / 9','<div class="stack">'+endNames.map((name,j)=>hint('<b>0'+(j+1)+'　'+(badges.includes(j)?name:'未解锁')+'</b><br><small>'+(badges.includes(j)?endTexts[j]:['交棒时月活至少 3000、信任至少 75、档案至少 65。','保住一批常客，把钥匙交给下一届。','在信任不足 40 时交棒。','在月活不足 100、信任至少 40 时交棒。','带着至少 75 点档案封存。','档案残缺时封存。','在最后一年主动告别。','机房欠费达到 10 百元。','信任归零，或月活不到 5 人。'][j])+'</small>')).join('')+'</div>');break
+ case 'help':help();break
+ case 'close':closePop();break
+ case 'tab':case 'goto':tab=k;closePop();draw(true);break
+ case 'board':board=b;draw();break
+ case 'follow':s.people[k].follow=!s.people[k].follow;save();draw();person(k);break
+ case 'random':openPost(Math.floor(Math.random()*s.posts.length));break
+ case 'scroll':$('aside').scrollIntoView();break
+ case 'up':$('.grid').scrollIntoView();break
+ case 'post':openPost(k);break
+ case 'person':person(k);break
+ case 'reply':if($('#reply').value.trim()){s.posts[k].mine=$('#reply').value.trim();s.posts[k].myYear=s.i;save();draw();closePop();toast('回复已保存到版面')}break
+ case 'tech':case 'mod':case 'star':case 'dial':use(a,k);break
+ case 'act':use(b);break
+ case 'ledger':ledger();break
+ case 'side':pop('额外来信　/　'+dial.from,'<h2>'+dial.title+'</h2><p class="letter">'+dial.body+'</p><small>消耗一次行动，不结束本年。</small>'+choices(dial,true));break
+ case 'pick':if(!s.report){
+  resolve(s,k);save();draw(true);sfx(1)
+ }break
+ case 'next':if(s.report&&s.end<0){next(s);slots[slot].base=structuredClone(s);save();draw(true);sfx(1)}break
+ case 'reset':ask('回到本年开头？','本年的操作、回复和回信都会撤销，往年记录保留。','resetNow','重过本年');break
+ case 'resetNow':s=structuredClone(slots[slot].base);save();closePop();tab=0;draw(true);break
+ case 'book':book();break
+ }
+}
+document.addEventListener('input',e=>{if(e.target.id==='search')$('#rows').innerHTML=threadRows(visiblePosts(e.target.value))})
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-do]');if(b&&!b.disabled)go(b.dataset.do)
+ if(e.target===dlg){let r=dlg.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closePop()}
+})
+document.addEventListener('keydown',e=>{
+ if(e.repeat||e.ctrlKey||e.altKey||e.metaKey||dlg.open)return
+ if(e.target.matches('input,textarea,select'))return
+ if(s&&tab===1&&['j','k'].includes(e.key.toLowerCase())){
+  let all=[...document.querySelectorAll('#rows button')],j=all.indexOf(document.activeElement)
+  if(all.length){e.preventDefault();all[j<0?0:(j+(e.key.toLowerCase()==='j'?1:-1)+all.length)%all.length].focus()}return
+ }
+ if(!s){
+  let buttons=[...document.querySelectorAll('.menu button')],n=buttons.indexOf(document.activeElement)
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();buttons[(n<0?(e.key==='ArrowDown'?0:buttons.length-1):(n+(e.key==='ArrowDown'?1:-1)+buttons.length)%buttons.length)].focus()}
+  if(e.key==='Enter'&&document.activeElement===document.body){e.preventDefault();buttons[0].click()}
+ }else if(e.key==='Escape'){if(tab!==0)go('tab:0');else go('slots')}
+ else if(tab===0&&['1','2','3'].includes(e.key)&&!s.report){e.preventDefault();document.querySelector('[data-do="pick:'+(+e.key-1)+'"]')?.click()}
+ else if(tab===0&&s.report&&e.key==='Enter'&&document.activeElement===document.body){e.preventDefault();go('next')}
+})
+function valid(v){
+ const int=(n,a,b)=>Number.isSafeInteger(n)&&n>=a&&n<=b,str=t=>typeof t==='string'&&t.length<=500
+ return v&&(!v.shifts||Array.isArray(v.shifts)&&v.shifts.every(n=>int(n,0,5)))&&v.v===1&&str(v.name)&&str(v.id)&&str(v.letter)&&int(v.mode,0,2)&&int(v.i,0,28)&&int(v.end,-1,8)&&int(v.level,0,6)&&
+ stats(v).every(n=>int(n,-1000,1000000))&&v.tech.every(t=>int(t,0,5))&&v.opening.every(Number.isFinite)&&v.used.every(u=>str(u.a)&&str(u.label))&&
+ Array.isArray(v.people)&&v.people.length<=80&&v.people.every((p,k)=>p.k===k&&str(p.n)&&str(p.trait)&&int(p.born,0,v.i)&&int(p.rep,0,10000)&&p.friends.every(f=>!!v.people[f]&&Number.isInteger(f))&&p.job.every(Number.isInteger))&&
+ (v.mod===null||int(v.mod,0,v.people.length-1))&&member(v,script[v.i].from)&&
+ v.posts.length===2*(v.i+1)&&v.posts.every(p=>member(v,p.n)&&member(v,p.friend)&&int(p.y,0,v.i)&&p.data.length===4&&p.data.every(str)&&str(p.mine)&&(!p.wake||str(p.wake.name)&&str(p.wake.text)&&int(p.wake.y,10,v.i))&&(!p.mine||int(p.myYear,0,v.i)))&&
+ v.log.length===v.i+Number(v.report)&&v.log.every(l=>int(l.pick,0,2)&&l.after.length===4&&l.before.length===4&&[...l.after,...l.before,l.profit,l.fees,l.rest].every(Number.isFinite)&&l.work.every(str)&&l.news.every(str))
+}
+$('#file').addEventListener('change',async e=>{
+ let f=e.target.files[0];if(!f)return
+ try{
+  if(f.size>640000)throw 0
+  let item=JSON.parse(await f.text())
+  if(!valid(item.now)||!valid(item.base)||item.now.i!==item.base.i||item.base.report)throw 0
+  pending=item;ask('导入到磁盘 '+(importing+1)+'？',h(item.now.name)+'　/　'+(item.now.i+1998)+' 年。'+(slots[importing]?'会覆盖此位置已有的存档。':''),'confirmImport','导入')
+ }catch{pop('无法导入','请选择游戏导出的完整 JSON 存档。当前磁盘没有被修改。')}
+})
+home()
+</script></body></html>

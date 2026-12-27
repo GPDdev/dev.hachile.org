@@ -3,10 +3,10 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { sortedProjects, fetchStars, renderCard, renderEnglishPage, escapeHTML, root } from '../scripts/build.mjs';
 const projects = JSON.parse(await readFile(root + 'data/projects.json','utf8'));
-test('all 23 unique projects, requested removals, no IASR pin',()=>{
-  assert.equal(projects.length,23);
-  assert.equal(new Set(projects.map(p=>p.repo)).size,23);
-  for (const name of ['screenanswer','mentor-match','jinke','University-faculty-information-system-demo-','IASR','TongjiTap','StrideTune','LiveCue','hanhua','learn.hachile.org','tjwild.hachile.org','agi.hachile.org','DayChime','events.hachile.org','BirthdayPost','mail.hachile.org','last-bus-jiasong','Shijian-Toolkit']) assert.ok(projects.some(p=>p.repo===name));
+test('all 24 unique projects, requested removals, no IASR pin',()=>{
+  assert.equal(projects.length,24);
+  assert.equal(new Set(projects.map(p=>p.repo)).size,24);
+  for (const name of ['screenanswer','mentor-match','jinke','University-faculty-information-system-demo-','IASR','TongjiTap','StrideTune','LiveCue','hanhua','learn.hachile.org','tjwild.hachile.org','agi.hachile.org','DayChime','events.hachile.org','BirthdayPost','mail.hachile.org','bbs-sysop','last-bus-jiasong','Shijian-Toolkit']) assert.ok(projects.some(p=>p.repo===name));
   assert.ok(!projects.some(p=>/Lithium|Mars-Base|GHCollege/.test(p.repo)));
   const sample = [{repo:'IASR'},{repo:'Alpha'},{repo:'Zebra'}];
   assert.deepEqual(sortedProjects(sample,{IASR:1,Alpha:1,Zebra:5}).map(p=>p.repo),['Zebra','Alpha','IASR']);
@@ -54,7 +54,7 @@ test('English route has translated HTML, local assets and a working return link 
   assert.match(english, />Back to hachile\.org<\/a>/);
   assert.match(english, />Software for everyday life\. Tools for exploration\. Experiments made real\.<\/p>/);
   const cards = html => [...html.matchAll(/<article[^>]*data-repo="([^"]*)" data-stars="(\d+)"/g)].map(match=>match.slice(1));
-  assert.equal(cards(english).length,23);
+  assert.equal(cards(english).length,24);
   assert.deepEqual(cards(english), cards(chinese));
   for (const project of projects) {
     assert.ok(english.includes('>' + escapeHTML(project.title[1]) + '</h3>'));
@@ -95,4 +95,14 @@ test('Shijian has a stable anchor, screenshot and Windows download on both route
   }
   assert.ok(card.includes('>下载 Windows 版<'));
   assert.ok(en.includes('>Windows download<'));
+});
+test('the BBS game has a bilingual play link and standalone game file', async () => {
+  const p = projects.find(p => p.repo === 'bbs-sysop');
+  const card = renderCard(p, 0, {[p.repo]: 0});
+  assert.ok(card.includes('href="https://dev.hachile.org/games/bbs-sysop/"'));
+  assert.ok(card.includes('>在线游玩</span>'));
+  assert.ok(renderEnglishPage(card).includes('>Play now</span>'));
+  const game = await readFile(root + 'games/bbs-sysop/index.html', 'utf8');
+  assert.ok(game.includes('<title>站长：1998—2026</title>'));
+  assert.doesNotMatch(game, /<script[^>]+src=/i);
 });

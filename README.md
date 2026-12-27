@@ -1,6 +1,6 @@
 # GPDdev Projects
 
-<div align="center"><img alt="Tests: Node.js" src="https://img.shields.io/badge/tests-node%20--test-315942"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-315942"><img alt="Version: 1.43.13" src="https://img.shields.io/badge/version-1.43.13-bb593d"><img alt="Language: HTML, CSS, JavaScript" src="https://img.shields.io/badge/language-HTML%20%2F%20CSS%20%2F%20JavaScript-586a73"></div>
+<div align="center"><img alt="Tests: Node.js" src="https://img.shields.io/badge/tests-node%20--test-315942"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-315942"><img alt="Version: 1.43.14" src="https://img.shields.io/badge/version-1.43.14-bb593d"><img alt="Language: HTML, CSS, JavaScript" src="https://img.shields.io/badge/language-HTML%20%2F%20CSS%20%2F%20JavaScript-586a73"></div>
 
 [中文网站](https://dev.hachile.org/) / [English](https://dev.hachile.org/en/)
 
@@ -17,9 +17,11 @@
 
 GPDdev 的开发项目展示页，收录软件、工具与实验。中文位于 `/`，英文位于 `/en/`，右上角语言入口在两个网址之间切换。语言由网址决定，直接访问、刷新或分享英文链接都会保持英文；无需 JavaScript。每个项目使用独立的图形封面或仓库截图，提供 GitHub 链接及已有的在线入口。
 
-现收录 23 个项目，按 GitHub Star 数降序展示，数量相同则按仓库名排序，没有固定置顶。循济 TongjiTap（原 Tongji-TapLoop）提供 Android 多步骤点击辅助功能介绍、实际界面截图、[官网入口](https://tap.hachile.org/)和 QQ 交流群号 934139029；hanhua 提供游戏与影视汉化介绍、中文实机截图及在线演示入口。项目功能、下载方式及许可证以各自仓库为准。
+现收录 24 个项目，按 GitHub Star 数降序展示，数量相同则按仓库名排序，没有固定置顶。循济 TongjiTap（原 Tongji-TapLoop）提供 Android 多步骤点击辅助功能介绍、实际界面截图、[官网入口](https://tap.hachile.org/)和 QQ 交流群号 934139029；hanhua 提供游戏与影视汉化介绍、中文实机截图及在线演示入口。项目功能、下载方式及许可证以各自仓库为准。
 
 [《最后一班嘉松线》](https://dev.hachile.org/#lastbus) 是一款中文第一人称校园恐怖短篇。可在[浏览器中直接游玩](https://dev.hachile.org/games/last-bus/)，也能从[游戏仓库](https://github.com/GPDdev/last-bus-jiasong)下载离线版。
+
+[《站长：1998—2026》](https://dev.hachile.org/games/bbs-sysop/) 可以直接在浏览器里玩，游戏语言为简体中文。[游戏仓库](https://github.com/GPDdev/bbs-sysop) 提供源码、离线版和上手指南。更新时将游戏仓库的 `index.html` 和 `LICENSE` 同步到 `games/bbs-sysop/`，并将开场截图同步到 `assets/projects/bbs-sysop.png`。
 
 AI 视频课堂、同济野史、AGI Relay 和序铃 DayChime 均提供双语介绍。课堂介绍以可在本机运行的功能为准；AGI Relay 标注服务器待接入的预览状态；DayChime 展示离线作息、铃声提醒和专注倒计时，以及 README 中的真实界面。照片封面保留原作者、来源和许可。
 
@@ -53,6 +55,7 @@ python -m http.server 8000
 | assets/style.css | 响应式布局、项目配色与图形封面 |
 | assets/projects/ | 仓库截图和项目横幅 |
 | games/last-bus/index.html | 从游戏仓库复制的单文件发行版，含游戏与 Three.js 的 MIT 许可。更新时用上游重新构建的 HTML 替换，并保留相同的访问路径。 |
+| games/bbs-sysop/ | 《站长：1998—2026》单文件游戏和 MIT 许可证 |
 | scripts/build.mjs | 获取 Star、排序、生成中英文静态页面并输出 dist/ |
 | test/build.test.mjs | 名单、排序、异常响应、安全转义与英文路由检查 |
 | .github/workflows/pages.yml | 每次 main 推送后查询 Star、检查并部署 |

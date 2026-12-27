@@ -15,6 +15,7 @@
 | projects/tjwild.webp | [源文件](https://github.com/GPDdev/tjwild.hachile.org/blob/main/assets/wenyuan.webp) |
 | projects/daychime.png | [源文件](https://github.com/GPDdev/DayChime/blob/main/dist/界面预览.png) |
 | projects/events.jpg | [官网截图](https://events.hachile.org/)，截于 2026-11-26 |
+| projects/bbs-sysop.png | [站长开场截图](https://github.com/GPDdev/bbs-sysop/blob/main/docs/title.png)，[MIT 许可证](../games/bbs-sysop/LICENSE) |
 | projects/birthdaypost.png | [源文件](https://github.com/GPDdev/BirthdayPost/blob/main/docs/images/windows-home.png) |
 | projects/last-bus.jpg | [《最后一班嘉松线》实机标题画面](https://github.com/GPDdev/last-bus-jiasong/blob/main/预览/01%20标题画面.jpg)，[项目 MIT 许可](https://github.com/GPDdev/last-bus-jiasong/blob/main/LICENSE) |
 

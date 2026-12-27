@@ -474,5 +474,22 @@
     "image": "shijian.png",
     "imageSource": "docs/home.png",
     "alt": ["拾简工具箱主界面，左侧为分类导航，右侧为十个工具入口", "Shijian Toolkit with a category sidebar and ten utilities on the home screen"]
+  },
+  {
+    "repo": "bbs-sysop",
+    "id": "sysop",
+    "title": ["站长：1998—2026", "BBS Sysop 1998–2026"],
+    "kind": ["经营模拟", "Simulation game"],
+    "desc": [
+      "1998 年，你用一台旧电脑办起校园论坛。要给毕业生保留账号吗？你加精的帖子，十年后也许还会有人回复。经营 29 个学年，探索 9 种结局。",
+      "Run a campus BBS from 1998 to 2026. Will you keep accounts for alumni? A post you feature today might get a reply ten years later. Nine endings, playable in Chinese."
+    ],
+    "tags": ["JavaScript", "Canvas", "Offline"],
+    "website": "https://dev.hachile.org/games/bbs-sysop/",
+    "websiteLabel": ["在线游玩", "Play now"],
+    "image": "bbs-sysop.png",
+    "imageSource": "docs/title.png",
+    "imageCredit": ["游戏截图 ↗", "Game screenshot ↗"],
+    "alt": ["《站长：1998—2026》开场画面，机房电脑与窗外的钟楼", "BBS Sysop title screen with a CRT monitor and the campus clock tower"]
   }
 ]
