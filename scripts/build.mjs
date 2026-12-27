@@ -35,20 +35,21 @@ const drawings = {
 };
 
 export function renderCard(project, index, stars) {
-  const {id, repo, title, desc, kind, tags, image, imageSource, imageKind, imageCredit, imageCreditUrl, alt, website, websiteLabel, qqGroup} = project;
+  const {id, repo, title, desc, kind, tags, image, imageSource, imageKind, imageCredit, imageCreditUrl, alt, website, websiteLabel, download, qqGroup} = project;
   const url = 'https://github.com/GPDdev/' + repo;
   const visual = image
     ? '<img src="assets/projects/' + escapeHTML(image) + '" alt="' + escapeHTML(alt[0]) + '" data-en-alt="' + escapeHTML(alt[1]) + '" loading="lazy" decoding="async">'
     : drawings[id];
   if (!visual) throw new Error('Missing artwork: ' + id);
   const caption = image ? '<a class="image-credit" href="' + escapeHTML(imageCreditUrl || url + '/blob/main/' + imageSource) + '">' + pair(imageCredit || (imageKind === 'cover' ? ['项目原图 ↗','Project artwork ↗'] : ['README 截图 ↗','README screenshot ↗'])) + '</a>' : '';
-  return '<article' + (websiteLabel ? ' id="' + escapeHTML(id) + '"' : '') + ' class="project-card theme-' + id + '" data-repo="' + escapeHTML(repo) + '" data-stars="' + stars[repo] + '">\n' +
+  return '<article' + (websiteLabel || project.permalink ? ' id="' + escapeHTML(id) + '"' : '') + ' class="project-card theme-' + id + '" data-repo="' + escapeHTML(repo) + '" data-stars="' + stars[repo] + '">\n' +
     '  <div class="project-art' + (image ? ' has-image' : '') + '">' + (image ? visual : '<div class="drawing" aria-hidden="true">' + visual + '</div>') + caption + '</div>\n' +
     '  <div class="project-body"><div class="card-meta"><span class="project-number">' + String(index + 1).padStart(2,'0') + '</span>' + pair(kind) + '<span class="stars" aria-label="' + stars[repo] + ' GitHub stars"><span aria-hidden="true">☆</span> ' + stars[repo] + '</span></div>\n' +
     pair(title, 'h3') + pair(desc, 'p', 'class="project-description"') +
     '<ul class="tags" aria-label="Technologies">' + tags.map(t=>'<li>'+escapeHTML(t)+'</li>').join('') + '</ul>' +
     (qqGroup ? '<p class="project-community">' + pair(['QQ 交流群','QQ group']) + '<strong>' + escapeHTML(qqGroup) + '</strong></p>' : '') +
     '<div class="project-links"><a href="' + url + '">GitHub <span aria-hidden="true">↗</span></a>' +
+    (download ? '<a href="' + escapeHTML(download) + '">' + pair(['下载 Windows 版','Windows download']) + ' <span aria-hidden="true">↓</span></a>' : '') +
     (website ? '<a href="' + escapeHTML(website) + '">' + pair(websiteLabel || ['访问网站','Open site']) + ' <span aria-hidden="true">↗</span></a>' : '') + '</div></div>\n</article>';
 }
 
@@ -75,7 +76,7 @@ export async function build(refresh = false) {
   for (const p of projects) {
     if (!/^[A-Za-z0-9_.-]+$/.test(p.repo) || !/^[a-z]+$/.test(p.id)) throw new Error('Invalid project identifier');
     for (const field of ['title','kind','desc']) if (!Array.isArray(p[field]) || p[field].length !== 2 || p[field].some(x=>typeof x !== 'string' || !x)) throw new Error('Missing bilingual ' + field + ': ' + p.repo);
-    for (const link of [p.website, p.imageCreditUrl].filter(Boolean)) if (new URL(link).protocol !== 'https:') throw new Error('Expected HTTPS project link');
+    for (const link of [p.website, p.download, p.imageCreditUrl].filter(Boolean)) if (new URL(link).protocol !== 'https:') throw new Error('Expected HTTPS project link');
     if (p.image) await access(resolve(root,'assets/projects',p.image));
   }
   const snapshot = refresh ? await fetchStars(projects) : JSON.parse(await readFile(resolve(root,'data/stars.json'),'utf8'));

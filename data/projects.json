@@ -458,5 +458,21 @@
     "imageSource": "预览/01%20标题画面.jpg",
     "imageCredit": ["实机截图 ↗", "Game screenshot ↗"],
     "alt": ["《最后一班嘉松线》标题画面，雨中的公交车亮着末班车灯牌", "Last Bus on the Jiasong Line title screen with a bus lit up in the rain"]
+  },
+  {
+    "repo": "Shijian-Toolkit",
+    "id": "shijian",
+    "permalink": true,
+    "title": ["拾简工具箱", "Shijian Toolkit"],
+    "kind": ["桌面工具", "Desktop utilities"],
+    "desc": [
+      "从讲义里查原文，比对两份名单，把实验数据画成图，或将单双周课表导入日历。十个工具在 Windows 本机运行，每项都带样例，导出时保留原件。",
+      "Search lecture notes, compare rosters, plot lab measurements, or turn alternating class weeks into calendar events. All ten tools run locally on Windows, with sample files and separate exports."
+    ],
+    "tags": ["Windows", "Python", "FFmpeg"],
+    "download": "https://github.com/GPDdev/Shijian-Toolkit/releases/latest/download/Shijian-Toolkit-Windows-x64.zip",
+    "image": "shijian.png",
+    "imageSource": "docs/home.png",
+    "alt": ["拾简工具箱主界面，左侧为分类导航，右侧为十个工具入口", "Shijian Toolkit with a category sidebar and ten utilities on the home screen"]
   }
 ]

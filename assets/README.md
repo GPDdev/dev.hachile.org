@@ -30,4 +30,6 @@ Events 截图来自其公开官网，展示学院筛选、月历与日程列表�
 
 生辰邮局截图来自 Birthday Post README，展示未导入好友资料时的 Windows 生日总览，不包含个人聊天记录。图像未经修改；Copyright 2026 GPDdev，随附上游 [Apache 2.0 许可证](projects/birthdaypost-LICENSE.txt)和[版权声明](projects/birthdaypost-NOTICE.txt)。
 
+拾简工具箱截图取自 [Shijian Toolkit v1.0.0](https://github.com/GPDdev/Shijian-Toolkit/blob/v1.0.0/docs/home.png) 的主界面，未载入个人文件。保留[上游许可文本](projects/shijian-LICENSE.txt)。
+
 其余封面由站点 CSS / SVG 绘制，表现项目主题，不代表实际软件界面。图像按需加载，页面不依赖外部图片服务器。
