@@ -3,9 +3,9 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { sortedProjects, fetchStars, renderCard, renderEnglishPage, escapeHTML, root } from '../scripts/build.mjs';
 const projects = JSON.parse(await readFile(root + 'data/projects.json','utf8'));
-test('all 24 unique projects, requested removals, no IASR pin',()=>{
-  assert.equal(projects.length,24);
-  assert.equal(new Set(projects.map(p=>p.repo)).size,24);
+test('all 25 unique projects, requested removals, no IASR pin',()=>{
+  assert.equal(projects.length,25);
+  assert.equal(new Set(projects.map(p=>p.repo)).size,25);
   for (const name of ['screenanswer','mentor-match','jinke','University-faculty-information-system-demo-','IASR','TongjiTap','StrideTune','LiveCue','hanhua','learn.hachile.org','tjwild.hachile.org','agi.hachile.org','DayChime','events.hachile.org','BirthdayPost','mail.hachile.org','bbs-sysop','last-bus-jiasong','Shijian-Toolkit']) assert.ok(projects.some(p=>p.repo===name));
   assert.ok(!projects.some(p=>/Lithium|Mars-Base|GHCollege/.test(p.repo)));
   const sample = [{repo:'IASR'},{repo:'Alpha'},{repo:'Zebra'}];
@@ -54,7 +54,7 @@ test('English route has translated HTML, local assets and a working return link 
   assert.match(english, />Back to hachile\.org<\/a>/);
   assert.match(english, />Software for everyday life\. Tools for exploration\. Experiments made real\.<\/p>/);
   const cards = html => [...html.matchAll(/<article[^>]*data-repo="([^"]*)" data-stars="(\d+)"/g)].map(match=>match.slice(1));
-  assert.equal(cards(english).length,24);
+  assert.equal(cards(english).length,25);
   assert.deepEqual(cards(english), cards(chinese));
   for (const project of projects) {
     assert.ok(english.includes('>' + escapeHTML(project.title[1]) + '</h3>'));
@@ -105,4 +105,14 @@ test('the BBS game has a bilingual play link and standalone game file', async ()
   const game = await readFile(root + 'games/bbs-sysop/index.html', 'utf8');
   assert.ok(game.includes('<title>站长：1998—2026</title>'));
   assert.doesNotMatch(game, /<script[^>]+src=/i);
+});
+
+test('Zhenxu Studio links to the public repository in both languages',()=>{
+  const p = projects.find(item=>item.repo==='ZhenxuStudio');
+  const card = renderCard(p,0,{ZhenxuStudio:0});
+  for(const html of [card,renderEnglishPage(card)]){
+    assert.ok(html.includes('id="zhenxu"'));
+    assert.ok(html.includes('href="https://github.com/GPDdev/ZhenxuStudio"'));
+    assert.ok(html.includes('assets/projects/zhenxu.png'));
+  }
 });

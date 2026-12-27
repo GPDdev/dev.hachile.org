@@ -491,5 +491,33 @@
     "imageSource": "docs/title.png",
     "imageCredit": ["游戏截图 ↗", "Game screenshot ↗"],
     "alt": ["《站长：1998—2026》开场画面，机房电脑与窗外的钟楼", "BBS Sysop title screen with a CRT monitor and the campus clock tower"]
+  },
+  {
+    "repo": "ZhenxuStudio",
+    "id": "zhenxu",
+    "permalink": true,
+    "title": [
+      "帧序 Studio",
+      "Zhenxu Studio"
+    ],
+    "kind": [
+      "视频制作",
+      "Video production"
+    ],
+    "desc": [
+      "从选题或现成讲稿开始，逐镜改旁白、试听中文配音、批量配图，在 Windows 本机导出带字幕的横屏或竖屏视频。",
+      "Turn a topic or script into a video on Windows. Edit each scene, preview Mandarin narration, match images in batches and export a captioned video in landscape or portrait."
+    ],
+    "tags": [
+      "Python",
+      "Kokoro",
+      "FFmpeg"
+    ],
+    "image": "zhenxu.png",
+    "imageSource": "docs/studio.png",
+    "alt": [
+      "帧序工作台预览极光短片，右侧编辑旁白，下方排列六个镜头",
+      "Zhenxu Studio editing a six-scene video about auroras with a narration panel and timeline"
+    ]
   }
 ]

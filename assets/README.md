@@ -34,3 +34,5 @@ Events 截图来自其公开官网，展示学院筛选、月历与日程列表�
 拾简工具箱截图取自 [Shijian Toolkit v1.0.0](https://github.com/GPDdev/Shijian-Toolkit/blob/v1.0.0/docs/home.png) 的主界面，未载入个人文件。保留[上游许可文本](projects/shijian-LICENSE.txt)。
 
 其余封面由站点 CSS / SVG 绘制，表现项目主题，不代表实际软件界面。图像按需加载，页面不依赖外部图片服务器。
+
+帧序 Studio 使用[项目仓库中的实机截图](https://github.com/GPDdev/ZhenxuStudio/blob/main/docs/studio.png)，内容为《极光为什么会变色？》示例。Copyright (c) 2026 GPDdev，采用 [MIT 许可证](https://github.com/GPDdev/ZhenxuStudio/blob/main/LICENSE)。

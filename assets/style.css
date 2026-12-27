@@ -157,3 +157,5 @@ footer a { min-height:44px; }
 }
 @media (max-width:380px) { .hero-aside { display:block; }.browse-link { margin-top:14px; }.topnav { gap:12px; }.project-art { height:270px; }.art-title { font-size:2.1rem; }.match-path { left:18px; right:18px; font-size:.56rem; }.match-path span { padding:8px; } }
 @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; }*,*::before,*::after { transition:none!important; } }
+.theme-zhenxu { --art-bg:#c6e3db; scroll-margin-top:24px; }
+.theme-zhenxu img { inset:16px; width:calc(100% - 32px); height:calc(100% - 32px); }
