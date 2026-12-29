@@ -1,6 +1,6 @@
 # GPDdev Projects
 
-<div align="center"><img alt="Tests: Node.js" src="https://img.shields.io/badge/tests-node%20--test-315942"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-315942"><img alt="Version: 2.2.3" src="https://img.shields.io/badge/version-2.2.3-bb593d"><img alt="Language: HTML, CSS, JavaScript" src="https://img.shields.io/badge/language-HTML%20%2F%20CSS%20%2F%20JavaScript-586a73"></div>
+<div align="center"><img alt="Tests: Node.js" src="https://img.shields.io/badge/tests-node%20--test-315942"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-315942"><img alt="Version: 2.4.7" src="https://img.shields.io/badge/version-2.4.7-bb593d"><img alt="Language: HTML, CSS, JavaScript" src="https://img.shields.io/badge/language-HTML%20%2F%20CSS%20%2F%20JavaScript-586a73"></div>
 
 [简体中文](https://dev.hachile.org/) / [繁體中文](https://dev.hachile.org/fz/) / [English](https://dev.hachile.org/en/) / [日本語](https://dev.hachile.org/ja/) / [한국어](https://dev.hachile.org/ko/) / [Deutsch](https://dev.hachile.org/de/) / [Français](https://dev.hachile.org/fr/) / [Italiano](https://dev.hachile.org/it/)
 
@@ -19,7 +19,7 @@ GPDdev 的开发作品集。右上角的语言菜单提供八个独立网址。�
 
 可按移动应用、桌面软件、网站、AI 工具、数据分析和游戏筛选，也可以按名称排序。按 `/` 搜索项目、仓库或技术栈。切换语言时保留分类、排序和链接中的项目锚点。搜索词只在当前页面使用。
 
-现收录 25 个项目，按 GitHub Star 数降序展示，数量相同则按仓库名排序，没有固定置顶。循济 TongjiTap（原 Tongji-TapLoop）提供 Android 多步骤点击辅助功能介绍、实际界面截图、[官网入口](https://tap.hachile.org/)和 QQ 交流群号 934139029；hanhua 提供游戏与影视汉化介绍、中文实机截图及在线演示入口。项目功能、下载方式及许可证以各自仓库为准。
+现收录 26 个项目，按 GitHub Star 数降序展示，数量相同则按仓库名排序，没有固定置顶。循济 TongjiTap（原 Tongji-TapLoop）提供 Android 多步骤点击辅助功能介绍、实际界面截图、[官网入口](https://tap.hachile.org/)和 QQ 交流群号 934139029；hanhua 提供游戏与影视汉化介绍、中文实机截图及在线演示入口。项目功能、下载方式及许可证以各自仓库为准。
 
 [《最后一班嘉松线》](https://dev.hachile.org/#lastbus) 是一款中文第一人称校园恐怖短篇。可在[浏览器中直接游玩](https://dev.hachile.org/games/last-bus/)，也能从[游戏仓库](https://github.com/GPDdev/last-bus-jiasong)下载离线版。
 
@@ -36,6 +36,8 @@ GPDdev 的开发作品集。右上角的语言菜单提供八个独立网址。�
 网站使用原生 HTML、CSS、JavaScript，构建只依赖 Node.js 标准库；无需 npm install，没有浏览器端 GitHub API 请求和第三方字体。
 
 [帧序 Studio](https://dev.hachile.org/#zhenxu) 支持中文视频分镜编辑、离线配音和字幕合成。访问[项目仓库](https://github.com/GPDdev/ZhenxuStudio)查看 Windows 安装步骤与极光示例。
+
+[轨绘](https://dev.hachile.org/#guihui) 可以按城市名载入真实地图，逐站画线，按开通日期生成轨道交通发展史视频。卡片提供[项目源码](https://github.com/GPDdev/GuiHui)和 [Windows x64 下载](https://github.com/GPDdev/GuiHui/releases/latest/download/GuiHui-Windows-x64.exe)。
 
 ## 本地预览
 

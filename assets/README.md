@@ -19,7 +19,10 @@
 | projects/events.jpg | [官网截图](https://events.hachile.org/)，截于 2026-11-26 |
 | projects/bbs-sysop.png | [站长开场截图](https://github.com/GPDdev/bbs-sysop/blob/main/docs/title.png)，[MIT 许可证](../games/bbs-sysop/LICENSE) |
 | projects/birthdaypost.png | [源文件](https://github.com/GPDdev/BirthdayPost/blob/main/docs/images/windows-home.png) |
+| projects/guihui.png | [轨绘编辑器截图](https://github.com/GPDdev/GuiHui/blob/main/docs/editor.png)，[项目许可](https://github.com/GPDdev/GuiHui/blob/main/LICENSE) |
 | projects/last-bus.jpg | [《最后一班嘉松线》实机标题画面](https://github.com/GPDdev/last-bus-jiasong/blob/main/预览/01%20标题画面.jpg)，[项目 MIT 许可](https://github.com/GPDdev/last-bus-jiasong/blob/main/LICENSE) |
+
+轨绘卡片沿用项目中的徐州线路绘制示例。底图来自 [OpenFreeMap](https://openfreemap.org/)、[© OpenMapTiles](https://openmaptiles.org/) 和 [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright)，原图署名保留在编辑器右下角。
 
 课堂封面的土星照片为卡西尼号作品 [Saturn … Four Years On](https://science.nasa.gov/resource/saturn-four-years-on/)，署名 NASA / JPL / Space Science Institute，沿用项目提供的图像，未另作修改。NASA 未参与本站或课堂项目。
 

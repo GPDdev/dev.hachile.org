@@ -54,6 +54,11 @@
 .data-sheet div { display:flex; justify-content:space-between; font:.7rem var(--mono); border-bottom:1px solid #bccbd5; padding-bottom:15px; }
 .data-sheet p { font-size:.68rem; margin:12px 0 6px; }.data-sheet i { display:block; width:80%; height:6px; background:#d6e1e8; }.data-sheet i:last-child { width:60%; }
 .theme-zhenxu { --art-bg:#c6e3db; scroll-margin-top:24px; }
+.theme-guihui { --art-bg:#d4e7e4; scroll-margin-top:24px; }
+.theme-guihui .project-art img { inset:10px; width:calc(100% - 20px); height:calc(100% - 34px); }
+.theme-guihui .image-credit { top:10px; bottom:auto; }
+.map-credit { position:absolute; inset:auto 4px 5px; color:#254546; font:clamp(9px,3.15cqw,11px)/1.4 Arial,sans-serif; text-align:center; }
+.map-credit a:hover { text-decoration:underline; }
 .theme-zhenxu .project-art img { inset:16px; width:calc(100% - 32px); height:calc(100% - 32px); }
 
 .theme-taploop .project-art {

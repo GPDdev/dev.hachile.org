@@ -694,5 +694,36 @@
       "帧序工作台预览极光短片，右侧编辑旁白，下方排列六个镜头",
       "Zhenxu Studio editing a six-scene video about auroras with a narration panel and timeline"
     ]
+  },
+  {
+    "id": "guihui",
+    "repo": "GuiHui",
+    "category": "desktop",
+    "permalink": true,
+    "title": [
+      "轨绘",
+      "GuiHui"
+    ],
+    "kind": [
+      "轨道交通动画",
+      "Rail network animation"
+    ],
+    "desc": [
+      "输入城市名加载真实地图，沿街道逐站画线，标出中英文站名和车辆段。选一段线路做片头，穿插规划文件，再按开通顺序导出地铁发展史视频。",
+      "Search for a city, trace routes on its map and add bilingual station names and depots. Pick a stretch of track for the opening shot, insert planning documents and export the network’s history as an MP4."
+    ],
+    "tags": [
+      "Windows",
+      "Canvas",
+      "FFmpeg"
+    ],
+    "download": "https://github.com/GPDdev/GuiHui/releases/latest/download/GuiHui-Windows-x64.exe",
+    "image": "guihui.png",
+    "openFreeMap": true,
+    "imageSource": "docs/editor.png",
+    "alt": [
+      "轨绘编辑器中的徐州地铁线路绘制示例、线路属性和视频时间轴",
+      "GuiHui showing a Xuzhou metro example, line settings and the video timeline"
+    ]
   }
 ]

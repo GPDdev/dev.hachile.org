@@ -4,10 +4,10 @@ import { readFile } from 'node:fs/promises';
 import { sortedProjects, fetchStars, root } from '../scripts/build.mjs';
 import { locales, renderCard, renderPage, projectText, escapeHTML } from '../scripts/render.mjs';
 const projects = JSON.parse(await readFile(root + 'data/projects.json','utf8'));
-test('all 25 unique projects, requested removals, no IASR pin',()=>{
-  assert.equal(projects.length,25);
-  assert.equal(new Set(projects.map(p=>p.repo)).size,25);
-  for (const name of ['screenanswer','mentor-match','jinke','University-faculty-information-system-demo-','IASR','TongjiTap','StrideTune','LiveCue','hanhua','learn.hachile.org','tjwild.hachile.org','agi.hachile.org','DayChime','events.hachile.org','BirthdayPost','mail.hachile.org','bbs-sysop','last-bus-jiasong','Shijian-Toolkit']) assert.ok(projects.some(p=>p.repo===name));
+test('all 26 unique projects, requested removals, no IASR pin',()=>{
+  assert.equal(projects.length,26);
+  assert.equal(new Set(projects.map(p=>p.repo)).size,26);
+  for (const name of ['screenanswer','mentor-match','jinke','University-faculty-information-system-demo-','IASR','TongjiTap','StrideTune','LiveCue','hanhua','learn.hachile.org','tjwild.hachile.org','agi.hachile.org','DayChime','events.hachile.org','BirthdayPost','mail.hachile.org','bbs-sysop','last-bus-jiasong','Shijian-Toolkit','GuiHui']) assert.ok(projects.some(p=>p.repo===name));
   assert.ok(!projects.some(p=>/Lithium|Mars-Base|GHCollege/.test(p.repo)));
   const sample = [{repo:'IASR'},{repo:'Alpha'},{repo:'Zebra'}];
   assert.deepEqual(sortedProjects(sample,{IASR:1,Alpha:1,Zebra:5}).map(p=>p.repo),['Zebra','Alpha','IASR']);
@@ -27,9 +27,9 @@ const sorted = sortedProjects(projects, snapshot.stars);
 const codes = ['zh','fz','en','ja','ko','de','fr','it'];
 const route = code => code === 'zh' ? '/' : '/' + code + '/';
 
-test('all eight language routes are self-contained and share the same 25 ordered projects', async () => {
+test('all eight language routes are self-contained and share the same 26 ordered projects', async () => {
   assert.deepEqual(Object.keys(locales), codes);
-  assert.equal(new Set(projects.map(p=>p.id)).size,25);
+  assert.equal(new Set(projects.map(p=>p.id)).size,26);
   assert.equal(new Set(projects.map(p=>p.category)).size,6);
   for (const code of codes) {
     const ui = locales[code];
@@ -81,11 +81,19 @@ test('every language has project copy, image alternatives, sources and working a
         assert.ok(html.includes('alt="' + escapeHTML(text.alt) + '"'));
         assert.ok(html.includes(p.imageCreditUrl || '/blob/main/' + p.imageSource));
       } else assert.ok(html.includes('class="drawing"'));
+      if (p.id === 'guihui') {
+        for (const url of ['https://openfreemap.org/', 'https://openmaptiles.org/', 'https://www.openstreetmap.org/copyright']) {
+          assert.ok(html.includes('href="' + url + '"'));
+        }
+      }
       if (p.website) {
         assert.ok(html.includes('href="' + p.website + '"'));
         assert.ok(html.includes(escapeHTML(p.websiteLabel ? ui.play : ui.visit)));
       }
-      if (p.download) assert.ok(html.includes(escapeHTML(ui.download)));
+      if (p.download) {
+        assert.ok(html.includes('href="' + p.download + '"'));
+        assert.ok(html.includes(escapeHTML(ui.download)));
+      }
     }
     assert.equal(descriptions.size,codes.length,p.id);
   }
@@ -118,7 +126,7 @@ test('standalone Chinese games keep play links, titles and notices', async () =>
   }
 });
 
-test('TongjiTap, Shijian, Zhenxu, Hachmail and video lessons retain direct access', () => {
+test('TongjiTap, Shijian, Zhenxu, GuiHui, Hachmail and video lessons retain direct access', () => {
   const byId = Object.fromEntries(projects.map(p=>[p.id,p]));
   assert.equal(byId.taploop.website,'https://tap.hachile.org/');
   assert.equal(byId.taploop.qqGroup,'934139029');
@@ -126,6 +134,9 @@ test('TongjiTap, Shijian, Zhenxu, Hachmail and video lessons retain direct acces
   assert.equal(byId.shijian.image,'shijian.png');
   assert.equal(byId.zhenxu.repo,'ZhenxuStudio');
   assert.equal(byId.zhenxu.image,'zhenxu.png');
+  assert.equal(byId.guihui.repo,'GuiHui');
+  assert.equal(byId.guihui.download,'https://github.com/GPDdev/GuiHui/releases/latest/download/GuiHui-Windows-x64.exe');
+  assert.equal(byId.guihui.image,'guihui.png');
   assert.equal(byId.hachmail.website,'https://mail.hachile.org/');
   assert.equal(byId.learn.website,'https://learn.hachile.org/');
 });

@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-29T17:41:24.666Z",
+  "checkedAt": "2026-12-29T19:19:30.599Z",
   "stars": {
     "Shanghai-Metro-Planner": 2,
     "IASR": 1,
@@ -25,6 +25,7 @@
     "last-bus-jiasong": 0,
     "Shijian-Toolkit": 0,
     "bbs-sysop": 0,
-    "ZhenxuStudio": 0
+    "ZhenxuStudio": 0,
+    "GuiHui": 0
   }
 }

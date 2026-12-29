@@ -44,7 +44,10 @@ function artwork(project, alt, code, repoURL) {
   const source = imageCreditUrl || repoURL + '/blob/main/' + imageSource;
   const attribution = imageCredit && imageCredit[0] === imageCredit[1];
   const credit = attribution ? imageCredit[0].replace(' ↗','') : locales[code].credit;
-  return `<img src="${prefixFor(code)}assets/projects/${e(image)}" alt="${e(alt)}" loading="lazy" decoding="async">
+  const mapCredit = project.openFreeMap
+    ? '<div class="map-credit"><a href="https://openfreemap.org/">OpenFreeMap</a> <a href="https://openmaptiles.org/">© OpenMapTiles</a> <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></div>'
+    : '';
+  return `<img src="${prefixFor(code)}assets/projects/${e(image)}" alt="${e(alt)}" loading="lazy" decoding="async">${mapCredit}
       <a class="image-credit${attribution ? ' attribution' : ''}" href="${e(source)}" aria-label="${e(credit)}">${e(credit)}${icon('out')}</a>`;
 }
 
