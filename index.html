@@ -3,186 +3,473 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f4f2ec">
-  <meta name="description" content="GPDdev 的软件、工具与实验。浏览项目截图、用途介绍与源代码。">
-  <meta property="og:title" content="GPDdev | Projects">
-  <meta property="og:description" content="Ideas into working systems. 软件、工具与实验。">
+  <title>GPDdev / 项目一览</title>
+  <meta name="theme-color" content="#0d0e1c">
+  <meta name="description" content="我做的应用、开源工具和游戏，从日常小事里找灵感。">
+  <meta property="og:title" content="GPDdev / 项目一览">
+  <meta property="og:description" content="我做的应用、开源工具和游戏，从日常小事里找灵感。">
   <meta property="og:url" content="https://dev.hachile.org/">
-  <meta property="og:type" content="website">
-  <meta property="og:image" content="https://dev.hachile.org/icon.png">
+  <meta property="og:image" content="https://dev.hachile.org/assets/night.webp">
   <link rel="canonical" href="https://dev.hachile.org/">
   <link rel="alternate" hreflang="zh-CN" href="https://dev.hachile.org/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://dev.hachile.org/fz/">
   <link rel="alternate" hreflang="en" href="https://dev.hachile.org/en/">
+  <link rel="alternate" hreflang="ja" href="https://dev.hachile.org/ja/">
+  <link rel="alternate" hreflang="ko" href="https://dev.hachile.org/ko/">
+  <link rel="alternate" hreflang="de" href="https://dev.hachile.org/de/">
+  <link rel="alternate" hreflang="fr" href="https://dev.hachile.org/fr/">
+  <link rel="alternate" hreflang="it" href="https://dev.hachile.org/it/">
+  <link rel="alternate" hreflang="x-default" href="https://dev.hachile.org/">
   <link rel="icon" type="image/png" href="icon.png">
   <link rel="stylesheet" href="assets/style.css">
-  <title>GPDdev | Projects</title>
+  <link rel="stylesheet" href="assets/covers.css">
+  <script defer src="assets/gallery.js"></script>
 </head>
-<body>
-  <a class="skip-link" href="#projects" data-en="Skip to projects">跳至项目</a>
-  <header class="shell topbar">
-    <a class="brand" href="#top" aria-label="GPDdev"><img src="icon.png" width="32" height="32" alt=""><span>GPDdev</span><span class="brand-caption">/ dev</span></a>
-    <nav class="topnav" aria-label="Navigation">
-      <a href="https://github.com/GPDdev">GitHub <span aria-hidden="true">↗</span></a>
-      <a href="https://hachile.org/" data-en="Back to hachile.org">返回 hachile.org</a>
-      <a id="lang-toggle" href="/en/" lang="en" hreflang="en" aria-label="Switch to English">EN</a>
-    </nav>
+<body id="top">
+  <a class="skip" href="#projects">浏览项目</a>
+  <header class="masthead">
+    <div class="shell bar">
+      <a class="brand" href="/"><img src="icon.png" alt="" width="34" height="34">GPDdev</a>
+      <nav>
+        <a class="navlink" href="https://hachile.org/" aria-label="返回 hachile.org"><svg class="icon icon-home" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-8 9 8v10a1 1 0 0 1-1 1h-5v-8H9v8H4a1 1 0 0 1-1-1Z"/></svg><span>hachile.org</span></a>
+        <a class="navlink" href="https://github.com/GPDdev" aria-label="GitHub"><svg class="icon icon-github" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 1a11 11 0 0 0-3.48 21.44c.55.1.75-.24.75-.53v-2.05c-3.06.66-3.71-1.3-3.71-1.3-.5-1.27-1.22-1.61-1.22-1.61-1-.68.08-.67.08-.67 1.1.08 1.68 1.14 1.68 1.14.98 1.68 2.57 1.2 3.2.92.1-.71.39-1.2.7-1.48-2.45-.28-5.02-1.22-5.02-5.44 0-1.2.43-2.19 1.13-2.96-.11-.28-.49-1.4.11-2.92 0 0 .92-.3 3.03 1.13A10.4 10.4 0 0 1 12 6.3c.94 0 1.87.13 2.75.37 2.1-1.43 3.03-1.13 3.03-1.13.6 1.52.22 2.64.11 2.92.7.77 1.13 1.76 1.13 2.96 0 4.23-2.58 5.16-5.03 5.44.4.34.74 1.01.74 2.04v3.01c0 .29.2.64.76.53A11 11 0 0 0 12 1Z"/></svg><span>GitHub</span></a>
+        <details class="languages">
+        <summary aria-label="语言 / 简体中文"><svg class="icon icon-globe" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.5" ry="10"/><path d="M2 12h20"/></svg>简体中文<svg class="icon icon-down" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+        <div class="language-list"><a href="/" hreflang="zh-CN" lang="zh-CN" aria-current="page">简体中文<svg class="icon icon-tick" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 12 5 5L20 6"/></svg></a>
+          <a href="/fz/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a>
+          <a href="/en/" hreflang="en" lang="en">English</a>
+          <a href="/ja/" hreflang="ja" lang="ja">日本語</a>
+          <a href="/ko/" hreflang="ko" lang="ko">한국어</a>
+          <a href="/de/" hreflang="de" lang="de">Deutsch</a>
+          <a href="/fr/" hreflang="fr" lang="fr">Français</a>
+          <a href="/it/" hreflang="it" lang="it">Italiano</a></div>
+      </details>
+      </nav>
+    </div>
   </header>
-  <main id="top">
-    <section class="shell hero" aria-labelledby="hero-title">
-      <div class="hero-heading">
-        <p class="eyebrow">Build / Simulate / Open source</p>
-        <h1 id="hero-title">Ideas into<br><em>working systems.</em></h1>
-      </div>
-      <div class="hero-aside">
-        <span class="asterisk" aria-hidden="true">✳</span>
-        <p data-en="Software for everyday life. Tools for exploration. Experiments made real.">为日常做软件，<br class="zh-break">为探索做工具，<br class="zh-break">把想法变成可以使用的东西。</p>
-        <a class="browse-link" href="#projects"><span data-en="Explore the projects">浏览我的项目</span><span aria-hidden="true">↓</span></a>
+  <main>
+    <section class="hero" aria-labelledby="headline">
+      <img class="sky" src="assets/night.webp" alt="" fetchpriority="high" width="2172" height="724">
+      <div class="shell">
+        <p class="eyebrow" lang="en"><span aria-hidden="true">&gt;_</span> Build / Simulate / Open source</p>
+        <h1 id="headline" lang="en">Ideas into<br><em>working systems.</em></h1>
+        <p class="intro">我做的应用、开源工具和游戏，从日常小事里找灵感。</p>
+        <a class="browse" href="#projects">浏览项目<svg class="icon icon-arrow" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
       </div>
     </section>
-    <section class="shell" id="projects" aria-labelledby="projects-title">
-      <header class="section-head">
-        <div class="section-title"><span class="index-label">01 / INDEX</span><h2 id="projects-title" data-en="Projects">项目一览</h2><span class="count"><!-- count:start -->25<!-- count:end --></span></div>
-        <div class="sort-note"><span data-en="Sorted by GitHub stars ↓">按 GitHub Star 排序 ↓</span><small><span data-en="Checked ">核对于 </span><!-- updated:start --><time datetime="2026-12-27T13:54:26.602Z">2026-12-27</time><!-- updated:end --></small></div>
+    <section class="shell catalogue" id="projects" aria-labelledby="section-title">
+      <header class="catalogue-bar">
+        <h2 id="section-title">项目一览 <span id="count" aria-live="polite" aria-atomic="true">25</span></h2>
+        <div class="tools enhanced">
+        <div class="search">
+          <svg class="icon icon-search" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg><input type="search" aria-label="搜索项目或技术" placeholder="搜索项目或技术" autocomplete="off" maxlength="120" aria-controls="grid">
+          <kbd aria-hidden="true">/</kbd><button type="button" class="clear" aria-label="清空搜索" hidden><svg class="icon icon-clear" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+        </div>
+        <div class="order"><svg class="icon icon-sort" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h12M3 12h8M3 18h4M18 5v15m-4-4 4 4 4-4"/></svg><select aria-label="排序" aria-controls="grid">
+          <option value="stars">按 GitHub Star 排序</option><option value="alpha">名称 A–Z</option>
+        </select><svg class="icon icon-down" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></div>
+      </div>
       </header>
-      <div class="project-grid">
-<!-- projects:start -->
-<article class="project-card theme-taploop" data-repo="TongjiTap" data-stars="4">
-  <div class="project-art has-image"><img src="assets/projects/taploop.png" alt="循济 TongjiTap README 中的 Android 步骤设置界面" data-en-alt="TongjiTap Android sequence settings from its README" loading="lazy" decoding="async"><a class="image-credit" href="https://github.com/GPDdev/TongjiTap/blob/main/docs/images/home-android16.png"><span  data-en="README screenshot ↗">README 截图 ↗</span></a></div>
-  <div class="project-body"><div class="card-meta"><span class="project-number">01</span><span  data-en="Android tap assistant">Android 点击辅助</span><span class="stars" aria-label="4 GitHub stars"><span aria-hidden="true">☆</span> 4</span></div>
-<h3  data-en="TongjiTap">循济 TongjiTap</h3><p class="project-description" data-en="An offline Android assistant for multi-step tap sequences. Pick coordinates, set hold and wait times, and run a finite number of loops with visible start and stop controls.">离线运行的 Android 多步骤点击辅助工具。支持坐标取点、按住与等待时长设置、有限次数循环，以及可见的开始和停止控制。</p><ul class="tags" aria-label="Technologies"><li>Android</li><li>Java</li><li>AccessibilityService</li></ul><p class="project-community"><span  data-en="QQ group">QQ 交流群</span><strong>934139029</strong></p><div class="project-links"><a href="https://github.com/GPDdev/TongjiTap">GitHub <span aria-hidden="true">↗</span></a><a href="https://tap.hachile.org/"><span  data-en="Open site">访问网站</span> <span aria-hidden="true">↗</span></a></div></div>
-</article>
-<article class="project-card theme-metro" data-repo="Shanghai-Metro-Planner" data-stars="2">
-  <div class="project-art"><div class="drawing" aria-hidden="true"><svg viewBox="0 0 600 330"><g fill="none" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"><path stroke="#ca4d34" d="M-30 75H175L300 200H630"/><path stroke="#395a4a" d="M60 370V240L240 60H500"/><path stroke="#d5a448" d="M-30 285H180L345 120H630"/></g><g fill="#fbf5e8" stroke="#293e35" stroke-width="4"><circle cx="155" cy="75" r="9"/><circle cx="222" cy="122" r="12"/><circle cx="300" cy="200" r="12"/><circle cx="440" cy="200" r="9"/><circle cx="385" cy="60" r="9"/><circle cx="60" cy="285" r="12"/><circle cx="470" cy="120" r="9"/></g></svg><span class="art-title">SHANGHAI<br>METRO</span><span class="art-note">Routes, connected.</span></div></div>
-  <div class="project-body"><div class="card-meta"><span class="project-number">02</span><span  data-en="Route planning">路线规划</span><span class="stars" aria-label="2 GitHub stars"><span aria-hidden="true">☆</span> 2</span></div>
-<h3  data-en="Shanghai Metro Planner">上海地铁换乘指南</h3><p class="project-description" data-en="A Shanghai Metro planner that prioritizes fewer transfers, then fewer stops. Includes network editing and highlighted routes.">少换乘，再少走几站。用图结构和 Dijkstra 算法规划上海地铁路线，支持线路编辑与路径高亮。</p><ul class="tags" aria-label="Technologies"><li>C++</li><li>Qt</li><li>Dijkstra</li></ul><div class="project-links"><a href="https://github.com/GPDdev/Shanghai-Metro-Planner">GitHub <span aria-hidden="true">↗</span></a></div></div>
-</article>
-<article class="project-card theme-iasr" data-repo="IASR" data-stars="1">
-  <div class="project-art"><div class="drawing" aria-hidden="true"><div class="radar"><i></i><i></i><i></i><b class="blip b1"></b><b class="blip b2"></b><b class="blip b3"></b></div><span class="art-title">IASR</span><span class="art-note">Perception → events → evidence</span></div></div>
-  <div class="project-body"><div class="card-meta"><span class="project-number">03</span><span  data-en="Computer vision">计算机视觉</span><span class="stars" aria-label="1 GitHub stars"><span aria-hidden="true">☆</span> 1</span></div>
-<h3  data-en="IASR">IASR 空中态势识别</h3><p class="project-description" data-en="Video detection and tracking for traffic, visibility, and unusual events. Turns observations into traceable events and evidence.">从视频中的目标检测与跟踪，到交通、能见度与异常事件分析。将现场信息整理成可追溯的事件与证据。</p><ul class="tags" aria-label="Technologies"><li>Python</li><li>YOLO</li><li>Streamlit</li></ul><div class="project-links"><a href="https://github.com/GPDdev/IASR">GitHub <span aria-hidden="true">↗</span></a><a href="https://iasrcloud.streamlit.app/"><span  data-en="Open site">访问网站</span> <span aria-hidden="true">↗</span></a></div></div>
-</article>
-<article class="project-card theme-stridetune" data-repo="StrideTune" data-stars="1">
-  <div class="project-art has-image"><img src="assets/projects/stridetune.png" alt="随步 README 中的 Android 播放器实际界面" data-en-alt="Actual Android music player interface from the StrideTune README" loading="lazy" decoding="async"><a class="image-credit" href="https://github.com/GPDdev/StrideTune/blob/main/docs/interface.png"><span  data-en="README screenshot ↗">README 截图 ↗</span></a></div>
-  <div class="project-body"><div class="card-meta"><span class="project-number">04</span><span  data-en="Running music">跑步音乐</span><span class="stars" aria-label="1 GitHub stars"><span aria-hidden="true">☆</span> 1</span></div>
-<h3  data-en="StrideTune">StrideTune 随步</h3><p class="project-description" data-en="Let the music follow your pace. Swipe with one finger to adjust playback speed, with local audio and public NetEase playlist imports.">让音乐跟上你的步伐。单指滑动调节播放速度，支持本地音频与网易云公开歌单导入。</p><ul class="tags" aria-label="Technologies"><li>Android</li><li>Java</li><li>Media3</li></ul><div class="project-links"><a href="https://github.com/GPDdev/StrideTune">GitHub <span aria-hidden="true">↗</span></a></div></div>
-</article>
-<article class="project-card theme-relay" data-repo="agi.hachile.org" data-stars="0">
-  <div class="project-art"><div class="drawing" aria-hidden="true"><svg viewBox="0 0 600 330"><g fill="none" stroke="#9ab5eb" stroke-width="3"><path d="M60 225H280M280 225H390V155H520M390 225H520M390 225V295H520"/><circle cx="60" cy="225" r="13"/><rect x="252" y="197" width="56" height="56" rx="12" fill="#e7eeff"/><circle cx="520" cy="155" r="11"/><circle cx="520" cy="225" r="11"/><circle cx="520" cy="295" r="11"/></g><path d="m268 225 8 8 16-18" fill="none" stroke="#243c7b" stroke-width="4"/></svg><span class="art-title">AGI<br>Relay</span><span class="art-note">One endpoint. Multiple models.</span></div></div>
-  <div class="project-body"><div class="card-meta"><span class="project-number">05</span><span  data-en="Model gateway">模型接入</span><span class="stars" aria-label="0 GitHub stars"><span aria-hidden="true">☆</span> 0</span></div>
-<h3  data-en="AGI Relay">AGI Relay 大模型中转站</h3><p class="project-description" data-en="A model API gateway built on New API, with a shared endpoint, token management, and streaming responses. Connection guides and deployment configuration are available; the website is a preview awaiting a server.">基于 New API 的大模型 API 网关，支持统一接入、令牌管理与流式响应。目前提供接入说明和部署配置，线上页面处于预览阶段，等待服务器接入。</p><ul class="tags" aria-label="Technologies"><li>New API</li><li>Docker</li><li>SSE</li></ul><div class="project-links"><a href="https://github.com/GPDdev/agi.hachile.org">GitHub <span aria-hidden="true">↗</span></a><a href="https://agi.hachile.org/"><span  data-en="Open site">访问网站</span> <span aria-hidden="true">↗</span></a></div></div>
-</article>
-<article id="sysop" class="project-card theme-sysop" data-repo="bbs-sysop" data-stars="0">
-  <div class="project-art has-image"><img src="assets/projects/bbs-sysop.png" alt="《站长：1998—2026》开场画面，机房电脑与窗外的钟楼" data-en-alt="BBS Sysop title screen with a CRT monitor and the campus clock tower" loading="lazy" decoding="async"><a class="image-credit" href="https://github.com/GPDdev/bbs-sysop/blob/main/docs/title.png"><span  data-en="Game screenshot ↗">游戏截图 ↗</span></a></div>
-  <div class="project-body"><div class="card-meta"><span class="project-number">06</span><span  data-en="Simulation game">经营模拟</span><span class="stars" aria-label="0 GitHub stars"><span aria-hidden="true">☆</span> 0</span></div>
-<h3  data-en="BBS Sysop 1998–2026">站长：1998—2026</h3><p class="project-description" data-en="Run a campus BBS from 1998 to 2026. Will you keep accounts for alumni? A post you feature today might get a reply ten years later. Nine endings, playable in Chinese.">1998 年，你用一台旧电脑办起校园论坛。要给毕业生保留账号吗？你加精的帖子，十年后也许还会有人回复。经营 29 个学年，探索 9 种结局。</p><ul class="tags" aria-label="Technologies"><li>JavaScript</li><li>Canvas</li><li>Offline</li></ul><div class="project-links"><a href="https://github.com/GPDdev/bbs-sysop">GitHub <span aria-hidden="true">↗</span></a><a href="https://dev.hachile.org/games/bbs-sysop/"><span  data-en="Play now">在线游玩</span> <span aria-hidden="true">↗</span></a></div></div>
-</article>
-<article class="project-card theme-birthdaypost" data-repo="BirthdayPost" data-stars="0">
-  <div class="project-art has-image"><img src="assets/projects/birthdaypost.png" alt="生辰邮局 Windows 端的生日总览与月历，未导入好友资料" data-en-alt="Birthday Post on Windows showing the birthday overview and calendar before importing contacts" loading="lazy" decoding="async"><a class="image-credit" href="https://github.com/GPDdev/BirthdayPost/blob/main/docs/images/windows-home.png"><span  data-en="README screenshot ↗">README 截图 ↗</span></a></div>
-  <div class="project-body"><div class="card-meta"><span class="project-number">07</span><span  data-en="Birthday reminders">生日提醒</span><span class="stars" aria-label="0 GitHub stars"><span aria-hidden="true">☆</span> 0</span></div>
-<h3  data-en="Birthday Post">生辰邮局 Birthday Post</h3><p class="project-description" data-en="Extract birthday clues and greeting details from chat records, review them, and transfer confirmed contact cards to your phone. Supports Gregorian and lunar birthday reminders, with greetings composed locally for editing and copying. No account or API key required.">从聊天记录整理生日线索与祝福素材，核对后将好友卡传到手机。支持公历、农历生日提醒，在本机编辑并复制个性化祝福，无需账号或 API 密钥。</p><ul class="tags" aria-label="Technologies"><li>Windows</li><li>Android</li><li>iPhone</li><li>JavaScript</li></ul><div class="project-links"><a href="https://github.com/GPDdev/BirthdayPost">GitHub <span aria-hidden="true">↗</span></a></div></div>
-</article>
-<article class="project-card theme-bronymap" data-repo="bronymap.org" data-stars="0">
-  <div class="project-art"><div class="drawing" aria-hidden="true"><div class="map-grid"><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="art-title">Near.<br>Never exact.</span><span class="art-note">10 km / 25 km</span></div></div>
-  <div class="project-body"><div class="card-meta"><span class="project-number">08</span><span  data-en="Community map">社群地图</span><span class="stars" aria-label="0 GitHub stars"><span aria-hidden="true">☆</span> 0</span></div>
-<h3  data-en="Bronymap">Bronymap</h3><p class="project-description" data-en="Find fellow pony fans without sharing precise locations. The browser converts locations into 10 km or 25 km grid cells before submission.">在地图上发现同好，同时保留距离。位置在浏览器内转为 10 km 或 25 km 网格，服务器不接收原始坐标。</p><ul class="tags" aria-label="Technologies"><li>Cloudflare Workers</li><li>D1</li><li>Privacy</li></ul><div class="project-links"><a href="https://github.com/GPDdev/bronymap.org">GitHub <span aria-hidden="true">↗</span></a><a href="https://bronymap.hachile.org/"><span  data-en="Open site">访问网站</span> <span aria-hidden="true">↗</span></a></div></div>
-</article>
-<article class="project-card theme-daychime" data-repo="DayChime" data-stars="0">
-  <div class="project-art has-image"><img src="assets/projects/daychime.png" alt="序铃 DayChime 的今日作息、每周作息和课堂专注倒计时" data-en-alt="DayChime screens showing today&#39;s schedule, weekly routines, and the classroom focus countdown" loading="lazy" decoding="async"><a class="image-credit" href="https://github.com/GPDdev/DayChime/blob/main/dist/界面预览.png"><span  data-en="README screenshot ↗">README 截图 ↗</span></a></div>
-  <div class="project-body"><div class="card-meta"><span class="project-number">09</span><span  data-en="Schedule and focus">作息与专注</span><span class="stars" aria-label="0 GitHub stars"><span aria-hidden="true">☆</span> 0</span></div>
-<h3  data-en="DayChime">序铃 DayChime</h3><p class="project-description" data-en="An offline Android schedule for campus life, with weekly routines and bells for wake-up, classes, and study. Start a focus countdown over other apps when class begins, or set a standalone timer.">离线 Android 校园作息应用，将起床、课程与自习安排进每周时间表，按时响铃。支持随课程开始的跨应用专注倒计时，也可单独设置专注时长。</p><ul class="tags" aria-label="Technologies"><li>Android</li><li>Java</li><li>Offline</li></ul><div class="project-links"><a href="https://github.com/GPDdev/DayChime">GitHub <span aria-hidden="true">↗</span></a></div></div>
-</article>
-<article class="project-card theme-events" data-repo="events.hachile.org" data-stars="0">
-  <div class="project-art has-image"><img src="assets/projects/events.jpg" alt="Hachile Events 网站的学院筛选、月历和日程列表" data-en-alt="Hachile Events website showing college filters, a monthly calendar, and the event schedule" loading="lazy" decoding="async"><a class="image-credit" href="https://events.hachile.org/"><span  data-en="Website screenshot ↗">网站截图 ↗</span></a></div>
-  <div class="project-body"><div class="card-meta"><span class="project-number">10</span><span  data-en="Campus calendar">校园日历</span><span class="stars" aria-label="0 GitHub stars"><span aria-hidden="true">☆</span> 0</span></div>
-<h3  data-en="Hachile Events">Hachile Events 同济活动日历</h3><p class="project-description" data-en="Find campus events, competition deadlines, and contest dates by college, alongside competition catalogs and scholarship criteria. Includes search, local favorites, ICS export and subscriptions, with links to original sources.">按学院查找校园活动、竞赛报名与比赛时间，并查看赛事目录和奖学金评审依据。支持关键词筛选、本地收藏和 ICS 日历导出、订阅，条目附原始来源。</p><ul class="tags" aria-label="Technologies"><li>JavaScript</li><li>ICS</li><li>Local storage</li></ul><div class="project-links"><a href="https://github.com/GPDdev/events.hachile.org">GitHub <span aria-hidden="true">↗</span></a><a href="https://events.hachile.org/"><span  data-en="Open site">访问网站</span> <span aria-hidden="true">↗</span></a></div></div>
-</article>
-<article class="project-card theme-ghc" data-repo="ghc.hachile.org" data-stars="0">
-  <div class="project-art has-image"><img src="assets/projects/ghc.png" alt="国豪野史仓库中的校园建筑横幅" data-en-alt="Campus architecture banner from the GHC Chronicle repository" loading="lazy" decoding="async"><a class="image-credit" href="https://github.com/GPDdev/ghc.hachile.org/blob/main/docs/banner_3.png"><span  data-en="Project artwork ↗">项目原图 ↗</span></a></div>
-  <div class="project-body"><div class="card-meta"><span class="project-number">11</span><span  data-en="Digital archive">数字档案</span><span class="stars" aria-label="0 GitHub stars"><span aria-hidden="true">☆</span> 0</span></div>
-<h3  data-en="Unofficial GHC Chronicle">国豪野史</h3><p class="project-description" data-en="Campus stories and shared memories from Guohao College. An evolving unofficial chronicle with sources and confidence labels.">记录国豪书院的校园故事与共同记忆。一部持续生长的非官方网络志书，附有来源与史料置信度。</p><ul class="tags" aria-label="Technologies"><li>Web</li><li>Archive</li><li>Tongji</li></ul><div class="project-links"><a href="https://github.com/GPDdev/ghc.hachile.org">GitHub <span aria-hidden="true">↗</span></a><a href="https://ghc.hachile.org/"><span  data-en="Open site">访问网站</span> <span aria-hidden="true">↗</span></a></div></div>
-</article>
-<article class="project-card theme-hanhua" data-repo="hanhua" data-stars="0">
-  <div class="project-art has-image"><img src="assets/projects/hanhua.jpg" alt="hanhua 演示：《The Question》的中文剧情与选项实机截图" data-en-alt="hanhua demo: Chinese dialogue and choices in The Question" loading="lazy" decoding="async"><a class="image-credit" href="https://github.com/GPDdev/hanhua/blob/main/docs/demo/the-question-zh.jpg"><span  data-en="README screenshot ↗">README 截图 ↗</span></a></div>
-  <div class="project-body"><div class="card-meta"><span class="project-number">12</span><span  data-en="Windows localization">Windows 汉化工具</span><span class="stars" aria-label="0 GitHub stars"><span aria-hidden="true">☆</span> 0</span></div>
-<h3  data-en="hanhua">hanhua 游戏与影视汉化</h3><p class="project-description" data-en="A Codex skill for Windows that creates reversible game patches and live Chinese subtitles, plus Mandarin-dubbed films and series with bilingual subtitles and the original audio.">Windows 上的 Codex 汉化技能。生成可还原的游戏补丁与实时中文字幕，为电影、剧集制作保留原声的普通话配音和双语字幕版本。</p><ul class="tags" aria-label="Technologies"><li>Python</li><li>Codex</li><li>FFmpeg</li></ul><div class="project-links"><a href="https://github.com/GPDdev/hanhua">GitHub <span aria-hidden="true">↗</span></a><a href="https://hachile.org/hanhua/"><span  data-en="Open site">访问网站</span> <span aria-hidden="true">↗</span></a></div></div>
-</article>
-<article class="project-card theme-jinke" data-repo="jinke" data-stars="0">
-  <div class="project-art"><div class="drawing" aria-hidden="true"><div class="journal-sheet"><span>今刻</span><p>把这一刻，<br>留给自己。</p><i></i><i></i><i></i></div><span class="art-note">A little space for now.</span></div></div>
-  <div class="project-body"><div class="card-meta"><span class="project-number">13</span><span  data-en="Personal journal">随手记录</span><span class="stars" aria-label="0 GitHub stars"><span aria-hidden="true">☆</span> 0</span></div>
-<h3  data-en="Jinke">今刻</h3><p class="project-description" data-en="An Android journal that opens ready to write. Saves drafts locally in SQLite and exports entries as TXT, Markdown, or JSON.">打开就能写的 Android 心情记录本。自动保存草稿，文字留在本机 SQLite，支持导出 TXT、Markdown 与 JSON。</p><ul class="tags" aria-label="Technologies"><li>Android</li><li>Java</li><li>SQLite</li></ul><div class="project-links"><a href="https://github.com/GPDdev/jinke">GitHub <span aria-hidden="true">↗</span></a></div></div>
-</article>
-<article id="lastbus" class="project-card theme-lastbus" data-repo="last-bus-jiasong" data-stars="0">
-  <div class="project-art has-image"><img src="assets/projects/last-bus.jpg" alt="《最后一班嘉松线》标题画面，雨中的公交车亮着末班车灯牌" data-en-alt="Last Bus on the Jiasong Line title screen with a bus lit up in the rain" loading="lazy" decoding="async"><a class="image-credit" href="https://github.com/GPDdev/last-bus-jiasong/blob/main/预览/01%20标题画面.jpg"><span  data-en="Game screenshot ↗">实机截图 ↗</span></a></div>
-  <div class="project-body"><div class="card-meta"><span class="project-number">14</span><span  data-en="Campus horror game">校园恐怖游戏</span><span class="stars" aria-label="0 GitHub stars"><span aria-hidden="true">☆</span> 0</span></div>
-<h3  data-en="Last Bus on the Jiasong Line">最后一班嘉松线</h3><p class="project-description" data-en="At 23:47 you wake up alone on the last bus. Follow a ringing phone across a rain-soaked campus to find a missing ticket. A short first-person horror game in Chinese with three endings and an offline edition.">23:47，你在空无一人的末班车上醒来。循着电话铃声，穿过雨夜的校园，找回另一张车票。第一人称 3D 恐怖短篇，有三种结局，也可下载后离线游玩。</p><ul class="tags" aria-label="Technologies"><li>Three.js</li><li>WebGL 2</li><li>Web Audio</li></ul><div class="project-links"><a href="https://github.com/GPDdev/last-bus-jiasong">GitHub <span aria-hidden="true">↗</span></a><a href="https://dev.hachile.org/games/last-bus/"><span  data-en="Play now">在线游玩</span> <span aria-hidden="true">↗</span></a></div></div>
-</article>
-<article class="project-card theme-learn" data-repo="learn.hachile.org" data-stars="0">
-  <div class="project-art has-image"><img src="assets/projects/learn.jpg" alt="AI 视频课堂示例使用的卡西尼号土星照片" data-en-alt="Cassini photograph of Saturn used in an AI Video Classroom sample lesson" loading="lazy" decoding="async"><a class="image-credit" href="https://science.nasa.gov/resource/saturn-four-years-on/"><span  data-en="NASA / JPL / SSI ↗">NASA / JPL / SSI ↗</span></a></div>
-  <div class="project-body"><div class="card-meta"><span class="project-number">15</span><span  data-en="Video learning">视频学习</span><span class="stars" aria-label="0 GitHub stars"><span aria-hidden="true">☆</span> 0</span></div>
-<h3  data-en="AI Video Classroom">AI 视频课堂</h3><p class="project-description" data-en="Turn a learning question into an outline, Chinese narration, animated diagrams, and subtitled video. Supports private courses and community sharing, with sample lessons you can run locally.">从学习问题生成课程大纲、中文旁白、示意动画与字幕视频。支持私人课程和社区分享，提供可在本机运行的示例课程。</p><ul class="tags" aria-label="Technologies"><li>Cloudflare Workers</li><li>Python</li><li>FFmpeg</li></ul><div class="project-links"><a href="https://github.com/GPDdev/learn.hachile.org">GitHub <span aria-hidden="true">↗</span></a></div></div>
-</article>
-<article class="project-card theme-livecue" data-repo="LiveCue" data-stars="0">
-  <div class="project-art has-image"><img src="assets/projects/livecue.png" alt="LiveCue README 工作台截图，使用本地示例数据" data-en-alt="LiveCue README workspace screenshot with local sample data" loading="lazy" decoding="async"><a class="image-credit" href="https://github.com/GPDdev/LiveCue/blob/main/docs/images/workspace.png"><span  data-en="README screenshot ↗">README 截图 ↗</span></a></div>
-  <div class="project-body"><div class="card-meta"><span class="project-number">16</span><span  data-en="Interview assistant">表达辅助</span><span class="stars" aria-label="0 GitHub stars"><span aria-hidden="true">☆</span> 0</span></div>
-<h3  data-en="LiveCue">LiveCue 临场</h3><p class="project-description" data-en="Turns meeting audio into transcripts and answer points grounded in your resume and role. Optional screen context; bring your own AI API.">结合简历与岗位资料，把会议语音转为文字和回答要点。支持可选画面观察，使用你自己配置的 AI API。</p><ul class="tags" aria-label="Technologies"><li>Windows</li><li>Electron</li><li>Speech to text</li></ul><div class="project-links"><a href="https://github.com/GPDdev/LiveCue">GitHub <span aria-hidden="true">↗</span></a></div></div>
-</article>
-<article class="project-card theme-hachmail" data-repo="mail.hachile.org" data-stars="0">
-  <div class="project-art"><div class="drawing" aria-hidden="true"><svg viewBox="0 0 600 330" focusable="false"><g stroke="#738f7d" stroke-width="2.5" stroke-linejoin="round"><path d="M280 154 412 73 544 154v140H280Z" fill="#b9ccba"/><rect x="313" y="112" width="198" height="154" rx="6" fill="#faf6e9"/><path d="M338 139h90m-90 20h142m-142 20h118" stroke="#c0c7b5"/><path d="m280 154 132 93 132-93v140H280Z" fill="#d5dfcb"/><path d="m280 294 101-87m163 87-101-87" fill="none"/></g><circle cx="521" cy="61" r="25" fill="#b95c40"/><text x="521" y="69" text-anchor="middle" fill="#fff8eb" font-size="26" font-family="Georgia,serif">@</text></svg><span class="art-title">Hachmail</span><span class="art-note">mail.hachile.org</span></div></div>
-  <div class="project-body"><div class="card-meta"><span class="project-number">17</span><span  data-en="Webmail">网页邮箱</span><span class="stars" aria-label="0 GitHub stars"><span aria-hidden="true">☆</span> 0</span></div>
-<h3  data-en="Hachmail">Hachmail</h3><p class="project-description" data-en="Hachile&#39;s webmail project, with a dedicated entry at mail.hachile.org. Currently being prepared for launch.">Hachile 的网页邮箱项目，提供 mail.hachile.org 统一访问入口。目前正在准备上线。</p><ul class="tags" aria-label="Technologies"><li>Webmail</li><li>Hachile</li></ul><div class="project-links"><a href="https://github.com/GPDdev/mail.hachile.org">GitHub <span aria-hidden="true">↗</span></a><a href="https://mail.hachile.org/"><span  data-en="Open site">访问网站</span> <span aria-hidden="true">↗</span></a></div></div>
-</article>
-<article class="project-card theme-mentor" data-repo="mentor-match" data-stars="0">
-  <div class="project-art"><div class="drawing" aria-hidden="true"><div class="match-path"><span>YOU</span><i></i><span>RESEARCH</span><i></i><span>MENTOR</span></div><span class="art-title">Find your<br>next chapter.</span><span class="art-note">Evidence before inference.</span></div></div>
-  <div class="project-body"><div class="card-meta"><span class="project-number">18</span><span  data-en="Research matching">研究机会匹配</span><span class="stars" aria-label="0 GitHub stars"><span aria-hidden="true">☆</span> 0</span></div>
-<h3  data-en="Mentor Match">Mentor Match</h3><p class="project-description" data-en="Find and compare supervisors, labs, and research opportunities using verifiable evidence. Prepare application materials and monitor saved shortlists.">基于可核验证据寻找导师、实验室与研究机会。支持比较候选、生成申请准备材料，以及跟进已保存的名单。</p><ul class="tags" aria-label="Technologies"><li>Agent Skill</li><li>Python</li><li>Research</li></ul><div class="project-links"><a href="https://github.com/GPDdev/mentor-match">GitHub <span aria-hidden="true">↗</span></a></div></div>
-</article>
-<article class="project-card theme-atlas" data-repo="qq-chat-atlas" data-stars="0">
-  <div class="project-art has-image"><img src="assets/projects/atlas.png" alt="QQ 画像簿 README 中的聊天关系概览界面" data-en-alt="Conversation overview from the QQ Conversation Atlas README" loading="lazy" decoding="async"><a class="image-credit" href="https://github.com/GPDdev/qq-chat-atlas/blob/main/docs/dashboard.png"><span  data-en="README screenshot ↗">README 截图 ↗</span></a></div>
-  <div class="project-body"><div class="card-meta"><span class="project-number">19</span><span  data-en="Local-first analytics">本地数据分析</span><span class="stars" aria-label="0 GitHub stars"><span aria-hidden="true">☆</span> 0</span></div>
-<h3  data-en="QQ Conversation Atlas">QQ 画像簿</h3><p class="project-description" data-en="Turn chat exports into searchable contact profiles with interaction statistics, combined filters, and optional AI analysis. Data is stored in local SQLite.">把聊天记录整理为可搜索的联系人画像。聚合互动统计、组合筛选与可选 AI 分析，数据存入本地 SQLite。</p><ul class="tags" aria-label="Technologies"><li>Python</li><li>SQLite</li><li>PyWebView</li></ul><div class="project-links"><a href="https://github.com/GPDdev/qq-chat-atlas">GitHub <span aria-hidden="true">↗</span></a></div></div>
-</article>
-<article class="project-card theme-advisor" data-repo="qq-group-advisor" data-stars="0">
-  <div class="project-art"><div class="drawing" aria-hidden="true"><div class="community"><i></i><i></i><i></i><i></i><i></i><strong>QQ</strong></div><span class="art-title">People.<br>Purpose.<br>Community.</span></div></div>
-  <div class="project-body"><div class="card-meta"><span class="project-number">20</span><span  data-en="Community operations">社群运营</span><span class="stars" aria-label="0 GitHub stars"><span aria-hidden="true">☆</span> 0</span></div>
-<h3  data-en="QQ Group Advisor">QQ Group Advisor</h3><p class="project-description" data-en="Plan, govern, and operate QQ communities using authorized data. Develop positioning, promotion, and launch plans grounded in community goals.">为 QQ 社群规划、治理和运营提供帮助。基于授权数据分析目标与现状，产出定位、宣传及冷启动方案。</p><ul class="tags" aria-label="Technologies"><li>Codex Skill</li><li>Python</li><li>QQ</li></ul><div class="project-links"><a href="https://github.com/GPDdev/qq-group-advisor">GitHub <span aria-hidden="true">↗</span></a></div></div>
-</article>
-<article class="project-card theme-screenanswer" data-repo="screenanswer" data-stars="0">
-  <div class="project-art has-image"><img src="assets/projects/screenanswer.png" alt="框答 README 示例截图，展示演示题目和答案" data-en-alt="ScreenAnswer README screenshot showing a sample question and answer" loading="lazy" decoding="async"><a class="image-credit" href="https://github.com/GPDdev/screenanswer/blob/main/docs/images/main.png"><span  data-en="README screenshot ↗">README 截图 ↗</span></a></div>
-  <div class="project-body"><div class="card-meta"><span class="project-number">21</span><span  data-en="Screen study assistant">屏幕答题助手</span><span class="stars" aria-label="0 GitHub stars"><span aria-hidden="true">☆</span> 0</span></div>
-<h3  data-en="ScreenAnswer">ScreenAnswer 框答</h3><p class="project-description" data-en="Select a question on screen and keep a reference answer nearby. Supports vision models or local OCR, a floating answer window, and your own API.">框选一道题，把解题参考留在手边。支持视觉模型或本地 OCR，在可置顶的小窗中展示答案，API 由你自行配置。</p><ul class="tags" aria-label="Technologies"><li>Windows</li><li>Python</li><li>OCR</li></ul><div class="project-links"><a href="https://github.com/GPDdev/screenanswer">GitHub <span aria-hidden="true">↗</span></a></div></div>
-</article>
-<article id="shijian" class="project-card theme-shijian" data-repo="Shijian-Toolkit" data-stars="0">
-  <div class="project-art has-image"><img src="assets/projects/shijian.png" alt="拾简工具箱主界面，左侧为分类导航，右侧为十个工具入口" data-en-alt="Shijian Toolkit with a category sidebar and ten utilities on the home screen" loading="lazy" decoding="async"><a class="image-credit" href="https://github.com/GPDdev/Shijian-Toolkit/blob/main/docs/home.png"><span  data-en="README screenshot ↗">README 截图 ↗</span></a></div>
-  <div class="project-body"><div class="card-meta"><span class="project-number">22</span><span  data-en="Desktop utilities">桌面工具</span><span class="stars" aria-label="0 GitHub stars"><span aria-hidden="true">☆</span> 0</span></div>
-<h3  data-en="Shijian Toolkit">拾简工具箱</h3><p class="project-description" data-en="Search lecture notes, compare rosters, plot lab measurements, or turn alternating class weeks into calendar events. All ten tools run locally on Windows, with sample files and separate exports.">从讲义里查原文，比对两份名单，把实验数据画成图，或将单双周课表导入日历。十个工具在 Windows 本机运行，每项都带样例，导出时保留原件。</p><ul class="tags" aria-label="Technologies"><li>Windows</li><li>Python</li><li>FFmpeg</li></ul><div class="project-links"><a href="https://github.com/GPDdev/Shijian-Toolkit">GitHub <span aria-hidden="true">↗</span></a><a href="https://github.com/GPDdev/Shijian-Toolkit/releases/latest/download/Shijian-Toolkit-Windows-x64.zip"><span  data-en="Windows download">下载 Windows 版</span> <span aria-hidden="true">↓</span></a></div></div>
-</article>
-<article class="project-card theme-tjwild" data-repo="tjwild.hachile.org" data-stars="0">
-  <div class="project-art has-image"><img src="assets/projects/tjwild.webp" alt="同济大学文远楼正面，摄影 Qiu Chaofan" data-en-alt="Front of Wenyuan Building at Tongji University, photographed by Qiu Chaofan" loading="lazy" decoding="async"><a class="image-credit" href="https://commons.wikimedia.org/wiki/File:Wenyuan_Building_Front.jpg"><span  data-en="Qiu Chaofan / CC BY-SA 4.0 ↗">Qiu Chaofan / CC BY-SA 4.0 ↗</span></a></div>
-  <div class="project-body"><div class="card-meta"><span class="project-number">23</span><span  data-en="Campus archive">校园档案</span><span class="stars" aria-label="0 GitHub stars"><span aria-hidden="true">☆</span> 0</span></div>
-<h3  data-en="Tongji Wild History">同济野史</h3><p class="project-description" data-en="A community archive of Tongji history and campus stories. Browse by period and confidence, with paragraph-level Chinese, English, and German sources distinguishing records, recollections, and disputed accounts.">查访同济校史与校园轶事，按年代和置信度检索文章。段落附中、英、德文来源，区分史实、回忆与争议。</p><ul class="tags" aria-label="Technologies"><li>JavaScript</li><li>Node.js</li><li>Digital history</li></ul><div class="project-links"><a href="https://github.com/GPDdev/tjwild.hachile.org">GitHub <span aria-hidden="true">↗</span></a><a href="https://tjwild.hachile.org/"><span  data-en="Open site">访问网站</span> <span aria-hidden="true">↗</span></a></div></div>
-</article>
-<article class="project-card theme-faculty" data-repo="University-faculty-information-system-demo-" data-stars="0">
-  <div class="project-art"><div class="drawing" aria-hidden="true"><div class="data-sheet"><div><b>FACULTY</b><span>↗</span></div><p>Affiliation</p><i></i><p>Research</p><i></i><p>Publications</p><i></i></div><span class="art-title">Academic<br>connections.</span></div></div>
-  <div class="project-body"><div class="card-meta"><span class="project-number">24</span><span  data-en="Academic data">学术数据</span><span class="stars" aria-label="0 GitHub stars"><span aria-hidden="true">☆</span> 0</span></div>
-<h3  data-en="University Faculty Information System">全球高校教师信息系统</h3><p class="project-description" data-en="A Python and SQL system for querying faculty affiliations, age, and research output. Developed with funding and data support from the APJIE journal.">使用 Python 爬虫与 SQL 数据库整理高校教师信息，支持工作单位、年龄与科研成果查询。由 APJIE 期刊提供资金和数据支持。</p><ul class="tags" aria-label="Technologies"><li>Python</li><li>SQL</li><li>Data</li></ul><div class="project-links"><a href="https://github.com/GPDdev/University-faculty-information-system-demo-">GitHub <span aria-hidden="true">↗</span></a></div></div>
-</article>
-<article id="zhenxu" class="project-card theme-zhenxu" data-repo="ZhenxuStudio" data-stars="0">
-  <div class="project-art has-image"><img src="assets/projects/zhenxu.png" alt="帧序工作台预览极光短片，右侧编辑旁白，下方排列六个镜头" data-en-alt="Zhenxu Studio editing a six-scene video about auroras with a narration panel and timeline" loading="lazy" decoding="async"><a class="image-credit" href="https://github.com/GPDdev/ZhenxuStudio/blob/main/docs/studio.png"><span  data-en="README screenshot ↗">README 截图 ↗</span></a></div>
-  <div class="project-body"><div class="card-meta"><span class="project-number">25</span><span  data-en="Video production">视频制作</span><span class="stars" aria-label="0 GitHub stars"><span aria-hidden="true">☆</span> 0</span></div>
-<h3  data-en="Zhenxu Studio">帧序 Studio</h3><p class="project-description" data-en="Turn a topic or script into a video on Windows. Edit each scene, preview Mandarin narration, match images in batches and export a captioned video in landscape or portrait.">从选题或现成讲稿开始，逐镜改旁白、试听中文配音、批量配图，在 Windows 本机导出带字幕的横屏或竖屏视频。</p><ul class="tags" aria-label="Technologies"><li>Python</li><li>Kokoro</li><li>FFmpeg</li></ul><div class="project-links"><a href="https://github.com/GPDdev/ZhenxuStudio">GitHub <span aria-hidden="true">↗</span></a></div></div>
-</article>
-<!-- projects:end -->
+      <div class="filters enhanced" role="group" aria-label="项目分类">
+      <button type="button" data-filter="all" aria-pressed="true" aria-controls="grid"><svg class="icon icon-all" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>全部</button>
+      <button type="button" data-filter="mobile" aria-pressed="false" aria-controls="grid"><svg class="icon icon-mobile" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="2" width="13" height="20" rx="3"/><path d="M11 18.5h2"/></svg>移动应用</button>
+      <button type="button" data-filter="desktop" aria-pressed="false" aria-controls="grid"><svg class="icon icon-desktop" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>桌面软件</button>
+      <button type="button" data-filter="web" aria-pressed="false" aria-controls="grid"><svg class="icon icon-web" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M6 6.5h.1m3 0h.1"/></svg>网站</button>
+      <button type="button" data-filter="ai" aria-pressed="false" aria-controls="grid"><svg class="icon icon-ai" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m10 4 2.4 6.6L19 13l-6.6 2.4L10 22l-2.4-6.6L1 13l6.6-2.4ZM19 2v6m-3-3h6"/></svg>AI 工具</button>
+      <button type="button" data-filter="data" aria-pressed="false" aria-controls="grid"><svg class="icon icon-data" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M8 16v-5m5 5V5m5 11V8"/></svg>数据分析</button>
+      <button type="button" data-filter="games" aria-pressed="false" aria-controls="grid"><svg class="icon icon-games" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 6h10c2 0 3 1.5 3.5 4l1.4 7.1c.5 2.7-2 3.7-3.8 2L15 16H9l-3.1 3.1c-1.8 1.7-4.3.7-3.8-2L3.5 10C4 7.5 5 6 7 6Zm.5 3v4m-2-2h4m5.5.8h.1M17.5 10h.1"/></svg>游戏</button>
       </div>
-    </section>
-    <section class="shell end-note" aria-label="More projects">
-      <p data-en="The next idea is already taking shape.">下一个想法，正在变成现实。</p>
-      <a href="https://github.com/GPDdev"><span data-en="More on GitHub">在 GitHub 看更多</span> <span aria-hidden="true">↗</span></a>
+      <div class="project-grid" id="grid">
+    <article id="taploop" class="project-card theme-taploop" data-repo="TongjiTap" data-stars="4" data-category="mobile" data-keywords="循济 TongjiTap TongjiTap Android 点击辅助 Android tap assistant Android Java AccessibilityService">
+    <div class="project-art has-image">
+      <img src="assets/projects/taploop.png" alt="循济 TongjiTap README 中的 Android 步骤设置界面" loading="lazy" decoding="async">
+      <a class="image-credit" href="https://github.com/GPDdev/TongjiTap/blob/main/docs/images/home-android16.png" aria-label="截图来源">截图来源<svg class="icon icon-out" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </div>
+    <div class="project-body">
+      <div class="card-meta"><span><svg class="icon icon-mobile" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="2" width="13" height="20" rx="3"/><path d="M11 18.5h2"/></svg>Android 点击辅助</span><span class="stars" aria-label="GitHub 星标 4"><svg class="icon icon-star" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.07 6.38 6.93 1.1-5 4.9 1.18 6.99L12 18.1l-6.18 3.27L7 14.38l-5-4.9 6.93-1.1Z"/></svg>4</span></div>
+      <h3><a href="https://github.com/GPDdev/TongjiTap">循济 TongjiTap</a></h3>
+      <p class="description">为指定应用编排点击步骤，逐步设置位置、按住时间和循环次数。还可以定时控制 Wi-Fi，或随步频调节音乐速度。</p>
+      <p class="community-link">QQ 交流群 <strong>934139029</strong></p>
+      <ul class="tags" aria-label="技术栈"><li>Android</li><li>Java</li><li>AccessibilityService</li></ul>
+      <div class="project-links">
+        <a href="https://github.com/GPDdev/TongjiTap"><svg class="icon icon-github" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 1a11 11 0 0 0-3.48 21.44c.55.1.75-.24.75-.53v-2.05c-3.06.66-3.71-1.3-3.71-1.3-.5-1.27-1.22-1.61-1.22-1.61-1-.68.08-.67.08-.67 1.1.08 1.68 1.14 1.68 1.14.98 1.68 2.57 1.2 3.2.92.1-.71.39-1.2.7-1.48-2.45-.28-5.02-1.22-5.02-5.44 0-1.2.43-2.19 1.13-2.96-.11-.28-.49-1.4.11-2.92 0 0 .92-.3 3.03 1.13A10.4 10.4 0 0 1 12 6.3c.94 0 1.87.13 2.75.37 2.1-1.43 3.03-1.13 3.03-1.13.6 1.52.22 2.64.11 2.92.7.77 1.13 1.76 1.13 2.96 0 4.23-2.58 5.16-5.03 5.44.4.34.74 1.01.74 2.04v3.01c0 .29.2.64.76.53A11 11 0 0 0 12 1Z"/></svg>GitHub</a>
+        <a href="https://tap.hachile.org/">访问网站<svg class="icon icon-out" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      </div>
+    </div>
+    </article>
+    <article id="metro" class="project-card theme-metro" data-repo="Shanghai-Metro-Planner" data-stars="2" data-category="desktop" data-keywords="上海地铁换乘指南 Shanghai Metro Planner 路线规划 Route planning C++ Qt Dijkstra">
+    <div class="project-art">
+      <div class="drawing" aria-hidden="true"><div class="metro-map"></div></div>
+    </div>
+    <div class="project-body">
+      <div class="card-meta"><span><svg class="icon icon-desktop" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>路线规划</span><span class="stars" aria-label="GitHub 星标 2"><svg class="icon icon-star" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.07 6.38 6.93 1.1-5 4.9 1.18 6.99L12 18.1l-6.18 3.27L7 14.38l-5-4.9 6.93-1.1Z"/></svg>2</span></div>
+      <h3><a href="https://github.com/GPDdev/Shanghai-Metro-Planner">上海地铁换乘指南</a></h3>
+      <p class="description">少换乘，再少走几站。用图结构和 Dijkstra 算法规划上海地铁路线，支持线路编辑与路径高亮。</p>
+      <ul class="tags" aria-label="技术栈"><li>C++</li><li>Qt</li><li>Dijkstra</li></ul>
+      <div class="project-links">
+        <a href="https://github.com/GPDdev/Shanghai-Metro-Planner"><svg class="icon icon-github" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 1a11 11 0 0 0-3.48 21.44c.55.1.75-.24.75-.53v-2.05c-3.06.66-3.71-1.3-3.71-1.3-.5-1.27-1.22-1.61-1.22-1.61-1-.68.08-.67.08-.67 1.1.08 1.68 1.14 1.68 1.14.98 1.68 2.57 1.2 3.2.92.1-.71.39-1.2.7-1.48-2.45-.28-5.02-1.22-5.02-5.44 0-1.2.43-2.19 1.13-2.96-.11-.28-.49-1.4.11-2.92 0 0 .92-.3 3.03 1.13A10.4 10.4 0 0 1 12 6.3c.94 0 1.87.13 2.75.37 2.1-1.43 3.03-1.13 3.03-1.13.6 1.52.22 2.64.11 2.92.7.77 1.13 1.76 1.13 2.96 0 4.23-2.58 5.16-5.03 5.44.4.34.74 1.01.74 2.04v3.01c0 .29.2.64.76.53A11 11 0 0 0 12 1Z"/></svg>GitHub</a>
+      </div>
+    </div>
+    </article>
+    <article id="iasr" class="project-card theme-iasr" data-repo="IASR" data-stars="1" data-category="data" data-keywords="IASR 空中态势识别 IASR 计算机视觉 Computer vision Python YOLO Streamlit">
+    <div class="project-art">
+      <div class="drawing" aria-hidden="true"><div class="radar"><i></i><i></i><i></i><b class="blip b1"></b><b class="blip b2"></b><b class="blip b3"></b></div><span class="art-title">IASR</span></div>
+    </div>
+    <div class="project-body">
+      <div class="card-meta"><span><svg class="icon icon-data" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M8 16v-5m5 5V5m5 11V8"/></svg>计算机视觉</span><span class="stars" aria-label="GitHub 星标 1"><svg class="icon icon-star" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.07 6.38 6.93 1.1-5 4.9 1.18 6.99L12 18.1l-6.18 3.27L7 14.38l-5-4.9 6.93-1.1Z"/></svg>1</span></div>
+      <h3><a href="https://github.com/GPDdev/IASR">IASR 空中态势识别</a></h3>
+      <p class="description">从视频中的目标检测与跟踪，到交通、能见度与异常事件分析。将现场信息整理成可追溯的事件与证据。</p>
+      <ul class="tags" aria-label="技术栈"><li>Python</li><li>YOLO</li><li>Streamlit</li></ul>
+      <div class="project-links">
+        <a href="https://github.com/GPDdev/IASR"><svg class="icon icon-github" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 1a11 11 0 0 0-3.48 21.44c.55.1.75-.24.75-.53v-2.05c-3.06.66-3.71-1.3-3.71-1.3-.5-1.27-1.22-1.61-1.22-1.61-1-.68.08-.67.08-.67 1.1.08 1.68 1.14 1.68 1.14.98 1.68 2.57 1.2 3.2.92.1-.71.39-1.2.7-1.48-2.45-.28-5.02-1.22-5.02-5.44 0-1.2.43-2.19 1.13-2.96-.11-.28-.49-1.4.11-2.92 0 0 .92-.3 3.03 1.13A10.4 10.4 0 0 1 12 6.3c.94 0 1.87.13 2.75.37 2.1-1.43 3.03-1.13 3.03-1.13.6 1.52.22 2.64.11 2.92.7.77 1.13 1.76 1.13 2.96 0 4.23-2.58 5.16-5.03 5.44.4.34.74 1.01.74 2.04v3.01c0 .29.2.64.76.53A11 11 0 0 0 12 1Z"/></svg>GitHub</a>
+        <a href="https://iasrcloud.streamlit.app/">访问网站<svg class="icon icon-out" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      </div>
+    </div>
+    </article>
+    <article id="stridetune" class="project-card theme-stridetune" data-repo="StrideTune" data-stars="1" data-category="mobile" data-keywords="StrideTune 随步 StrideTune 跑步音乐 Running music Android Java Media3">
+    <div class="project-art has-image">
+      <img src="assets/projects/stridetune.png" alt="随步 README 中的 Android 播放器实际界面" loading="lazy" decoding="async">
+      <a class="image-credit" href="https://github.com/GPDdev/StrideTune/blob/main/docs/interface.png" aria-label="截图来源">截图来源<svg class="icon icon-out" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </div>
+    <div class="project-body">
+      <div class="card-meta"><span><svg class="icon icon-mobile" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="2" width="13" height="20" rx="3"/><path d="M11 18.5h2"/></svg>跑步音乐</span><span class="stars" aria-label="GitHub 星标 1"><svg class="icon icon-star" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.07 6.38 6.93 1.1-5 4.9 1.18 6.99L12 18.1l-6.18 3.27L7 14.38l-5-4.9 6.93-1.1Z"/></svg>1</span></div>
+      <h3><a href="https://github.com/GPDdev/StrideTune">StrideTune 随步</a></h3>
+      <p class="description">让音乐跟上你的步伐。单指滑动调节播放速度，支持本地音频与网易云公开歌单导入。</p>
+      <ul class="tags" aria-label="技术栈"><li>Android</li><li>Java</li><li>Media3</li></ul>
+      <div class="project-links">
+        <a href="https://github.com/GPDdev/StrideTune"><svg class="icon icon-github" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 1a11 11 0 0 0-3.48 21.44c.55.1.75-.24.75-.53v-2.05c-3.06.66-3.71-1.3-3.71-1.3-.5-1.27-1.22-1.61-1.22-1.61-1-.68.08-.67.08-.67 1.1.08 1.68 1.14 1.68 1.14.98 1.68 2.57 1.2 3.2.92.1-.71.39-1.2.7-1.48-2.45-.28-5.02-1.22-5.02-5.44 0-1.2.43-2.19 1.13-2.96-.11-.28-.49-1.4.11-2.92 0 0 .92-.3 3.03 1.13A10.4 10.4 0 0 1 12 6.3c.94 0 1.87.13 2.75.37 2.1-1.43 3.03-1.13 3.03-1.13.6 1.52.22 2.64.11 2.92.7.77 1.13 1.76 1.13 2.96 0 4.23-2.58 5.16-5.03 5.44.4.34.74 1.01.74 2.04v3.01c0 .29.2.64.76.53A11 11 0 0 0 12 1Z"/></svg>GitHub</a>
+      </div>
+    </div>
+    </article>
+    <article id="relay" class="project-card theme-relay" data-repo="agi.hachile.org" data-stars="0" data-category="ai" data-keywords="AGI Relay 大模型中转站 AGI Relay 模型接入 Model gateway New API Docker SSE">
+    <div class="project-art">
+      <div class="drawing" aria-hidden="true"><svg viewBox="0 0 600 330"><g fill="none" stroke="#9ab5eb" stroke-width="3"><path d="M60 225H280M280 225H390V155H520M390 225H520M390 225V295H520"/><circle cx="60" cy="225" r="13"/><rect x="252" y="197" width="56" height="56" rx="12" fill="#e7eeff"/><circle cx="520" cy="155" r="11"/><circle cx="520" cy="225" r="11"/><circle cx="520" cy="295" r="11"/></g><path d="m268 225 8 8 16-18" fill="none" stroke="#243c7b" stroke-width="4"/></svg><span class="art-title">AGI<br>Relay</span></div>
+    </div>
+    <div class="project-body">
+      <div class="card-meta"><span><svg class="icon icon-ai" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m10 4 2.4 6.6L19 13l-6.6 2.4L10 22l-2.4-6.6L1 13l6.6-2.4ZM19 2v6m-3-3h6"/></svg>模型接入</span><span class="stars" aria-label="GitHub 星标 0"><svg class="icon icon-star" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.07 6.38 6.93 1.1-5 4.9 1.18 6.99L12 18.1l-6.18 3.27L7 14.38l-5-4.9 6.93-1.1Z"/></svg>0</span></div>
+      <h3><a href="https://github.com/GPDdev/agi.hachile.org">AGI Relay 大模型中转站</a></h3>
+      <p class="description">基于 New API 的大模型 API 网关，支持统一接入、令牌管理与流式响应。目前提供接入说明和部署配置，线上页面处于预览阶段，等待服务器接入。</p>
+      <ul class="tags" aria-label="技术栈"><li>New API</li><li>Docker</li><li>SSE</li></ul>
+      <div class="project-links">
+        <a href="https://github.com/GPDdev/agi.hachile.org"><svg class="icon icon-github" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 1a11 11 0 0 0-3.48 21.44c.55.1.75-.24.75-.53v-2.05c-3.06.66-3.71-1.3-3.71-1.3-.5-1.27-1.22-1.61-1.22-1.61-1-.68.08-.67.08-.67 1.1.08 1.68 1.14 1.68 1.14.98 1.68 2.57 1.2 3.2.92.1-.71.39-1.2.7-1.48-2.45-.28-5.02-1.22-5.02-5.44 0-1.2.43-2.19 1.13-2.96-.11-.28-.49-1.4.11-2.92 0 0 .92-.3 3.03 1.13A10.4 10.4 0 0 1 12 6.3c.94 0 1.87.13 2.75.37 2.1-1.43 3.03-1.13 3.03-1.13.6 1.52.22 2.64.11 2.92.7.77 1.13 1.76 1.13 2.96 0 4.23-2.58 5.16-5.03 5.44.4.34.74 1.01.74 2.04v3.01c0 .29.2.64.76.53A11 11 0 0 0 12 1Z"/></svg>GitHub</a>
+        <a href="https://agi.hachile.org/">访问网站<svg class="icon icon-out" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      </div>
+    </div>
+    </article>
+    <article id="sysop" class="project-card theme-sysop" data-repo="bbs-sysop" data-stars="0" data-category="games" data-keywords="站长：1998—2026 BBS Sysop 1998–2026 经营模拟 Simulation game JavaScript Canvas Offline">
+    <div class="project-art has-image">
+      <img src="assets/projects/bbs-sysop.png" alt="《站长：1998—2026》开场画面，机房电脑与窗外的钟楼" loading="lazy" decoding="async">
+      <a class="image-credit" href="https://github.com/GPDdev/bbs-sysop/blob/main/docs/title.png" aria-label="截图来源">截图来源<svg class="icon icon-out" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </div>
+    <div class="project-body">
+      <div class="card-meta"><span><svg class="icon icon-games" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 6h10c2 0 3 1.5 3.5 4l1.4 7.1c.5 2.7-2 3.7-3.8 2L15 16H9l-3.1 3.1c-1.8 1.7-4.3.7-3.8-2L3.5 10C4 7.5 5 6 7 6Zm.5 3v4m-2-2h4m5.5.8h.1M17.5 10h.1"/></svg>经营模拟</span><span class="stars" aria-label="GitHub 星标 0"><svg class="icon icon-star" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.07 6.38 6.93 1.1-5 4.9 1.18 6.99L12 18.1l-6.18 3.27L7 14.38l-5-4.9 6.93-1.1Z"/></svg>0</span></div>
+      <h3><a href="https://github.com/GPDdev/bbs-sysop">站长：1998—2026</a></h3>
+      <p class="description">1998 年，你用一台旧电脑办起校园论坛。要给毕业生保留账号吗？你加精的帖子，十年后也许还会有人回复。经营 29 个学年，探索 9 种结局。</p>
+      <ul class="tags" aria-label="技术栈"><li>JavaScript</li><li>Canvas</li><li>Offline</li></ul>
+      <div class="project-links">
+        <a href="https://github.com/GPDdev/bbs-sysop"><svg class="icon icon-github" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 1a11 11 0 0 0-3.48 21.44c.55.1.75-.24.75-.53v-2.05c-3.06.66-3.71-1.3-3.71-1.3-.5-1.27-1.22-1.61-1.22-1.61-1-.68.08-.67.08-.67 1.1.08 1.68 1.14 1.68 1.14.98 1.68 2.57 1.2 3.2.92.1-.71.39-1.2.7-1.48-2.45-.28-5.02-1.22-5.02-5.44 0-1.2.43-2.19 1.13-2.96-.11-.28-.49-1.4.11-2.92 0 0 .92-.3 3.03 1.13A10.4 10.4 0 0 1 12 6.3c.94 0 1.87.13 2.75.37 2.1-1.43 3.03-1.13 3.03-1.13.6 1.52.22 2.64.11 2.92.7.77 1.13 1.76 1.13 2.96 0 4.23-2.58 5.16-5.03 5.44.4.34.74 1.01.74 2.04v3.01c0 .29.2.64.76.53A11 11 0 0 0 12 1Z"/></svg>GitHub</a>
+        <a href="https://dev.hachile.org/games/bbs-sysop/">在线游玩<svg class="icon icon-out" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      </div>
+    </div>
+    </article>
+    <article id="birthdaypost" class="project-card theme-birthdaypost" data-repo="BirthdayPost" data-stars="0" data-category="desktop" data-keywords="生辰邮局 Birthday Post Birthday Post 生日提醒 Birthday reminders Windows Android iPhone JavaScript">
+    <div class="project-art has-image">
+      <img src="assets/projects/birthdaypost.png" alt="生辰邮局 Windows 端的生日总览与月历，未导入好友资料" loading="lazy" decoding="async">
+      <a class="image-credit" href="https://github.com/GPDdev/BirthdayPost/blob/main/docs/images/windows-home.png" aria-label="截图来源">截图来源<svg class="icon icon-out" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </div>
+    <div class="project-body">
+      <div class="card-meta"><span><svg class="icon icon-desktop" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>生日提醒</span><span class="stars" aria-label="GitHub 星标 0"><svg class="icon icon-star" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.07 6.38 6.93 1.1-5 4.9 1.18 6.99L12 18.1l-6.18 3.27L7 14.38l-5-4.9 6.93-1.1Z"/></svg>0</span></div>
+      <h3><a href="https://github.com/GPDdev/BirthdayPost">生辰邮局 Birthday Post</a></h3>
+      <p class="description">从聊天记录整理生日线索与祝福素材，核对后将好友卡传到手机。支持公历、农历生日提醒，在本机编辑并复制个性化祝福，无需账号或 API 密钥。</p>
+      <ul class="tags" aria-label="技术栈"><li>Windows</li><li>Android</li><li>iPhone</li><li>JavaScript</li></ul>
+      <div class="project-links">
+        <a href="https://github.com/GPDdev/BirthdayPost"><svg class="icon icon-github" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 1a11 11 0 0 0-3.48 21.44c.55.1.75-.24.75-.53v-2.05c-3.06.66-3.71-1.3-3.71-1.3-.5-1.27-1.22-1.61-1.22-1.61-1-.68.08-.67.08-.67 1.1.08 1.68 1.14 1.68 1.14.98 1.68 2.57 1.2 3.2.92.1-.71.39-1.2.7-1.48-2.45-.28-5.02-1.22-5.02-5.44 0-1.2.43-2.19 1.13-2.96-.11-.28-.49-1.4.11-2.92 0 0 .92-.3 3.03 1.13A10.4 10.4 0 0 1 12 6.3c.94 0 1.87.13 2.75.37 2.1-1.43 3.03-1.13 3.03-1.13.6 1.52.22 2.64.11 2.92.7.77 1.13 1.76 1.13 2.96 0 4.23-2.58 5.16-5.03 5.44.4.34.74 1.01.74 2.04v3.01c0 .29.2.64.76.53A11 11 0 0 0 12 1Z"/></svg>GitHub</a>
+      </div>
+    </div>
+    </article>
+    <article id="bronymap" class="project-card theme-bronymap" data-repo="bronymap.org" data-stars="0" data-category="web" data-keywords="Bronymap Bronymap 社群地图 Community map Cloudflare Workers D1 Privacy">
+    <div class="project-art">
+      <div class="drawing" aria-hidden="true"><div class="map-grid"><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="art-title">Bronymap</span></div>
+    </div>
+    <div class="project-body">
+      <div class="card-meta"><span><svg class="icon icon-web" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M6 6.5h.1m3 0h.1"/></svg>社群地图</span><span class="stars" aria-label="GitHub 星标 0"><svg class="icon icon-star" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.07 6.38 6.93 1.1-5 4.9 1.18 6.99L12 18.1l-6.18 3.27L7 14.38l-5-4.9 6.93-1.1Z"/></svg>0</span></div>
+      <h3><a href="https://github.com/GPDdev/bronymap.org">Bronymap</a></h3>
+      <p class="description">在地图上发现同好，同时保留距离。位置在浏览器内转为 10 km 或 25 km 网格，服务器不接收原始坐标。</p>
+      <ul class="tags" aria-label="技术栈"><li>Cloudflare Workers</li><li>D1</li><li>Privacy</li></ul>
+      <div class="project-links">
+        <a href="https://github.com/GPDdev/bronymap.org"><svg class="icon icon-github" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 1a11 11 0 0 0-3.48 21.44c.55.1.75-.24.75-.53v-2.05c-3.06.66-3.71-1.3-3.71-1.3-.5-1.27-1.22-1.61-1.22-1.61-1-.68.08-.67.08-.67 1.1.08 1.68 1.14 1.68 1.14.98 1.68 2.57 1.2 3.2.92.1-.71.39-1.2.7-1.48-2.45-.28-5.02-1.22-5.02-5.44 0-1.2.43-2.19 1.13-2.96-.11-.28-.49-1.4.11-2.92 0 0 .92-.3 3.03 1.13A10.4 10.4 0 0 1 12 6.3c.94 0 1.87.13 2.75.37 2.1-1.43 3.03-1.13 3.03-1.13.6 1.52.22 2.64.11 2.92.7.77 1.13 1.76 1.13 2.96 0 4.23-2.58 5.16-5.03 5.44.4.34.74 1.01.74 2.04v3.01c0 .29.2.64.76.53A11 11 0 0 0 12 1Z"/></svg>GitHub</a>
+        <a href="https://bronymap.hachile.org/">访问网站<svg class="icon icon-out" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      </div>
+    </div>
+    </article>
+    <article id="daychime" class="project-card theme-daychime" data-repo="DayChime" data-stars="0" data-category="mobile" data-keywords="序铃 DayChime DayChime 作息与专注 Schedule and focus Android Java Offline">
+    <div class="project-art has-image">
+      <img src="assets/projects/daychime.png" alt="序铃 DayChime 的今日作息、每周作息和课堂专注倒计时" loading="lazy" decoding="async">
+      <a class="image-credit" href="https://github.com/GPDdev/DayChime/blob/main/dist/界面预览.png" aria-label="截图来源">截图来源<svg class="icon icon-out" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </div>
+    <div class="project-body">
+      <div class="card-meta"><span><svg class="icon icon-mobile" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="2" width="13" height="20" rx="3"/><path d="M11 18.5h2"/></svg>作息与专注</span><span class="stars" aria-label="GitHub 星标 0"><svg class="icon icon-star" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.07 6.38 6.93 1.1-5 4.9 1.18 6.99L12 18.1l-6.18 3.27L7 14.38l-5-4.9 6.93-1.1Z"/></svg>0</span></div>
+      <h3><a href="https://github.com/GPDdev/DayChime">序铃 DayChime</a></h3>
+      <p class="description">离线 Android 校园作息应用，将起床、课程与自习安排进每周时间表，按时响铃。支持随课程开始的跨应用专注倒计时，也可单独设置专注时长。</p>
+      <ul class="tags" aria-label="技术栈"><li>Android</li><li>Java</li><li>Offline</li></ul>
+      <div class="project-links">
+        <a href="https://github.com/GPDdev/DayChime"><svg class="icon icon-github" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 1a11 11 0 0 0-3.48 21.44c.55.1.75-.24.75-.53v-2.05c-3.06.66-3.71-1.3-3.71-1.3-.5-1.27-1.22-1.61-1.22-1.61-1-.68.08-.67.08-.67 1.1.08 1.68 1.14 1.68 1.14.98 1.68 2.57 1.2 3.2.92.1-.71.39-1.2.7-1.48-2.45-.28-5.02-1.22-5.02-5.44 0-1.2.43-2.19 1.13-2.96-.11-.28-.49-1.4.11-2.92 0 0 .92-.3 3.03 1.13A10.4 10.4 0 0 1 12 6.3c.94 0 1.87.13 2.75.37 2.1-1.43 3.03-1.13 3.03-1.13.6 1.52.22 2.64.11 2.92.7.77 1.13 1.76 1.13 2.96 0 4.23-2.58 5.16-5.03 5.44.4.34.74 1.01.74 2.04v3.01c0 .29.2.64.76.53A11 11 0 0 0 12 1Z"/></svg>GitHub</a>
+      </div>
+    </div>
+    </article>
+    <article id="events" class="project-card theme-events" data-repo="events.hachile.org" data-stars="0" data-category="web" data-keywords="同济活动日历 Tongji Events 校园日历 Campus calendar JavaScript ICS Local storage">
+    <div class="project-art has-image">
+      <img src="assets/projects/events.jpg" alt="同济活动日历的学院筛选、月历和日程列表" loading="lazy" decoding="async">
+      <a class="image-credit" href="https://events.hachile.org/" aria-label="截图来源">截图来源<svg class="icon icon-out" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </div>
+    <div class="project-body">
+      <div class="card-meta"><span><svg class="icon icon-web" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M6 6.5h.1m3 0h.1"/></svg>校园日历</span><span class="stars" aria-label="GitHub 星标 0"><svg class="icon icon-star" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.07 6.38 6.93 1.1-5 4.9 1.18 6.99L12 18.1l-6.18 3.27L7 14.38l-5-4.9 6.93-1.1Z"/></svg>0</span></div>
+      <h3><a href="https://github.com/GPDdev/events.hachile.org">同济活动日历</a></h3>
+      <p class="description">按学院查找校园活动、竞赛报名与比赛时间，并查看赛事目录和奖学金评审依据。支持关键词筛选、本地收藏和 ICS 日历导出、订阅，条目附原始来源。</p>
+      <ul class="tags" aria-label="技术栈"><li>JavaScript</li><li>ICS</li><li>Local storage</li></ul>
+      <div class="project-links">
+        <a href="https://github.com/GPDdev/events.hachile.org"><svg class="icon icon-github" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 1a11 11 0 0 0-3.48 21.44c.55.1.75-.24.75-.53v-2.05c-3.06.66-3.71-1.3-3.71-1.3-.5-1.27-1.22-1.61-1.22-1.61-1-.68.08-.67.08-.67 1.1.08 1.68 1.14 1.68 1.14.98 1.68 2.57 1.2 3.2.92.1-.71.39-1.2.7-1.48-2.45-.28-5.02-1.22-5.02-5.44 0-1.2.43-2.19 1.13-2.96-.11-.28-.49-1.4.11-2.92 0 0 .92-.3 3.03 1.13A10.4 10.4 0 0 1 12 6.3c.94 0 1.87.13 2.75.37 2.1-1.43 3.03-1.13 3.03-1.13.6 1.52.22 2.64.11 2.92.7.77 1.13 1.76 1.13 2.96 0 4.23-2.58 5.16-5.03 5.44.4.34.74 1.01.74 2.04v3.01c0 .29.2.64.76.53A11 11 0 0 0 12 1Z"/></svg>GitHub</a>
+        <a href="https://events.hachile.org/">访问网站<svg class="icon icon-out" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      </div>
+    </div>
+    </article>
+    <article id="ghc" class="project-card theme-ghc" data-repo="ghc.hachile.org" data-stars="0" data-category="web" data-keywords="国豪野史 Unofficial GHC Chronicle 数字档案 Digital archive Web Archive Tongji">
+    <div class="project-art has-image">
+      <img src="assets/projects/ghc.png" alt="国豪野史仓库中的校园建筑横幅" loading="lazy" decoding="async">
+      <a class="image-credit" href="https://github.com/GPDdev/ghc.hachile.org/blob/main/docs/banner_3.png" aria-label="截图来源">截图来源<svg class="icon icon-out" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </div>
+    <div class="project-body">
+      <div class="card-meta"><span><svg class="icon icon-web" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M6 6.5h.1m3 0h.1"/></svg>数字档案</span><span class="stars" aria-label="GitHub 星标 0"><svg class="icon icon-star" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.07 6.38 6.93 1.1-5 4.9 1.18 6.99L12 18.1l-6.18 3.27L7 14.38l-5-4.9 6.93-1.1Z"/></svg>0</span></div>
+      <h3><a href="https://github.com/GPDdev/ghc.hachile.org">国豪野史</a></h3>
+      <p class="description">记录国豪书院的校园故事与共同记忆。一部持续生长的非官方网络志书，附有来源与史料置信度。</p>
+      <ul class="tags" aria-label="技术栈"><li>Web</li><li>Archive</li><li>Tongji</li></ul>
+      <div class="project-links">
+        <a href="https://github.com/GPDdev/ghc.hachile.org"><svg class="icon icon-github" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 1a11 11 0 0 0-3.48 21.44c.55.1.75-.24.75-.53v-2.05c-3.06.66-3.71-1.3-3.71-1.3-.5-1.27-1.22-1.61-1.22-1.61-1-.68.08-.67.08-.67 1.1.08 1.68 1.14 1.68 1.14.98 1.68 2.57 1.2 3.2.92.1-.71.39-1.2.7-1.48-2.45-.28-5.02-1.22-5.02-5.44 0-1.2.43-2.19 1.13-2.96-.11-.28-.49-1.4.11-2.92 0 0 .92-.3 3.03 1.13A10.4 10.4 0 0 1 12 6.3c.94 0 1.87.13 2.75.37 2.1-1.43 3.03-1.13 3.03-1.13.6 1.52.22 2.64.11 2.92.7.77 1.13 1.76 1.13 2.96 0 4.23-2.58 5.16-5.03 5.44.4.34.74 1.01.74 2.04v3.01c0 .29.2.64.76.53A11 11 0 0 0 12 1Z"/></svg>GitHub</a>
+        <a href="https://ghc.hachile.org/">访问网站<svg class="icon icon-out" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      </div>
+    </div>
+    </article>
+    <article id="hanhua" class="project-card theme-hanhua" data-repo="hanhua" data-stars="0" data-category="ai" data-keywords="hanhua 游戏与影视汉化 hanhua Windows 汉化工具 Windows localization Python Codex FFmpeg">
+    <div class="project-art has-image">
+      <img src="assets/projects/hanhua.jpg" alt="hanhua 演示：《The Question》的中文剧情与选项实机截图" loading="lazy" decoding="async">
+      <a class="image-credit" href="https://github.com/GPDdev/hanhua/blob/main/docs/demo/the-question-zh.jpg" aria-label="截图来源">截图来源<svg class="icon icon-out" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </div>
+    <div class="project-body">
+      <div class="card-meta"><span><svg class="icon icon-ai" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m10 4 2.4 6.6L19 13l-6.6 2.4L10 22l-2.4-6.6L1 13l6.6-2.4ZM19 2v6m-3-3h6"/></svg>Windows 汉化工具</span><span class="stars" aria-label="GitHub 星标 0"><svg class="icon icon-star" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.07 6.38 6.93 1.1-5 4.9 1.18 6.99L12 18.1l-6.18 3.27L7 14.38l-5-4.9 6.93-1.1Z"/></svg>0</span></div>
+      <h3><a href="https://github.com/GPDdev/hanhua">hanhua 游戏与影视汉化</a></h3>
+      <p class="description">Windows 上的 Codex 汉化技能。生成可还原的游戏补丁与实时中文字幕，为电影、剧集制作保留原声的普通话配音和双语字幕版本。</p>
+      <ul class="tags" aria-label="技术栈"><li>Python</li><li>Codex</li><li>FFmpeg</li></ul>
+      <div class="project-links">
+        <a href="https://github.com/GPDdev/hanhua"><svg class="icon icon-github" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 1a11 11 0 0 0-3.48 21.44c.55.1.75-.24.75-.53v-2.05c-3.06.66-3.71-1.3-3.71-1.3-.5-1.27-1.22-1.61-1.22-1.61-1-.68.08-.67.08-.67 1.1.08 1.68 1.14 1.68 1.14.98 1.68 2.57 1.2 3.2.92.1-.71.39-1.2.7-1.48-2.45-.28-5.02-1.22-5.02-5.44 0-1.2.43-2.19 1.13-2.96-.11-.28-.49-1.4.11-2.92 0 0 .92-.3 3.03 1.13A10.4 10.4 0 0 1 12 6.3c.94 0 1.87.13 2.75.37 2.1-1.43 3.03-1.13 3.03-1.13.6 1.52.22 2.64.11 2.92.7.77 1.13 1.76 1.13 2.96 0 4.23-2.58 5.16-5.03 5.44.4.34.74 1.01.74 2.04v3.01c0 .29.2.64.76.53A11 11 0 0 0 12 1Z"/></svg>GitHub</a>
+        <a href="https://hachile.org/hanhua/">访问网站<svg class="icon icon-out" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      </div>
+    </div>
+    </article>
+    <article id="jinke" class="project-card theme-jinke" data-repo="jinke" data-stars="0" data-category="mobile" data-keywords="今刻 Jinke 随手记录 Personal journal Android Java SQLite">
+    <div class="project-art">
+      <div class="drawing" aria-hidden="true"><div class="journal-sheet"><span>Jinke</span><p>今刻</p><i></i><i></i><i></i></div></div>
+    </div>
+    <div class="project-body">
+      <div class="card-meta"><span><svg class="icon icon-mobile" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="2" width="13" height="20" rx="3"/><path d="M11 18.5h2"/></svg>随手记录</span><span class="stars" aria-label="GitHub 星标 0"><svg class="icon icon-star" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.07 6.38 6.93 1.1-5 4.9 1.18 6.99L12 18.1l-6.18 3.27L7 14.38l-5-4.9 6.93-1.1Z"/></svg>0</span></div>
+      <h3><a href="https://github.com/GPDdev/jinke">今刻</a></h3>
+      <p class="description">打开就能写的 Android 心情记录本。自动保存草稿，文字留在本机 SQLite，支持导出 TXT、Markdown 与 JSON。</p>
+      <ul class="tags" aria-label="技术栈"><li>Android</li><li>Java</li><li>SQLite</li></ul>
+      <div class="project-links">
+        <a href="https://github.com/GPDdev/jinke"><svg class="icon icon-github" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 1a11 11 0 0 0-3.48 21.44c.55.1.75-.24.75-.53v-2.05c-3.06.66-3.71-1.3-3.71-1.3-.5-1.27-1.22-1.61-1.22-1.61-1-.68.08-.67.08-.67 1.1.08 1.68 1.14 1.68 1.14.98 1.68 2.57 1.2 3.2.92.1-.71.39-1.2.7-1.48-2.45-.28-5.02-1.22-5.02-5.44 0-1.2.43-2.19 1.13-2.96-.11-.28-.49-1.4.11-2.92 0 0 .92-.3 3.03 1.13A10.4 10.4 0 0 1 12 6.3c.94 0 1.87.13 2.75.37 2.1-1.43 3.03-1.13 3.03-1.13.6 1.52.22 2.64.11 2.92.7.77 1.13 1.76 1.13 2.96 0 4.23-2.58 5.16-5.03 5.44.4.34.74 1.01.74 2.04v3.01c0 .29.2.64.76.53A11 11 0 0 0 12 1Z"/></svg>GitHub</a>
+      </div>
+    </div>
+    </article>
+    <article id="lastbus" class="project-card theme-lastbus" data-repo="last-bus-jiasong" data-stars="0" data-category="games" data-keywords="最后一班嘉松线 Last Bus on the Jiasong Line 校园恐怖游戏 Campus horror game Three.js WebGL 2 Web Audio">
+    <div class="project-art has-image">
+      <img src="assets/projects/last-bus.jpg" alt="《最后一班嘉松线》标题画面，雨中的公交车亮着末班车灯牌" loading="lazy" decoding="async">
+      <a class="image-credit" href="https://github.com/GPDdev/last-bus-jiasong/blob/main/预览/01%20标题画面.jpg" aria-label="截图来源">截图来源<svg class="icon icon-out" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </div>
+    <div class="project-body">
+      <div class="card-meta"><span><svg class="icon icon-games" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 6h10c2 0 3 1.5 3.5 4l1.4 7.1c.5 2.7-2 3.7-3.8 2L15 16H9l-3.1 3.1c-1.8 1.7-4.3.7-3.8-2L3.5 10C4 7.5 5 6 7 6Zm.5 3v4m-2-2h4m5.5.8h.1M17.5 10h.1"/></svg>校园恐怖游戏</span><span class="stars" aria-label="GitHub 星标 0"><svg class="icon icon-star" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.07 6.38 6.93 1.1-5 4.9 1.18 6.99L12 18.1l-6.18 3.27L7 14.38l-5-4.9 6.93-1.1Z"/></svg>0</span></div>
+      <h3><a href="https://github.com/GPDdev/last-bus-jiasong">最后一班嘉松线</a></h3>
+      <p class="description">23:47，你在空无一人的末班车上醒来。循着电话铃声，穿过雨夜的校园，找回另一张车票。第一人称 3D 恐怖短篇，有三种结局，也可下载后离线游玩。</p>
+      <ul class="tags" aria-label="技术栈"><li>Three.js</li><li>WebGL 2</li><li>Web Audio</li></ul>
+      <div class="project-links">
+        <a href="https://github.com/GPDdev/last-bus-jiasong"><svg class="icon icon-github" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 1a11 11 0 0 0-3.48 21.44c.55.1.75-.24.75-.53v-2.05c-3.06.66-3.71-1.3-3.71-1.3-.5-1.27-1.22-1.61-1.22-1.61-1-.68.08-.67.08-.67 1.1.08 1.68 1.14 1.68 1.14.98 1.68 2.57 1.2 3.2.92.1-.71.39-1.2.7-1.48-2.45-.28-5.02-1.22-5.02-5.44 0-1.2.43-2.19 1.13-2.96-.11-.28-.49-1.4.11-2.92 0 0 .92-.3 3.03 1.13A10.4 10.4 0 0 1 12 6.3c.94 0 1.87.13 2.75.37 2.1-1.43 3.03-1.13 3.03-1.13.6 1.52.22 2.64.11 2.92.7.77 1.13 1.76 1.13 2.96 0 4.23-2.58 5.16-5.03 5.44.4.34.74 1.01.74 2.04v3.01c0 .29.2.64.76.53A11 11 0 0 0 12 1Z"/></svg>GitHub</a>
+        <a href="https://dev.hachile.org/games/last-bus/">在线游玩<svg class="icon icon-out" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      </div>
+    </div>
+    </article>
+    <article id="learn" class="project-card theme-learn" data-repo="learn.hachile.org" data-stars="0" data-category="ai" data-keywords="AI 视频课堂 AI Video Classroom 视频学习 Video learning Cloudflare Workers Python FFmpeg">
+    <div class="project-art has-image">
+      <img src="assets/projects/learn.jpg" alt="AI 视频课堂示例使用的卡西尼号土星照片" loading="lazy" decoding="async">
+      <a class="image-credit attribution" href="https://science.nasa.gov/resource/saturn-four-years-on/" aria-label="NASA / JPL / SSI">NASA / JPL / SSI<svg class="icon icon-out" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </div>
+    <div class="project-body">
+      <div class="card-meta"><span><svg class="icon icon-ai" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m10 4 2.4 6.6L19 13l-6.6 2.4L10 22l-2.4-6.6L1 13l6.6-2.4ZM19 2v6m-3-3h6"/></svg>视频学习</span><span class="stars" aria-label="GitHub 星标 0"><svg class="icon icon-star" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.07 6.38 6.93 1.1-5 4.9 1.18 6.99L12 18.1l-6.18 3.27L7 14.38l-5-4.9 6.93-1.1Z"/></svg>0</span></div>
+      <h3><a href="https://github.com/GPDdev/learn.hachile.org">AI 视频课堂</a></h3>
+      <p class="description">从一个问题出发，在本机生成课程大纲、中文旁白、示意动画和字幕视频。网站提供三节示例课，可直接试看。</p>
+      <ul class="tags" aria-label="技术栈"><li>Cloudflare Workers</li><li>Python</li><li>FFmpeg</li></ul>
+      <div class="project-links">
+        <a href="https://github.com/GPDdev/learn.hachile.org"><svg class="icon icon-github" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 1a11 11 0 0 0-3.48 21.44c.55.1.75-.24.75-.53v-2.05c-3.06.66-3.71-1.3-3.71-1.3-.5-1.27-1.22-1.61-1.22-1.61-1-.68.08-.67.08-.67 1.1.08 1.68 1.14 1.68 1.14.98 1.68 2.57 1.2 3.2.92.1-.71.39-1.2.7-1.48-2.45-.28-5.02-1.22-5.02-5.44 0-1.2.43-2.19 1.13-2.96-.11-.28-.49-1.4.11-2.92 0 0 .92-.3 3.03 1.13A10.4 10.4 0 0 1 12 6.3c.94 0 1.87.13 2.75.37 2.1-1.43 3.03-1.13 3.03-1.13.6 1.52.22 2.64.11 2.92.7.77 1.13 1.76 1.13 2.96 0 4.23-2.58 5.16-5.03 5.44.4.34.74 1.01.74 2.04v3.01c0 .29.2.64.76.53A11 11 0 0 0 12 1Z"/></svg>GitHub</a>
+        <a href="https://learn.hachile.org/">访问网站<svg class="icon icon-out" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      </div>
+    </div>
+    </article>
+    <article id="livecue" class="project-card theme-livecue" data-repo="LiveCue" data-stars="0" data-category="ai" data-keywords="LiveCue 临场 LiveCue 表达辅助 Interview assistant Windows Electron Speech to text">
+    <div class="project-art has-image">
+      <img src="assets/projects/livecue.png" alt="LiveCue README 工作台截图，使用本地示例数据" loading="lazy" decoding="async">
+      <a class="image-credit" href="https://github.com/GPDdev/LiveCue/blob/main/docs/images/workspace.png" aria-label="截图来源">截图来源<svg class="icon icon-out" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </div>
+    <div class="project-body">
+      <div class="card-meta"><span><svg class="icon icon-ai" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m10 4 2.4 6.6L19 13l-6.6 2.4L10 22l-2.4-6.6L1 13l6.6-2.4ZM19 2v6m-3-3h6"/></svg>表达辅助</span><span class="stars" aria-label="GitHub 星标 0"><svg class="icon icon-star" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.07 6.38 6.93 1.1-5 4.9 1.18 6.99L12 18.1l-6.18 3.27L7 14.38l-5-4.9 6.93-1.1Z"/></svg>0</span></div>
+      <h3><a href="https://github.com/GPDdev/LiveCue">LiveCue 临场</a></h3>
+      <p class="description">结合简历与岗位资料，把会议语音转为文字和回答要点。支持可选画面观察，使用你自己配置的 AI API。</p>
+      <ul class="tags" aria-label="技术栈"><li>Windows</li><li>Electron</li><li>Speech to text</li></ul>
+      <div class="project-links">
+        <a href="https://github.com/GPDdev/LiveCue"><svg class="icon icon-github" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 1a11 11 0 0 0-3.48 21.44c.55.1.75-.24.75-.53v-2.05c-3.06.66-3.71-1.3-3.71-1.3-.5-1.27-1.22-1.61-1.22-1.61-1-.68.08-.67.08-.67 1.1.08 1.68 1.14 1.68 1.14.98 1.68 2.57 1.2 3.2.92.1-.71.39-1.2.7-1.48-2.45-.28-5.02-1.22-5.02-5.44 0-1.2.43-2.19 1.13-2.96-.11-.28-.49-1.4.11-2.92 0 0 .92-.3 3.03 1.13A10.4 10.4 0 0 1 12 6.3c.94 0 1.87.13 2.75.37 2.1-1.43 3.03-1.13 3.03-1.13.6 1.52.22 2.64.11 2.92.7.77 1.13 1.76 1.13 2.96 0 4.23-2.58 5.16-5.03 5.44.4.34.74 1.01.74 2.04v3.01c0 .29.2.64.76.53A11 11 0 0 0 12 1Z"/></svg>GitHub</a>
+      </div>
+    </div>
+    </article>
+    <article id="hachmail" class="project-card theme-hachmail" data-repo="mail.hachile.org" data-stars="0" data-category="web" data-keywords="Hachmail Hachmail 网页邮箱 Webmail Webmail Hachile">
+    <div class="project-art">
+      <div class="drawing" aria-hidden="true"><svg viewBox="0 0 600 330" focusable="false"><g stroke="#738f7d" stroke-width="2.5" stroke-linejoin="round"><path d="M280 154 412 73 544 154v140H280Z" fill="#b9ccba"/><rect x="313" y="112" width="198" height="154" rx="6" fill="#faf6e9"/><path d="M338 139h90m-90 20h142m-142 20h118" stroke="#c0c7b5"/><path d="m280 154 132 93 132-93v140H280Z" fill="#d5dfcb"/><path d="m280 294 101-87m163 87-101-87" fill="none"/></g><circle cx="521" cy="61" r="25" fill="#b95c40"/><text x="521" y="69" text-anchor="middle" fill="#fff8eb" font-size="26" font-family="Georgia,serif">@</text></svg><span class="art-title">Hachmail</span></div>
+    </div>
+    <div class="project-body">
+      <div class="card-meta"><span><svg class="icon icon-web" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M6 6.5h.1m3 0h.1"/></svg>网页邮箱</span><span class="stars" aria-label="GitHub 星标 0"><svg class="icon icon-star" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.07 6.38 6.93 1.1-5 4.9 1.18 6.99L12 18.1l-6.18 3.27L7 14.38l-5-4.9 6.93-1.1Z"/></svg>0</span></div>
+      <h3><a href="https://github.com/GPDdev/mail.hachile.org">Hachmail</a></h3>
+      <p class="description">申请自己的 @hachile.org 邮箱。填写想用的地址和常用联系邮箱，申请通过后即可收到设置说明。</p>
+      <ul class="tags" aria-label="技术栈"><li>Webmail</li><li>Hachile</li></ul>
+      <div class="project-links">
+        <a href="https://github.com/GPDdev/mail.hachile.org"><svg class="icon icon-github" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 1a11 11 0 0 0-3.48 21.44c.55.1.75-.24.75-.53v-2.05c-3.06.66-3.71-1.3-3.71-1.3-.5-1.27-1.22-1.61-1.22-1.61-1-.68.08-.67.08-.67 1.1.08 1.68 1.14 1.68 1.14.98 1.68 2.57 1.2 3.2.92.1-.71.39-1.2.7-1.48-2.45-.28-5.02-1.22-5.02-5.44 0-1.2.43-2.19 1.13-2.96-.11-.28-.49-1.4.11-2.92 0 0 .92-.3 3.03 1.13A10.4 10.4 0 0 1 12 6.3c.94 0 1.87.13 2.75.37 2.1-1.43 3.03-1.13 3.03-1.13.6 1.52.22 2.64.11 2.92.7.77 1.13 1.76 1.13 2.96 0 4.23-2.58 5.16-5.03 5.44.4.34.74 1.01.74 2.04v3.01c0 .29.2.64.76.53A11 11 0 0 0 12 1Z"/></svg>GitHub</a>
+        <a href="https://mail.hachile.org/">访问网站<svg class="icon icon-out" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      </div>
+    </div>
+    </article>
+    <article id="mentor" class="project-card theme-mentor" data-repo="mentor-match" data-stars="0" data-category="ai" data-keywords="Mentor Match Mentor Match 研究机会匹配 Research matching Agent Skill Python Research">
+    <div class="project-art">
+      <div class="drawing" aria-hidden="true"><div class="match-path"><span>YOU</span><i></i><span>RESEARCH</span><i></i><span>MENTOR</span></div><span class="art-title">Mentor<br>Match</span></div>
+    </div>
+    <div class="project-body">
+      <div class="card-meta"><span><svg class="icon icon-ai" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m10 4 2.4 6.6L19 13l-6.6 2.4L10 22l-2.4-6.6L1 13l6.6-2.4ZM19 2v6m-3-3h6"/></svg>研究机会匹配</span><span class="stars" aria-label="GitHub 星标 0"><svg class="icon icon-star" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.07 6.38 6.93 1.1-5 4.9 1.18 6.99L12 18.1l-6.18 3.27L7 14.38l-5-4.9 6.93-1.1Z"/></svg>0</span></div>
+      <h3><a href="https://github.com/GPDdev/mentor-match">Mentor Match</a></h3>
+      <p class="description">基于可核验证据寻找导师、实验室与研究机会。支持比较候选、生成申请准备材料，以及跟进已保存的名单。</p>
+      <ul class="tags" aria-label="技术栈"><li>Agent Skill</li><li>Python</li><li>Research</li></ul>
+      <div class="project-links">
+        <a href="https://github.com/GPDdev/mentor-match"><svg class="icon icon-github" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 1a11 11 0 0 0-3.48 21.44c.55.1.75-.24.75-.53v-2.05c-3.06.66-3.71-1.3-3.71-1.3-.5-1.27-1.22-1.61-1.22-1.61-1-.68.08-.67.08-.67 1.1.08 1.68 1.14 1.68 1.14.98 1.68 2.57 1.2 3.2.92.1-.71.39-1.2.7-1.48-2.45-.28-5.02-1.22-5.02-5.44 0-1.2.43-2.19 1.13-2.96-.11-.28-.49-1.4.11-2.92 0 0 .92-.3 3.03 1.13A10.4 10.4 0 0 1 12 6.3c.94 0 1.87.13 2.75.37 2.1-1.43 3.03-1.13 3.03-1.13.6 1.52.22 2.64.11 2.92.7.77 1.13 1.76 1.13 2.96 0 4.23-2.58 5.16-5.03 5.44.4.34.74 1.01.74 2.04v3.01c0 .29.2.64.76.53A11 11 0 0 0 12 1Z"/></svg>GitHub</a>
+      </div>
+    </div>
+    </article>
+    <article id="atlas" class="project-card theme-atlas" data-repo="qq-chat-atlas" data-stars="0" data-category="desktop" data-keywords="QQ 画像簿 QQ Conversation Atlas 本地数据分析 Local-first analytics Python SQLite PyWebView">
+    <div class="project-art has-image">
+      <img src="assets/projects/atlas.png" alt="QQ 画像簿 README 中的聊天关系概览界面" loading="lazy" decoding="async">
+      <a class="image-credit" href="https://github.com/GPDdev/qq-chat-atlas/blob/main/docs/dashboard.png" aria-label="截图来源">截图来源<svg class="icon icon-out" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </div>
+    <div class="project-body">
+      <div class="card-meta"><span><svg class="icon icon-desktop" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>本地数据分析</span><span class="stars" aria-label="GitHub 星标 0"><svg class="icon icon-star" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.07 6.38 6.93 1.1-5 4.9 1.18 6.99L12 18.1l-6.18 3.27L7 14.38l-5-4.9 6.93-1.1Z"/></svg>0</span></div>
+      <h3><a href="https://github.com/GPDdev/qq-chat-atlas">QQ 画像簿</a></h3>
+      <p class="description">把聊天记录整理为可搜索的联系人画像。聚合互动统计、组合筛选与可选 AI 分析，数据存入本地 SQLite。</p>
+      <ul class="tags" aria-label="技术栈"><li>Python</li><li>SQLite</li><li>PyWebView</li></ul>
+      <div class="project-links">
+        <a href="https://github.com/GPDdev/qq-chat-atlas"><svg class="icon icon-github" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 1a11 11 0 0 0-3.48 21.44c.55.1.75-.24.75-.53v-2.05c-3.06.66-3.71-1.3-3.71-1.3-.5-1.27-1.22-1.61-1.22-1.61-1-.68.08-.67.08-.67 1.1.08 1.68 1.14 1.68 1.14.98 1.68 2.57 1.2 3.2.92.1-.71.39-1.2.7-1.48-2.45-.28-5.02-1.22-5.02-5.44 0-1.2.43-2.19 1.13-2.96-.11-.28-.49-1.4.11-2.92 0 0 .92-.3 3.03 1.13A10.4 10.4 0 0 1 12 6.3c.94 0 1.87.13 2.75.37 2.1-1.43 3.03-1.13 3.03-1.13.6 1.52.22 2.64.11 2.92.7.77 1.13 1.76 1.13 2.96 0 4.23-2.58 5.16-5.03 5.44.4.34.74 1.01.74 2.04v3.01c0 .29.2.64.76.53A11 11 0 0 0 12 1Z"/></svg>GitHub</a>
+      </div>
+    </div>
+    </article>
+    <article id="advisor" class="project-card theme-advisor" data-repo="qq-group-advisor" data-stars="0" data-category="ai" data-keywords="QQ Group Advisor QQ Group Advisor 社群运营 Community operations Codex Skill Python QQ">
+    <div class="project-art">
+      <div class="drawing" aria-hidden="true"><div class="community"><i></i><i></i><i></i><i></i><i></i><strong>QQ</strong></div><span class="art-title">QQ Group<br>Advisor</span></div>
+    </div>
+    <div class="project-body">
+      <div class="card-meta"><span><svg class="icon icon-ai" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m10 4 2.4 6.6L19 13l-6.6 2.4L10 22l-2.4-6.6L1 13l6.6-2.4ZM19 2v6m-3-3h6"/></svg>社群运营</span><span class="stars" aria-label="GitHub 星标 0"><svg class="icon icon-star" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.07 6.38 6.93 1.1-5 4.9 1.18 6.99L12 18.1l-6.18 3.27L7 14.38l-5-4.9 6.93-1.1Z"/></svg>0</span></div>
+      <h3><a href="https://github.com/GPDdev/qq-group-advisor">QQ Group Advisor</a></h3>
+      <p class="description">为 QQ 社群规划、治理和运营提供帮助。基于授权数据分析目标与现状，产出定位、宣传及冷启动方案。</p>
+      <ul class="tags" aria-label="技术栈"><li>Codex Skill</li><li>Python</li><li>QQ</li></ul>
+      <div class="project-links">
+        <a href="https://github.com/GPDdev/qq-group-advisor"><svg class="icon icon-github" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 1a11 11 0 0 0-3.48 21.44c.55.1.75-.24.75-.53v-2.05c-3.06.66-3.71-1.3-3.71-1.3-.5-1.27-1.22-1.61-1.22-1.61-1-.68.08-.67.08-.67 1.1.08 1.68 1.14 1.68 1.14.98 1.68 2.57 1.2 3.2.92.1-.71.39-1.2.7-1.48-2.45-.28-5.02-1.22-5.02-5.44 0-1.2.43-2.19 1.13-2.96-.11-.28-.49-1.4.11-2.92 0 0 .92-.3 3.03 1.13A10.4 10.4 0 0 1 12 6.3c.94 0 1.87.13 2.75.37 2.1-1.43 3.03-1.13 3.03-1.13.6 1.52.22 2.64.11 2.92.7.77 1.13 1.76 1.13 2.96 0 4.23-2.58 5.16-5.03 5.44.4.34.74 1.01.74 2.04v3.01c0 .29.2.64.76.53A11 11 0 0 0 12 1Z"/></svg>GitHub</a>
+      </div>
+    </div>
+    </article>
+    <article id="screenanswer" class="project-card theme-screenanswer" data-repo="screenanswer" data-stars="0" data-category="ai" data-keywords="ScreenAnswer 框答 ScreenAnswer 屏幕答题助手 Screen study assistant Windows Python OCR">
+    <div class="project-art has-image">
+      <img src="assets/projects/screenanswer.png" alt="框答 README 示例截图，展示演示题目和答案" loading="lazy" decoding="async">
+      <a class="image-credit" href="https://github.com/GPDdev/screenanswer/blob/main/docs/images/main.png" aria-label="截图来源">截图来源<svg class="icon icon-out" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </div>
+    <div class="project-body">
+      <div class="card-meta"><span><svg class="icon icon-ai" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m10 4 2.4 6.6L19 13l-6.6 2.4L10 22l-2.4-6.6L1 13l6.6-2.4ZM19 2v6m-3-3h6"/></svg>屏幕答题助手</span><span class="stars" aria-label="GitHub 星标 0"><svg class="icon icon-star" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.07 6.38 6.93 1.1-5 4.9 1.18 6.99L12 18.1l-6.18 3.27L7 14.38l-5-4.9 6.93-1.1Z"/></svg>0</span></div>
+      <h3><a href="https://github.com/GPDdev/screenanswer">ScreenAnswer 框答</a></h3>
+      <p class="description">框选一道题，把解题参考留在手边。支持视觉模型或本地 OCR，在可置顶的小窗中展示答案，API 由你自行配置。</p>
+      <ul class="tags" aria-label="技术栈"><li>Windows</li><li>Python</li><li>OCR</li></ul>
+      <div class="project-links">
+        <a href="https://github.com/GPDdev/screenanswer"><svg class="icon icon-github" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 1a11 11 0 0 0-3.48 21.44c.55.1.75-.24.75-.53v-2.05c-3.06.66-3.71-1.3-3.71-1.3-.5-1.27-1.22-1.61-1.22-1.61-1-.68.08-.67.08-.67 1.1.08 1.68 1.14 1.68 1.14.98 1.68 2.57 1.2 3.2.92.1-.71.39-1.2.7-1.48-2.45-.28-5.02-1.22-5.02-5.44 0-1.2.43-2.19 1.13-2.96-.11-.28-.49-1.4.11-2.92 0 0 .92-.3 3.03 1.13A10.4 10.4 0 0 1 12 6.3c.94 0 1.87.13 2.75.37 2.1-1.43 3.03-1.13 3.03-1.13.6 1.52.22 2.64.11 2.92.7.77 1.13 1.76 1.13 2.96 0 4.23-2.58 5.16-5.03 5.44.4.34.74 1.01.74 2.04v3.01c0 .29.2.64.76.53A11 11 0 0 0 12 1Z"/></svg>GitHub</a>
+      </div>
+    </div>
+    </article>
+    <article id="shijian" class="project-card theme-shijian" data-repo="Shijian-Toolkit" data-stars="0" data-category="desktop" data-keywords="拾简工具箱 Shijian Toolkit 桌面工具 Desktop utilities Windows Python FFmpeg">
+    <div class="project-art has-image">
+      <img src="assets/projects/shijian.png" alt="拾简工具箱主界面，左侧为分类导航，右侧为十个工具入口" loading="lazy" decoding="async">
+      <a class="image-credit" href="https://github.com/GPDdev/Shijian-Toolkit/blob/main/docs/home.png" aria-label="截图来源">截图来源<svg class="icon icon-out" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </div>
+    <div class="project-body">
+      <div class="card-meta"><span><svg class="icon icon-desktop" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>桌面工具</span><span class="stars" aria-label="GitHub 星标 0"><svg class="icon icon-star" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.07 6.38 6.93 1.1-5 4.9 1.18 6.99L12 18.1l-6.18 3.27L7 14.38l-5-4.9 6.93-1.1Z"/></svg>0</span></div>
+      <h3><a href="https://github.com/GPDdev/Shijian-Toolkit">拾简工具箱</a></h3>
+      <p class="description">从讲义里查原文，比对两份名单，把实验数据画成图，或将单双周课表导入日历。十个工具在 Windows 本机运行，每项都带样例，导出时保留原件。</p>
+      <ul class="tags" aria-label="技术栈"><li>Windows</li><li>Python</li><li>FFmpeg</li></ul>
+      <div class="project-links">
+        <a href="https://github.com/GPDdev/Shijian-Toolkit"><svg class="icon icon-github" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 1a11 11 0 0 0-3.48 21.44c.55.1.75-.24.75-.53v-2.05c-3.06.66-3.71-1.3-3.71-1.3-.5-1.27-1.22-1.61-1.22-1.61-1-.68.08-.67.08-.67 1.1.08 1.68 1.14 1.68 1.14.98 1.68 2.57 1.2 3.2.92.1-.71.39-1.2.7-1.48-2.45-.28-5.02-1.22-5.02-5.44 0-1.2.43-2.19 1.13-2.96-.11-.28-.49-1.4.11-2.92 0 0 .92-.3 3.03 1.13A10.4 10.4 0 0 1 12 6.3c.94 0 1.87.13 2.75.37 2.1-1.43 3.03-1.13 3.03-1.13.6 1.52.22 2.64.11 2.92.7.77 1.13 1.76 1.13 2.96 0 4.23-2.58 5.16-5.03 5.44.4.34.74 1.01.74 2.04v3.01c0 .29.2.64.76.53A11 11 0 0 0 12 1Z"/></svg>GitHub</a>
+        <a href="https://github.com/GPDdev/Shijian-Toolkit/releases/latest/download/Shijian-Toolkit-Windows-x64.zip">下载 Windows 版<svg class="icon icon-arrow" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+      </div>
+    </div>
+    </article>
+    <article id="tjwild" class="project-card theme-tjwild" data-repo="tjwild.hachile.org" data-stars="0" data-category="web" data-keywords="同济野史 Tongji Wild History 校园档案 Campus archive JavaScript Node.js Digital history">
+    <div class="project-art has-image">
+      <img src="assets/projects/tjwild.webp" alt="同济大学文远楼正面，摄影 Qiu Chaofan" loading="lazy" decoding="async">
+      <a class="image-credit attribution" href="https://commons.wikimedia.org/wiki/File:Wenyuan_Building_Front.jpg" aria-label="Qiu Chaofan / CC BY-SA 4.0">Qiu Chaofan / CC BY-SA 4.0<svg class="icon icon-out" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </div>
+    <div class="project-body">
+      <div class="card-meta"><span><svg class="icon icon-web" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 9h20M6 6.5h.1m3 0h.1"/></svg>校园档案</span><span class="stars" aria-label="GitHub 星标 0"><svg class="icon icon-star" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.07 6.38 6.93 1.1-5 4.9 1.18 6.99L12 18.1l-6.18 3.27L7 14.38l-5-4.9 6.93-1.1Z"/></svg>0</span></div>
+      <h3><a href="https://github.com/GPDdev/tjwild.hachile.org">同济野史</a></h3>
+      <p class="description">查访同济校史与校园轶事，按年代和置信度检索文章。段落附中、英、德文来源，区分史实、回忆与争议。</p>
+      <ul class="tags" aria-label="技术栈"><li>JavaScript</li><li>Node.js</li><li>Digital history</li></ul>
+      <div class="project-links">
+        <a href="https://github.com/GPDdev/tjwild.hachile.org"><svg class="icon icon-github" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 1a11 11 0 0 0-3.48 21.44c.55.1.75-.24.75-.53v-2.05c-3.06.66-3.71-1.3-3.71-1.3-.5-1.27-1.22-1.61-1.22-1.61-1-.68.08-.67.08-.67 1.1.08 1.68 1.14 1.68 1.14.98 1.68 2.57 1.2 3.2.92.1-.71.39-1.2.7-1.48-2.45-.28-5.02-1.22-5.02-5.44 0-1.2.43-2.19 1.13-2.96-.11-.28-.49-1.4.11-2.92 0 0 .92-.3 3.03 1.13A10.4 10.4 0 0 1 12 6.3c.94 0 1.87.13 2.75.37 2.1-1.43 3.03-1.13 3.03-1.13.6 1.52.22 2.64.11 2.92.7.77 1.13 1.76 1.13 2.96 0 4.23-2.58 5.16-5.03 5.44.4.34.74 1.01.74 2.04v3.01c0 .29.2.64.76.53A11 11 0 0 0 12 1Z"/></svg>GitHub</a>
+        <a href="https://tjwild.hachile.org/">访问网站<svg class="icon icon-out" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+      </div>
+    </div>
+    </article>
+    <article id="faculty" class="project-card theme-faculty" data-repo="University-faculty-information-system-demo-" data-stars="0" data-category="data" data-keywords="全球高校教师信息系统 University Faculty Information System 学术数据 Academic data Python SQL Data">
+    <div class="project-art">
+      <div class="drawing" aria-hidden="true"><div class="data-sheet"><div><b>FACULTY</b><span>↗</span></div><p>Affiliation</p><i></i><p>Research</p><i></i><p>Publications</p><i></i></div><span class="art-title">Faculty<br>DB</span></div>
+    </div>
+    <div class="project-body">
+      <div class="card-meta"><span><svg class="icon icon-data" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M8 16v-5m5 5V5m5 11V8"/></svg>学术数据</span><span class="stars" aria-label="GitHub 星标 0"><svg class="icon icon-star" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.07 6.38 6.93 1.1-5 4.9 1.18 6.99L12 18.1l-6.18 3.27L7 14.38l-5-4.9 6.93-1.1Z"/></svg>0</span></div>
+      <h3><a href="https://github.com/GPDdev/University-faculty-information-system-demo-">全球高校教师信息系统</a></h3>
+      <p class="description">使用 Python 爬虫与 SQL 数据库整理高校教师信息，支持工作单位、年龄与科研成果查询。由 APJIE 期刊提供资金和数据支持。</p>
+      <ul class="tags" aria-label="技术栈"><li>Python</li><li>SQL</li><li>Data</li></ul>
+      <div class="project-links">
+        <a href="https://github.com/GPDdev/University-faculty-information-system-demo-"><svg class="icon icon-github" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 1a11 11 0 0 0-3.48 21.44c.55.1.75-.24.75-.53v-2.05c-3.06.66-3.71-1.3-3.71-1.3-.5-1.27-1.22-1.61-1.22-1.61-1-.68.08-.67.08-.67 1.1.08 1.68 1.14 1.68 1.14.98 1.68 2.57 1.2 3.2.92.1-.71.39-1.2.7-1.48-2.45-.28-5.02-1.22-5.02-5.44 0-1.2.43-2.19 1.13-2.96-.11-.28-.49-1.4.11-2.92 0 0 .92-.3 3.03 1.13A10.4 10.4 0 0 1 12 6.3c.94 0 1.87.13 2.75.37 2.1-1.43 3.03-1.13 3.03-1.13.6 1.52.22 2.64.11 2.92.7.77 1.13 1.76 1.13 2.96 0 4.23-2.58 5.16-5.03 5.44.4.34.74 1.01.74 2.04v3.01c0 .29.2.64.76.53A11 11 0 0 0 12 1Z"/></svg>GitHub</a>
+      </div>
+    </div>
+    </article>
+    <article id="zhenxu" class="project-card theme-zhenxu" data-repo="ZhenxuStudio" data-stars="0" data-category="desktop" data-keywords="帧序 Studio Zhenxu Studio 视频制作 Video production Python Kokoro FFmpeg">
+    <div class="project-art has-image">
+      <img src="assets/projects/zhenxu.png" alt="帧序工作台预览极光短片，右侧编辑旁白，下方排列六个镜头" loading="lazy" decoding="async">
+      <a class="image-credit" href="https://github.com/GPDdev/ZhenxuStudio/blob/main/docs/studio.png" aria-label="截图来源">截图来源<svg class="icon icon-out" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+    </div>
+    <div class="project-body">
+      <div class="card-meta"><span><svg class="icon icon-desktop" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>视频制作</span><span class="stars" aria-label="GitHub 星标 0"><svg class="icon icon-star" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 3.07 6.38 6.93 1.1-5 4.9 1.18 6.99L12 18.1l-6.18 3.27L7 14.38l-5-4.9 6.93-1.1Z"/></svg>0</span></div>
+      <h3><a href="https://github.com/GPDdev/ZhenxuStudio">帧序 Studio</a></h3>
+      <p class="description">从选题或现成讲稿开始，逐镜改旁白、试听中文配音、批量配图，在 Windows 本机导出带字幕的横屏或竖屏视频。</p>
+      <ul class="tags" aria-label="技术栈"><li>Python</li><li>Kokoro</li><li>FFmpeg</li></ul>
+      <div class="project-links">
+        <a href="https://github.com/GPDdev/ZhenxuStudio"><svg class="icon icon-github" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" stroke="none" d="M12 1a11 11 0 0 0-3.48 21.44c.55.1.75-.24.75-.53v-2.05c-3.06.66-3.71-1.3-3.71-1.3-.5-1.27-1.22-1.61-1.22-1.61-1-.68.08-.67.08-.67 1.1.08 1.68 1.14 1.68 1.14.98 1.68 2.57 1.2 3.2.92.1-.71.39-1.2.7-1.48-2.45-.28-5.02-1.22-5.02-5.44 0-1.2.43-2.19 1.13-2.96-.11-.28-.49-1.4.11-2.92 0 0 .92-.3 3.03 1.13A10.4 10.4 0 0 1 12 6.3c.94 0 1.87.13 2.75.37 2.1-1.43 3.03-1.13 3.03-1.13.6 1.52.22 2.64.11 2.92.7.77 1.13 1.76 1.13 2.96 0 4.23-2.58 5.16-5.03 5.44.4.34.74 1.01.74 2.04v3.01c0 .29.2.64.76.53A11 11 0 0 0 12 1Z"/></svg>GitHub</a>
+      </div>
+    </div>
+    </article>
+      </div>
+      <div class="no-results" hidden>
+        <p>没有找到符合条件的项目</p><button type="button">清除筛选</button>
+      </div>
     </section>
   </main>
   <footer class="shell">
-    <a href="https://site.hachile.org/terms/#tools" data-en="Terms of use">项目使用须知</a>
-    <span>GPDdev / <span data-en="Made with curiosity.">始于好奇，终于动手。</span></span>
-    <a href="https://hachile.org/" data-en="Back to hachile.org ↑">返回 hachile.org ↑</a>
+    <a href="https://site.hachile.org/terms/#tools">项目使用须知</a>
+    <span>Star 更新于 <time datetime="2026-12-29T17:41:24.666Z">2026年12月30日</time></span>
+    <a href="#top">回到顶部<svg class="icon icon-arrow" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
   </footer>
   <script defer src="https://site.hachile.org/guide/embed-v1.js" integrity="sha384-Jwi9i9OC1APZ2h+zSwaFtfD6y4o9ZO8B/gTj1KJpLCWQmmEM4Kt9HVjHb44LIB/c" crossorigin="anonymous" referrerpolicy="origin"></script>
 </body>

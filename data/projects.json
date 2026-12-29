@@ -1,7 +1,8 @@
 [
   {
-    "repo": "Shanghai-Metro-Planner",
     "id": "metro",
+    "repo": "Shanghai-Metro-Planner",
+    "category": "desktop",
     "title": [
       "上海地铁换乘指南",
       "Shanghai Metro Planner"
@@ -21,8 +22,9 @@
     ]
   },
   {
-    "repo": "IASR",
     "id": "iasr",
+    "repo": "IASR",
+    "category": "data",
     "title": [
       "IASR 空中态势识别",
       "IASR"
@@ -43,8 +45,9 @@
     "website": "https://iasrcloud.streamlit.app/"
   },
   {
-    "repo": "bronymap.org",
     "id": "bronymap",
+    "repo": "bronymap.org",
+    "category": "web",
     "title": [
       "Bronymap",
       "Bronymap"
@@ -65,8 +68,9 @@
     "website": "https://bronymap.hachile.org/"
   },
   {
-    "repo": "ghc.hachile.org",
     "id": "ghc",
+    "repo": "ghc.hachile.org",
+    "category": "web",
     "title": [
       "国豪野史",
       "Unofficial GHC Chronicle"
@@ -94,8 +98,9 @@
     ]
   },
   {
-    "repo": "hanhua",
     "id": "hanhua",
+    "repo": "hanhua",
+    "category": "ai",
     "title": [
       "hanhua 游戏与影视汉化",
       "hanhua"
@@ -108,7 +113,11 @@
       "Windows 上的 Codex 汉化技能。生成可还原的游戏补丁与实时中文字幕，为电影、剧集制作保留原声的普通话配音和双语字幕版本。",
       "A Codex skill for Windows that creates reversible game patches and live Chinese subtitles, plus Mandarin-dubbed films and series with bilingual subtitles and the original audio."
     ],
-    "tags": ["Python", "Codex", "FFmpeg"],
+    "tags": [
+      "Python",
+      "Codex",
+      "FFmpeg"
+    ],
     "website": "https://hachile.org/hanhua/",
     "image": "hanhua.jpg",
     "imageSource": "docs/demo/the-question-zh.jpg",
@@ -118,8 +127,9 @@
     ]
   },
   {
-    "repo": "jinke",
     "id": "jinke",
+    "repo": "jinke",
+    "category": "mobile",
     "title": [
       "今刻",
       "Jinke"
@@ -139,8 +149,9 @@
     ]
   },
   {
-    "repo": "LiveCue",
     "id": "livecue",
+    "repo": "LiveCue",
+    "category": "ai",
     "title": [
       "LiveCue 临场",
       "LiveCue"
@@ -166,8 +177,9 @@
     ]
   },
   {
-    "repo": "mentor-match",
     "id": "mentor",
+    "repo": "mentor-match",
+    "category": "ai",
     "title": [
       "Mentor Match",
       "Mentor Match"
@@ -187,8 +199,9 @@
     ]
   },
   {
-    "repo": "qq-chat-atlas",
     "id": "atlas",
+    "repo": "qq-chat-atlas",
+    "category": "desktop",
     "title": [
       "QQ 画像簿",
       "QQ Conversation Atlas"
@@ -214,8 +227,9 @@
     ]
   },
   {
-    "repo": "qq-group-advisor",
     "id": "advisor",
+    "repo": "qq-group-advisor",
+    "category": "ai",
     "title": [
       "QQ Group Advisor",
       "QQ Group Advisor"
@@ -235,8 +249,9 @@
     ]
   },
   {
-    "repo": "screenanswer",
     "id": "screenanswer",
+    "repo": "screenanswer",
+    "category": "ai",
     "title": [
       "ScreenAnswer 框答",
       "ScreenAnswer"
@@ -262,8 +277,9 @@
     ]
   },
   {
-    "repo": "StrideTune",
     "id": "stridetune",
+    "repo": "StrideTune",
+    "category": "mobile",
     "title": [
       "StrideTune 随步",
       "StrideTune"
@@ -289,8 +305,9 @@
     ]
   },
   {
-    "repo": "TongjiTap",
     "id": "taploop",
+    "repo": "TongjiTap",
+    "category": "mobile",
     "website": "https://tap.hachile.org/",
     "qqGroup": "934139029",
     "title": [
@@ -302,8 +319,8 @@
       "Android tap assistant"
     ],
     "desc": [
-      "离线运行的 Android 多步骤点击辅助工具。支持坐标取点、按住与等待时长设置、有限次数循环，以及可见的开始和停止控制。",
-      "An offline Android assistant for multi-step tap sequences. Pick coordinates, set hold and wait times, and run a finite number of loops with visible start and stop controls."
+      "为指定应用编排点击步骤，逐步设置位置、按住时间和循环次数。还可以定时控制 Wi-Fi，或随步频调节音乐速度。",
+      "Set up tap sequences for a chosen Android app. Pick positions, hold times and repeat counts, schedule Wi-Fi changes or adjust music speed to your pace."
     ],
     "tags": [
       "Android",
@@ -318,8 +335,9 @@
     ]
   },
   {
-    "repo": "University-faculty-information-system-demo-",
     "id": "faculty",
+    "repo": "University-faculty-information-system-demo-",
+    "category": "data",
     "title": [
       "全球高校教师信息系统",
       "University Faculty Information System"
@@ -339,162 +357,319 @@
     ]
   },
   {
-    "repo": "learn.hachile.org",
     "id": "learn",
-    "title": ["AI 视频课堂", "AI Video Classroom"],
-    "kind": ["视频学习", "Video learning"],
-    "desc": [
-      "从学习问题生成课程大纲、中文旁白、示意动画与字幕视频。支持私人课程和社区分享，提供可在本机运行的示例课程。",
-      "Turn a learning question into an outline, Chinese narration, animated diagrams, and subtitled video. Supports private courses and community sharing, with sample lessons you can run locally."
+    "repo": "learn.hachile.org",
+    "category": "ai",
+    "title": [
+      "AI 视频课堂",
+      "AI Video Classroom"
     ],
-    "tags": ["Cloudflare Workers", "Python", "FFmpeg"],
+    "kind": [
+      "视频学习",
+      "Video learning"
+    ],
+    "desc": [
+      "从一个问题出发，在本机生成课程大纲、中文旁白、示意动画和字幕视频。网站提供三节示例课，可直接试看。",
+      "Turn a question into a lesson outline, Mandarin narration, animations and subtitles on your computer. Watch three sample lessons online."
+    ],
+    "tags": [
+      "Cloudflare Workers",
+      "Python",
+      "FFmpeg"
+    ],
     "image": "learn.jpg",
     "imageSource": "public/media/saturn.jpg",
     "imageKind": "cover",
-    "imageCredit": ["NASA / JPL / SSI ↗", "NASA / JPL / SSI ↗"],
+    "imageCredit": [
+      "NASA / JPL / SSI ↗",
+      "NASA / JPL / SSI ↗"
+    ],
     "imageCreditUrl": "https://science.nasa.gov/resource/saturn-four-years-on/",
-    "alt": ["AI 视频课堂示例使用的卡西尼号土星照片", "Cassini photograph of Saturn used in an AI Video Classroom sample lesson"]
+    "alt": [
+      "AI 视频课堂示例使用的卡西尼号土星照片",
+      "Cassini photograph of Saturn used in an AI Video Classroom sample lesson"
+    ],
+    "website": "https://learn.hachile.org/"
   },
   {
-    "repo": "tjwild.hachile.org",
     "id": "tjwild",
-    "title": ["同济野史", "Tongji Wild History"],
-    "kind": ["校园档案", "Campus archive"],
+    "repo": "tjwild.hachile.org",
+    "category": "web",
+    "title": [
+      "同济野史",
+      "Tongji Wild History"
+    ],
+    "kind": [
+      "校园档案",
+      "Campus archive"
+    ],
     "desc": [
       "查访同济校史与校园轶事，按年代和置信度检索文章。段落附中、英、德文来源，区分史实、回忆与争议。",
       "A community archive of Tongji history and campus stories. Browse by period and confidence, with paragraph-level Chinese, English, and German sources distinguishing records, recollections, and disputed accounts."
     ],
-    "tags": ["JavaScript", "Node.js", "Digital history"],
+    "tags": [
+      "JavaScript",
+      "Node.js",
+      "Digital history"
+    ],
     "website": "https://tjwild.hachile.org/",
     "image": "tjwild.webp",
     "imageSource": "assets/wenyuan.webp",
     "imageKind": "cover",
-    "imageCredit": ["Qiu Chaofan / CC BY-SA 4.0 ↗", "Qiu Chaofan / CC BY-SA 4.0 ↗"],
+    "imageCredit": [
+      "Qiu Chaofan / CC BY-SA 4.0 ↗",
+      "Qiu Chaofan / CC BY-SA 4.0 ↗"
+    ],
     "imageCreditUrl": "https://commons.wikimedia.org/wiki/File:Wenyuan_Building_Front.jpg",
-    "alt": ["同济大学文远楼正面，摄影 Qiu Chaofan", "Front of Wenyuan Building at Tongji University, photographed by Qiu Chaofan"]
+    "alt": [
+      "同济大学文远楼正面，摄影 Qiu Chaofan",
+      "Front of Wenyuan Building at Tongji University, photographed by Qiu Chaofan"
+    ]
   },
   {
-    "repo": "agi.hachile.org",
     "id": "relay",
-    "title": ["AGI Relay 大模型中转站", "AGI Relay"],
-    "kind": ["模型接入", "Model gateway"],
+    "repo": "agi.hachile.org",
+    "category": "ai",
+    "title": [
+      "AGI Relay 大模型中转站",
+      "AGI Relay"
+    ],
+    "kind": [
+      "模型接入",
+      "Model gateway"
+    ],
     "desc": [
       "基于 New API 的大模型 API 网关，支持统一接入、令牌管理与流式响应。目前提供接入说明和部署配置，线上页面处于预览阶段，等待服务器接入。",
       "A model API gateway built on New API, with a shared endpoint, token management, and streaming responses. Connection guides and deployment configuration are available; the website is a preview awaiting a server."
     ],
-    "tags": ["New API", "Docker", "SSE"],
+    "tags": [
+      "New API",
+      "Docker",
+      "SSE"
+    ],
     "website": "https://agi.hachile.org/"
   },
   {
-    "repo": "DayChime",
     "id": "daychime",
-    "title": ["序铃 DayChime", "DayChime"],
-    "kind": ["作息与专注", "Schedule and focus"],
+    "repo": "DayChime",
+    "category": "mobile",
+    "title": [
+      "序铃 DayChime",
+      "DayChime"
+    ],
+    "kind": [
+      "作息与专注",
+      "Schedule and focus"
+    ],
     "desc": [
       "离线 Android 校园作息应用，将起床、课程与自习安排进每周时间表，按时响铃。支持随课程开始的跨应用专注倒计时，也可单独设置专注时长。",
       "An offline Android schedule for campus life, with weekly routines and bells for wake-up, classes, and study. Start a focus countdown over other apps when class begins, or set a standalone timer."
     ],
-    "tags": ["Android", "Java", "Offline"],
+    "tags": [
+      "Android",
+      "Java",
+      "Offline"
+    ],
     "image": "daychime.png",
     "imageSource": "dist/界面预览.png",
-    "alt": ["序铃 DayChime 的今日作息、每周作息和课堂专注倒计时", "DayChime screens showing today's schedule, weekly routines, and the classroom focus countdown"]
+    "alt": [
+      "序铃 DayChime 的今日作息、每周作息和课堂专注倒计时",
+      "DayChime screens showing today's schedule, weekly routines, and the classroom focus countdown"
+    ]
   },
   {
-    "repo": "events.hachile.org",
     "id": "events",
-    "title": ["Hachile Events 同济活动日历", "Hachile Events"],
-    "kind": ["校园日历", "Campus calendar"],
+    "repo": "events.hachile.org",
+    "category": "web",
+    "title": [
+      "同济活动日历",
+      "Tongji Events"
+    ],
+    "kind": [
+      "校园日历",
+      "Campus calendar"
+    ],
     "desc": [
       "按学院查找校园活动、竞赛报名与比赛时间，并查看赛事目录和奖学金评审依据。支持关键词筛选、本地收藏和 ICS 日历导出、订阅，条目附原始来源。",
       "Find campus events, competition deadlines, and contest dates by college, alongside competition catalogs and scholarship criteria. Includes search, local favorites, ICS export and subscriptions, with links to original sources."
     ],
-    "tags": ["JavaScript", "ICS", "Local storage"],
+    "tags": [
+      "JavaScript",
+      "ICS",
+      "Local storage"
+    ],
     "website": "https://events.hachile.org/",
     "image": "events.jpg",
     "imageSource": "index.html",
-    "imageCredit": ["网站截图 ↗", "Website screenshot ↗"],
+    "imageCredit": [
+      "网站截图 ↗",
+      "Website screenshot ↗"
+    ],
     "imageCreditUrl": "https://events.hachile.org/",
-    "alt": ["Hachile Events 网站的学院筛选、月历和日程列表", "Hachile Events website showing college filters, a monthly calendar, and the event schedule"]
+    "alt": [
+      "同济活动日历的学院筛选、月历和日程列表",
+      "College filters, month view and schedule in Tongji Events"
+    ]
   },
   {
-    "repo": "BirthdayPost",
     "id": "birthdaypost",
-    "title": ["生辰邮局 Birthday Post", "Birthday Post"],
-    "kind": ["生日提醒", "Birthday reminders"],
+    "repo": "BirthdayPost",
+    "category": "desktop",
+    "title": [
+      "生辰邮局 Birthday Post",
+      "Birthday Post"
+    ],
+    "kind": [
+      "生日提醒",
+      "Birthday reminders"
+    ],
     "desc": [
       "从聊天记录整理生日线索与祝福素材，核对后将好友卡传到手机。支持公历、农历生日提醒，在本机编辑并复制个性化祝福，无需账号或 API 密钥。",
       "Extract birthday clues and greeting details from chat records, review them, and transfer confirmed contact cards to your phone. Supports Gregorian and lunar birthday reminders, with greetings composed locally for editing and copying. No account or API key required."
     ],
-    "tags": ["Windows", "Android", "iPhone", "JavaScript"],
+    "tags": [
+      "Windows",
+      "Android",
+      "iPhone",
+      "JavaScript"
+    ],
     "image": "birthdaypost.png",
     "imageSource": "docs/images/windows-home.png",
-    "alt": ["生辰邮局 Windows 端的生日总览与月历，未导入好友资料", "Birthday Post on Windows showing the birthday overview and calendar before importing contacts"]
+    "alt": [
+      "生辰邮局 Windows 端的生日总览与月历，未导入好友资料",
+      "Birthday Post on Windows showing the birthday overview and calendar before importing contacts"
+    ]
   },
   {
-    "repo": "mail.hachile.org",
     "id": "hachmail",
-    "title": ["Hachmail", "Hachmail"],
-    "kind": ["网页邮箱", "Webmail"],
-    "desc": [
-      "Hachile 的网页邮箱项目，提供 mail.hachile.org 统一访问入口。目前正在准备上线。",
-      "Hachile's webmail project, with a dedicated entry at mail.hachile.org. Currently being prepared for launch."
+    "repo": "mail.hachile.org",
+    "category": "web",
+    "title": [
+      "Hachmail",
+      "Hachmail"
     ],
-    "tags": ["Webmail", "Hachile"],
+    "kind": [
+      "网页邮箱",
+      "Webmail"
+    ],
+    "desc": [
+      "申请自己的 @hachile.org 邮箱。填写想用的地址和常用联系邮箱，申请通过后即可收到设置说明。",
+      "Request an @hachile.org mailbox. Choose an address and provide a contact email to receive setup instructions once your request is approved."
+    ],
+    "tags": [
+      "Webmail",
+      "Hachile"
+    ],
     "website": "https://mail.hachile.org/"
   },
   {
-    "repo": "last-bus-jiasong",
     "id": "lastbus",
-    "title": ["最后一班嘉松线", "Last Bus on the Jiasong Line"],
-    "kind": ["校园恐怖游戏", "Campus horror game"],
+    "repo": "last-bus-jiasong",
+    "category": "games",
+    "title": [
+      "最后一班嘉松线",
+      "Last Bus on the Jiasong Line"
+    ],
+    "kind": [
+      "校园恐怖游戏",
+      "Campus horror game"
+    ],
     "desc": [
       "23:47，你在空无一人的末班车上醒来。循着电话铃声，穿过雨夜的校园，找回另一张车票。第一人称 3D 恐怖短篇，有三种结局，也可下载后离线游玩。",
       "At 23:47 you wake up alone on the last bus. Follow a ringing phone across a rain-soaked campus to find a missing ticket. A short first-person horror game in Chinese with three endings and an offline edition."
     ],
-    "tags": ["Three.js", "WebGL 2", "Web Audio"],
+    "tags": [
+      "Three.js",
+      "WebGL 2",
+      "Web Audio"
+    ],
     "website": "https://dev.hachile.org/games/last-bus/",
-    "websiteLabel": ["在线游玩", "Play now"],
+    "websiteLabel": [
+      "在线游玩",
+      "Play now"
+    ],
     "image": "last-bus.jpg",
     "imageSource": "预览/01%20标题画面.jpg",
-    "imageCredit": ["实机截图 ↗", "Game screenshot ↗"],
-    "alt": ["《最后一班嘉松线》标题画面，雨中的公交车亮着末班车灯牌", "Last Bus on the Jiasong Line title screen with a bus lit up in the rain"]
+    "imageCredit": [
+      "实机截图 ↗",
+      "Game screenshot ↗"
+    ],
+    "alt": [
+      "《最后一班嘉松线》标题画面，雨中的公交车亮着末班车灯牌",
+      "Last Bus on the Jiasong Line title screen with a bus lit up in the rain"
+    ]
   },
   {
-    "repo": "Shijian-Toolkit",
     "id": "shijian",
+    "repo": "Shijian-Toolkit",
+    "category": "desktop",
     "permalink": true,
-    "title": ["拾简工具箱", "Shijian Toolkit"],
-    "kind": ["桌面工具", "Desktop utilities"],
+    "title": [
+      "拾简工具箱",
+      "Shijian Toolkit"
+    ],
+    "kind": [
+      "桌面工具",
+      "Desktop utilities"
+    ],
     "desc": [
       "从讲义里查原文，比对两份名单，把实验数据画成图，或将单双周课表导入日历。十个工具在 Windows 本机运行，每项都带样例，导出时保留原件。",
       "Search lecture notes, compare rosters, plot lab measurements, or turn alternating class weeks into calendar events. All ten tools run locally on Windows, with sample files and separate exports."
     ],
-    "tags": ["Windows", "Python", "FFmpeg"],
+    "tags": [
+      "Windows",
+      "Python",
+      "FFmpeg"
+    ],
     "download": "https://github.com/GPDdev/Shijian-Toolkit/releases/latest/download/Shijian-Toolkit-Windows-x64.zip",
     "image": "shijian.png",
     "imageSource": "docs/home.png",
-    "alt": ["拾简工具箱主界面，左侧为分类导航，右侧为十个工具入口", "Shijian Toolkit with a category sidebar and ten utilities on the home screen"]
+    "alt": [
+      "拾简工具箱主界面，左侧为分类导航，右侧为十个工具入口",
+      "Shijian Toolkit with a category sidebar and ten utilities on the home screen"
+    ]
   },
   {
-    "repo": "bbs-sysop",
     "id": "sysop",
-    "title": ["站长：1998—2026", "BBS Sysop 1998–2026"],
-    "kind": ["经营模拟", "Simulation game"],
+    "repo": "bbs-sysop",
+    "category": "games",
+    "title": [
+      "站长：1998—2026",
+      "BBS Sysop 1998–2026"
+    ],
+    "kind": [
+      "经营模拟",
+      "Simulation game"
+    ],
     "desc": [
       "1998 年，你用一台旧电脑办起校园论坛。要给毕业生保留账号吗？你加精的帖子，十年后也许还会有人回复。经营 29 个学年，探索 9 种结局。",
       "Run a campus BBS from 1998 to 2026. Will you keep accounts for alumni? A post you feature today might get a reply ten years later. Nine endings, playable in Chinese."
     ],
-    "tags": ["JavaScript", "Canvas", "Offline"],
+    "tags": [
+      "JavaScript",
+      "Canvas",
+      "Offline"
+    ],
     "website": "https://dev.hachile.org/games/bbs-sysop/",
-    "websiteLabel": ["在线游玩", "Play now"],
+    "websiteLabel": [
+      "在线游玩",
+      "Play now"
+    ],
     "image": "bbs-sysop.png",
     "imageSource": "docs/title.png",
-    "imageCredit": ["游戏截图 ↗", "Game screenshot ↗"],
-    "alt": ["《站长：1998—2026》开场画面，机房电脑与窗外的钟楼", "BBS Sysop title screen with a CRT monitor and the campus clock tower"]
+    "imageCredit": [
+      "游戏截图 ↗",
+      "Game screenshot ↗"
+    ],
+    "alt": [
+      "《站长：1998—2026》开场画面，机房电脑与窗外的钟楼",
+      "BBS Sysop title screen with a CRT monitor and the campus clock tower"
+    ]
   },
   {
-    "repo": "ZhenxuStudio",
     "id": "zhenxu",
+    "repo": "ZhenxuStudio",
+    "category": "desktop",
     "permalink": true,
     "title": [
       "帧序 Studio",

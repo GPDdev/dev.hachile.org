@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { sortedProjects, fetchStars, renderCard, renderEnglishPage, escapeHTML, root } from '../scripts/build.mjs';
+import { sortedProjects, fetchStars, root } from '../scripts/build.mjs';
+import { locales, renderCard, renderPage, projectText, escapeHTML } from '../scripts/render.mjs';
 const projects = JSON.parse(await readFile(root + 'data/projects.json','utf8'));
 test('all 25 unique projects, requested removals, no IASR pin',()=>{
   assert.equal(projects.length,25);
@@ -20,99 +21,111 @@ test('star refresh fails closed on errors or invalid counts',async()=>{
   for(const count of [undefined,-1,'5',NaN]) await assert.rejects(fetchStars(p,response({full_name:'GPDdev/one',stargazers_count:count})),/Invalid/);
   await assert.rejects(fetchStars(p,response({full_name:'other/one',stargazers_count:1})),/Invalid/);
 });
-test('cards have bilingual text, safe markup, sources and unique art',()=>{
-  assert.equal(escapeHTML('<img onerror="x">'), '&lt;img onerror=&quot;x&quot;&gt;');
-  for(const p of projects) {
-    const html=renderCard(p,0,{[p.repo]:0});
-    assert.match(html,/data-en=/);
-    assert.ok(html.includes('https://github.com/GPDdev/'+p.repo));
-    assert.ok(!html.includes('featured'));
-    if(p.image) assert.ok(html.includes(p.imageCreditUrl || '/blob/main/'+p.imageSource));
+
+const snapshot = JSON.parse(await readFile(root + 'data/stars.json', 'utf8'));
+const sorted = sortedProjects(projects, snapshot.stars);
+const codes = ['zh','fz','en','ja','ko','de','fr','it'];
+const route = code => code === 'zh' ? '/' : '/' + code + '/';
+
+test('all eight language routes are self-contained and share the same 25 ordered projects', async () => {
+  assert.deepEqual(Object.keys(locales), codes);
+  assert.equal(new Set(projects.map(p=>p.id)).size,25);
+  assert.equal(new Set(projects.map(p=>p.category)).size,6);
+  for (const code of codes) {
+    const ui = locales[code];
+    const html = renderPage(code, sorted, snapshot);
+    const page = await readFile(root + route(code).slice(1) + 'index.html', 'utf8');
+    const url = 'https://dev.hachile.org' + route(code);
+    for (const source of [html, page]) {
+      assert.ok(source.includes(`<html lang="${ui.lang}">`));
+      assert.ok(source.includes(`rel="canonical" href="${url}"`));
+      assert.ok(source.includes(`property="og:url" content="${url}"`));
+      assert.ok(source.includes(`<meta name="description" content="${escapeHTML(ui.intro)}"`));
+      assert.equal(source.match(/aria-current="page"/g)?.length,1);
+      assert.equal(source.match(/data-filter=/g)?.length,7);
+      assert.equal(source.match(/<script /g)?.length,2);
+      assert.match(source, /<script defer src="https:\/\/site\.hachile\.org\/guide\/embed-v1\.js" integrity="sha384-[A-Za-z0-9+/]{64}" crossorigin="anonymous" referrerpolicy="origin"><\/script>/);
+      assert.ok(source.includes('href="https://hachile.org/"'));
+      assert.ok(source.includes('href="https://site.hachile.org/terms/'));
+      for (const other of codes) {
+        const lang = locales[other].lang;
+        assert.ok(source.includes(`hreflang="${lang}" href="https://dev.hachile.org${route(other)}"`));
+        assert.ok(source.includes(`<a href="${route(other)}" hreflang="${lang}" lang="${lang}"${other === code ? ' aria-current="page"' : ''}>${locales[other].name}`));
+      }
+      const prefix = code === 'zh' ? '' : '../';
+      for(const file of ['icon.png','assets/night.webp','assets/style.css','assets/covers.css','assets/gallery.js']) {
+        assert.ok(source.includes('="' + prefix + file + '"'));
+      }
+      const order = [...source.matchAll(/data-repo="([^"]+)" data-stars="(\d+)"/g)].map(m=>[m[1],Number(m[2])]);
+      assert.deepEqual(order,sorted.map(p=>[p.repo,snapshot.stars[p.repo]]));
+    }
   }
 });
 
-test('English route has translated HTML, local assets and a working return link without JavaScript',async()=>{
-  const chinese = await readFile(root + 'index.html','utf8');
-  const english = renderEnglishPage(chinese);
-  assert.match(chinese, /<html lang="zh-CN">/);
-  assert.match(chinese, /id="lang-toggle" href="\/en\/"/);
-  assert.match(english, /<html lang="en">/);
-  assert.match(english, /id="lang-toggle" href="\/"[^>]*>中文<\/a>/);
-  assert.match(english, /rel="canonical" href="https:\/\/dev\.hachile\.org\/en\/"/);
-  assert.match(english, /property="og:url" content="https:\/\/dev\.hachile\.org\/en\/"/);
-  assert.match(english, /name="description" content="Software, tools, and experiments/);
-  for (const html of [chinese, english]) {
-    assert.match(html, /hreflang="zh-CN" href="https:\/\/dev\.hachile\.org\/"/);
-    assert.match(html, /hreflang="en" href="https:\/\/dev\.hachile\.org\/en\/"/);
-    const scripts = html.match(/<script\b[^>]*>[\s\S]*?<\/script>/g) ?? [];
-    assert.equal(scripts.length, 1);
-    assert.match(scripts[0], /^<script defer src="https:\/\/site\.hachile\.org\/guide\/embed-v1\.js" integrity="sha384-[A-Za-z0-9+/]{64}" crossorigin="anonymous" referrerpolicy="origin"><\/script>$/);
-  }
-  assert.doesNotMatch(english, /(?:src|href)="(?:assets\/|icon\.png)/);
-  assert.match(english, /href="\.\.\/assets\/style\.css"/);
-  assert.match(english, /src="\.\.\/icon\.png"/);
-  assert.match(english, />Back to hachile\.org<\/a>/);
-  assert.match(english, />Software for everyday life\. Tools for exploration\. Experiments made real\.<\/p>/);
-  const cards = html => [...html.matchAll(/<article[^>]*data-repo="([^"]*)" data-stars="(\d+)"/g)].map(match=>match.slice(1));
-  assert.equal(cards(english).length,25);
-  assert.deepEqual(cards(english), cards(chinese));
-  for (const project of projects) {
-    assert.ok(english.includes('>' + escapeHTML(project.title[1]) + '</h3>'));
-    assert.ok(english.includes('>' + escapeHTML(project.desc[1]) + '</p>'));
-    if(project.image) assert.ok(english.includes('alt="' + escapeHTML(project.alt[1]) + '"'));
+test('every language has project copy, image alternatives, sources and working actions', () => {
+  for (const p of projects) {
+    const descriptions = new Set();
+    for(const code of codes) {
+      const text = projectText(p, code);
+      const ui = locales[code];
+      const html = renderCard(p, snapshot.stars, code);
+      descriptions.add(text.desc);
+      assert.ok(html.includes('id="' + p.id + '"'));
+      assert.ok(html.includes('href="https://github.com/GPDdev/' + p.repo + '"'));
+      assert.ok(html.includes('>' + escapeHTML(text.title) + '</a></h3>'));
+      assert.ok(html.includes(escapeHTML(text.desc)));
+      assert.ok(html.includes(escapeHTML(text.kind)));
+      assert.ok(html.includes('data-category="' + p.category + '"'));
+      assert.ok(!html.includes('undefined'));
+      if (p.image) {
+        assert.ok(html.includes('alt="' + escapeHTML(text.alt) + '"'));
+        assert.ok(html.includes(p.imageCreditUrl || '/blob/main/' + p.imageSource));
+      } else assert.ok(html.includes('class="drawing"'));
+      if (p.website) {
+        assert.ok(html.includes('href="' + p.website + '"'));
+        assert.ok(html.includes(escapeHTML(p.websiteLabel ? ui.play : ui.visit)));
+      }
+      if (p.download) assert.ok(html.includes(escapeHTML(ui.download)));
+    }
+    assert.equal(descriptions.size,codes.length,p.id);
   }
 });
 
-test('English text and image alternatives retain safe escaping',()=>{
-  const source = '<p data-en="A &amp; B &lt;script&gt;">中文<br>内容</p><img src="assets/projects/demo.png" alt="中文" data-en-alt="A &quot;quoted&quot; image">';
-  const english = renderEnglishPage(source);
-  assert.match(english, />A &amp; B &lt;script&gt;<\/p>/);
-  assert.match(english, /src="\.\.\/assets\/projects\/demo\.png" alt="A &quot;quoted&quot; image"/);
-  assert.doesNotMatch(english, /&amp;amp;|<script>|中文|<br>/);
-});
-
-test('the last bus card links to a playable local game on both routes',async()=>{
-  const game = projects.find(p=>p.repo==='last-bus-jiasong');
-  const html = renderCard(game,0,{[game.repo]:0});
-  assert.ok(html.includes('id="lastbus"'));
-  assert.ok(html.includes('href="https://dev.hachile.org/games/last-bus/"'));
-  assert.ok(html.includes('>在线游玩</span>'));
-  assert.ok(renderEnglishPage(html).includes('>Play now</span>'));
-  const page = await readFile(root + 'games/last-bus/index.html','utf8');
-  assert.ok(page.includes('<title>最后一班嘉松线</title>'));
-  assert.ok(page.includes('three.js authors'));
-  assert.doesNotMatch(page, /<script[^>]+\bsrc=/i);
-});
-
-test('Shijian has a stable anchor, screenshot and Windows download on both routes',()=>{
-  const p = projects.find(project=>project.repo==='Shijian-Toolkit');
-  const card = renderCard(p,0,{[p.repo]:0});
-  const en = renderEnglishPage(card);
-  for (const html of [card,en]) {
-    assert.ok(html.includes('id="shijian"'));
-    assert.ok(html.includes('href="https://github.com/GPDdev/Shijian-Toolkit/releases/latest/download/Shijian-Toolkit-Windows-x64.zip"'));
-    assert.ok(html.includes('assets/projects/shijian.png'));
+test('project text and alternatives are escaped, missing translations block the build', () => {
+  const text = 'A & B <script> "quote"';
+  const p = {...projects.find(item=>item.image),desc:[text,text],alt:[text,text]};
+  assert.equal(escapeHTML(text), 'A &amp; B &lt;script&gt; &quot;quote&quot;');
+  for(const code of ['zh','en']) {
+    const html = renderCard(p, snapshot.stars, code);
+    assert.ok(html.includes('alt="' + escapeHTML(text) + '"'));
+    assert.ok(html.includes('>' + escapeHTML(text) + '</p>'));
+    assert.doesNotMatch(html, /&amp;amp;|<script>/);
   }
-  assert.ok(card.includes('>下载 Windows 版<'));
-  assert.ok(en.includes('>Windows download<'));
-});
-test('the BBS game has a bilingual play link and standalone game file', async () => {
-  const p = projects.find(p => p.repo === 'bbs-sysop');
-  const card = renderCard(p, 0, {[p.repo]: 0});
-  assert.ok(card.includes('href="https://dev.hachile.org/games/bbs-sysop/"'));
-  assert.ok(card.includes('>在线游玩</span>'));
-  assert.ok(renderEnglishPage(card).includes('>Play now</span>'));
-  const game = await readFile(root + 'games/bbs-sysop/index.html', 'utf8');
-  assert.ok(game.includes('<title>站长：1998—2026</title>'));
-  assert.doesNotMatch(game, /<script[^>]+src=/i);
+  assert.throws(()=>projectText({...p, id:'missing'}, 'it'), /Missing it title/);
+  assert.throws(()=>projectText({...p, alt:['','']}, 'en'), /Missing en alt/);
 });
 
-test('Zhenxu Studio links to the public repository in both languages',()=>{
-  const p = projects.find(item=>item.repo==='ZhenxuStudio');
-  const card = renderCard(p,0,{ZhenxuStudio:0});
-  for(const html of [card,renderEnglishPage(card)]){
-    assert.ok(html.includes('id="zhenxu"'));
-    assert.ok(html.includes('href="https://github.com/GPDdev/ZhenxuStudio"'));
-    assert.ok(html.includes('assets/projects/zhenxu.png'));
+test('standalone Chinese games keep play links, titles and notices', async () => {
+  for (const [id,path,name] of [['lastbus','last-bus','最后一班嘉松线'],['sysop','bbs-sysop','站长：1998—2026']]) {
+    const p = projects.find(p=>p.id===id);
+    assert.equal(p.website, 'https://dev.hachile.org/games/' + path + '/');
+    assert.ok(p.websiteLabel);
+    const game = await readFile(root + 'games/' + path + '/index.html','utf8');
+    assert.ok(game.includes('<title>' + name + '</title>'));
+    assert.doesNotMatch(game, /<script[^>]+\bsrc=/i);
+    if (id === 'lastbus') assert.ok(game.includes('three.js authors'));
+    else assert.match(await readFile(root + 'games/bbs-sysop/LICENSE','utf8'), /MIT License/);
   }
+});
+
+test('TongjiTap, Shijian, Zhenxu, Hachmail and video lessons retain direct access', () => {
+  const byId = Object.fromEntries(projects.map(p=>[p.id,p]));
+  assert.equal(byId.taploop.website,'https://tap.hachile.org/');
+  assert.equal(byId.taploop.qqGroup,'934139029');
+  assert.equal(byId.shijian.download,'https://github.com/GPDdev/Shijian-Toolkit/releases/latest/download/Shijian-Toolkit-Windows-x64.zip');
+  assert.equal(byId.shijian.image,'shijian.png');
+  assert.equal(byId.zhenxu.repo,'ZhenxuStudio');
+  assert.equal(byId.zhenxu.image,'zhenxu.png');
+  assert.equal(byId.hachmail.website,'https://mail.hachile.org/');
+  assert.equal(byId.learn.website,'https://learn.hachile.org/');
 });
